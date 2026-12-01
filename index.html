@@ -3,203 +3,243 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050807">
-  <meta name="description" content="LILAX Labs — premium Windows software, built differently.">
-  <title>LILAX Labs — Software. Reimagined.</title>
+  <meta name="theme-color" content="#080b0a">
+  <meta name="description" content="LILAX Labs — network diagnostics, internet speed tests, Windows and Office resources, and focused software.">
+  <title>LILAX Labs — Tools for your digital world</title>
   <link rel="icon" href="assets/lilax-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="noise"></div>
-  <div class="cursor-glow"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
 
   <header class="nav-wrap">
-    <nav class="nav">
+    <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="LILAX Labs home">
         <img src="assets/lilax-mark.svg" alt="" class="brand-mark">
-        <span>
-          <strong>LILAX</strong>
-          <small>LABS</small>
-        </span>
+        <span><strong>LILAX</strong><small>LABS</small></span>
       </a>
       <div class="nav-links">
         <a href="#products">Products</a>
+        <a href="#tools" class="nav-tool-link">Tools <span class="nav-new">NEW</span></a>
         <a href="#downloads">Downloads</a>
         <a href="#about">About</a>
       </div>
-      <a class="nav-cta" href="#downloads">Get LILAX VPN <span>↗</span></a>
+      <a class="nav-cta" href="#tools">Open tools <span>↗</span></a>
     </nav>
   </header>
 
   <main id="home">
     <section class="hero section">
       <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="pulse"></span> LILAX LABS · 2026</div>
-        <h1>Software.<br><em>Reimagined.</em></h1>
-        <p class="hero-text">Powerful Windows tools with a clean interface, sharp performance, and a little LILAX attitude.</p>
+        <div class="eyebrow"><span class="pulse"></span> LILAX LABS <span class="eyebrow-divider">/</span> DIGITAL TOOLKIT</div>
+        <h1>Your digital world.<br><em>Under control.</em></h1>
+        <p class="hero-text">A cleaner place for network insights, real-world speed tests, and trusted Windows &amp; Office resources. Built with the LILAX attention to detail.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#downloads">Explore downloads <span>↓</span></a>
-          <a class="btn btn-ghost" href="#products">View products <span>→</span></a>
+          <a class="btn btn-primary" href="#tools">Explore tools <span>↓</span></a>
+          <a class="btn btn-ghost" href="#products">Discover LILAX <span>→</span></a>
         </div>
         <div class="hero-stats">
-          <div><b>01</b><span>Available now</span></div>
-          <div><b>∞</b><span>Ideas in the lab</span></div>
-          <div><b>WIN</b><span>Built for Windows</span></div>
+          <div><b>03</b><span>Tool categories</span></div>
+          <div><b>LIVE</b><span>Upstream resources</span></div>
+          <div><b>FREE</b><span>Browser-based tools</span></div>
         </div>
       </div>
 
-      <div class="hero-product reveal delay">
-        <div class="halo"></div>
-        <div class="product-window">
-          <div class="window-top">
-            <div class="window-brand"><img src="assets/lilax-mark.svg" alt=""> LILAX VPN</div>
-            <div class="window-dots"><i></i><i></i><i></i></div>
+      <div class="hero-visual reveal delay">
+        <div class="visual-topline"><span>LAB CONSOLE</span><span><i></i> SYSTEM ONLINE</span></div>
+        <div class="console-card">
+          <div class="console-head"><span class="console-icon">⌁</span><div><b>NETWORK OVERVIEW</b><small>YOUR CONNECTION, AT A GLANCE</small></div><span class="console-menu">···</span></div>
+          <div class="console-ip"><span>PUBLIC IP ADDRESS</span><strong>•••.•••.•••.•••</strong><small>Private preview · reveal in IP &amp; Privacy</small></div>
+          <div class="console-metrics">
+            <div><small>DOWNLOAD</small><b>— <em>Mbps</em></b><span>Run speed test</span></div>
+            <div><small>LATENCY</small><b>— <em>ms</em></b><span>Measure ping</span></div>
+            <div><small>PRIVACY</small><b>READY</b><span>Browser checks</span></div>
           </div>
-          <div class="vpn-content">
-            <div class="mini-status"><span></span> SYSTEM READY</div>
-            <div class="shield">✦</div>
-            <div class="connected">Protected</div>
-            <div class="location">LILAX SECURE NETWORK</div>
-            <div class="connection-line"><span></span></div>
-            <div class="vpn-grid">
-              <div><small>STATUS</small><b>SECURE</b></div>
-              <div><small>VERSION</small><b>4.6.7</b></div>
-              <div><small>PLATFORM</small><b>WINDOWS</b></div>
-            </div>
-          </div>
-          <div class="window-footer">LILAX v4.6.7 <span>● ONLINE</span></div>
+          <a href="#tools" class="console-link">OPEN TOOLKIT <span>↗</span></a>
         </div>
+        <div class="visual-foot"><span>BUILT FOR EVERY CONNECTION</span><span>01 / 03</span></div>
       </div>
     </section>
 
-    <section class="ticker" aria-label="LILAX features">
+    <div class="ticker" aria-label="LILAX features">
       <div class="ticker-track">
-        <div class="ticker-set">
-          <span>FAST</span><b>•</b><span>CLEAN</span><b>•</b><span>PRIVATE</span><b>•</b><span>NATIVE WINDOWS</span><b>•</b><span>LILAX LABS</span><b>•</b>
-        </div>
-        <div class="ticker-set" aria-hidden="true">
-          <span>FAST</span><b>•</b><span>CLEAN</span><b>•</b><span>PRIVATE</span><b>•</b><span>NATIVE WINDOWS</span><b>•</b><span>LILAX LABS</span><b>•</b>
-        </div>
+        <div class="ticker-set"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
+        <div class="ticker-set" aria-hidden="true"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
       </div>
-    </section>
+    </div>
 
     <section id="products" class="section products-section">
       <div class="section-heading reveal">
-        <div>
-          <span class="kicker">THE LAB</span>
-          <h2>Tools made to<br><em>feel right.</em></h2>
-        </div>
-        <p>One polished release today. More projects are cooking behind the scenes.</p>
+        <div><span class="kicker">THE PRODUCT LINEUP</span><h2>Useful software.<br><em>No extra noise.</em></h2></div>
+        <p>Focused Windows software and experiments from the LILAX Labs workspace.</p>
       </div>
-
       <div class="product-grid">
         <article class="software-card featured reveal">
-          <div class="card-top">
-            <span class="availability live"><i></i> AVAILABLE</span>
-            <span class="version">v4.6.7</span>
-          </div>
+          <div class="card-top"><span class="availability live"><i></i> AVAILABLE</span><span class="version">v4.6.7</span></div>
           <div class="software-icon"><img src="assets/lilax-mark.svg" alt=""></div>
           <h3>LILAX VPN</h3>
           <p>Native Windows network software with a focused, modern experience.</p>
           <div class="card-meta"><span>WINDOWS</span><span>SECURE</span><span>NATIVE</span></div>
-          <div class="download-row">
-            <span class="download-count"><b id="vpnDownloads">400+</b> downloads</span>
-            <a class="small-btn" href="https://github.com/noname404-code3/LiLaX_VPN/releases/download/lilax-final/LILAX_v4.6.7_Setup.exe" target="_blank" rel="noopener">Download <span>↓</span></a>
-          </div>
+          <div class="download-row"><span class="download-count"><b>v4.6.7</b> current release</span><a class="small-btn" href="https://github.com/noname404-code3/LiLaX_VPN/releases/download/lilax-final/LILAX_v4.6.7_Setup.exe" target="_blank" rel="noopener">Download <span>↓</span></a></div>
         </article>
-
         <article class="software-card reveal">
-          <div class="card-top">
-            <span class="availability soon">COMING SOON</span>
-            <span class="version">v1.x</span>
-          </div>
-          <div class="software-icon muted">↓</div>
-          <h3>LILAX Downloader</h3>
-          <p>High-speed downloads with a clean manager built for Windows.</p>
+          <div class="card-top"><span class="availability soon">IN DEVELOPMENT</span><span class="version">v1.x</span></div>
+          <div class="software-icon muted">↓</div><h3>LILAX Downloader</h3>
+          <p>A high-speed download manager with a clean interface built for Windows.</p>
           <div class="card-meta"><span>WINDOWS</span><span>FAST</span></div>
-          <div class="download-row">
-            <span class="download-count"><b>0</b> downloads</span>
-            <button class="small-btn disabled" disabled>Coming Soon</button>
-          </div>
+          <div class="download-row"><span class="download-count"><b>COMING SOON</b></span><span class="small-btn disabled">In development</span></div>
         </article>
+      </div>
+    </section>
 
-        <article class="software-card reveal">
-          <div class="card-top">
-            <span class="availability soon">COMING SOON</span>
-            <span class="version">R&amp;D</span>
-          </div>
-          <div class="software-icon muted">#</div>
-          <h3>LILAX Number Intel</h3>
-          <p>A next-generation number intelligence tool for the LILAX ecosystem.</p>
-          <div class="card-meta"><span>WINDOWS</span><span>INTEL</span></div>
-          <div class="download-row">
-            <span class="download-count"><b>0</b> downloads</span>
-            <button class="small-btn disabled" disabled>Coming Soon</button>
-          </div>
-        </article>
+    <section id="tools" class="section tools-section">
+      <div class="section-heading reveal">
+        <div><span class="kicker">THE LILAX TOOLKIT</span><h2>Everything you need.<br><em>One workspace.</em></h2></div>
+        <p>Check your connection, measure performance, and find current Windows and Office downloads in one place.</p>
+      </div>
 
-        <article class="software-card reveal lab-card">
-          <div class="card-top"><span class="availability lab">IN THE LAB</span><span class="version">∞</span></div>
-          <div class="software-icon muted">+</div>
-          <h3>More LILAX</h3>
-          <p>New tools, experiments, and weirdly useful ideas are on the way.</p>
-          <div class="card-meta"><span>EXPERIMENTAL</span><span>2026+</span></div>
-          <div class="download-row">
-            <span class="download-count"><b>—</b> downloads</span>
-            <button class="small-btn disabled" disabled>In Development</button>
-          </div>
-        </article>
+      <div class="tools-shell reveal">
+        <div class="tools-sidebar" role="tablist" aria-label="Choose a tool">
+          <div class="sidebar-label">TOOL CATEGORIES</div>
+          <button class="tool-tab active" id="tab-ip" role="tab" aria-selected="true" aria-controls="panel-ip" data-tool="ip"><span class="tool-tab-icon">◎</span><span><b>IP &amp; Privacy</b><small>Connection identity</small></span><span class="tab-arrow">↗</span></button>
+          <button class="tool-tab" id="tab-speed" role="tab" aria-selected="false" aria-controls="panel-speed" data-tool="speed"><span class="tool-tab-icon">⌁</span><span><b>Speed Test</b><small>Ping · jitter · throughput</small></span><span class="tab-arrow">↗</span></button>
+          <button class="tool-tab" id="tab-downloads" role="tab" aria-selected="false" aria-controls="panel-downloads" data-tool="downloads"><span class="tool-tab-icon">↓</span><span><b>Windows &amp; Office</b><small>Live download resources</small></span><span class="tab-arrow">↗</span></button>
+          <div class="sidebar-note"><span class="pulse"></span><span>TOOLS RUN IN YOUR BROWSER</span></div>
+        </div>
+
+        <div class="tools-content">
+          <section class="tool-panel active" id="panel-ip" role="tabpanel" aria-labelledby="tab-ip">
+            <div class="panel-heading">
+              <div><span class="kicker">NETWORK IDENTITY</span><h3>IP &amp; Privacy check</h3><p>See the public network information and browser signals visible to websites.</p></div>
+              <button class="outline-btn" id="refreshIp" type="button"><span>↻</span> Refresh data</button>
+            </div>
+            <div class="ip-summary">
+              <div class="ip-address-block"><span class="mini-label">YOUR PUBLIC IP ADDRESS</span><div class="ip-address-line"><strong id="publicIp">Loading…</strong><button id="copyIp" class="copy-btn" type="button" aria-label="Copy public IP" title="Copy IP">▢</button></div><div class="ip-location" id="ipLocation">Fetching network location…</div></div>
+              <div class="ip-country" id="ipFlag">◎</div>
+            </div>
+            <div class="data-grid">
+              <div class="data-cell"><span>INTERNET PROVIDER</span><b id="ipIsp">—</b></div>
+              <div class="data-cell"><span>ORGANIZATION</span><b id="ipOrg">—</b></div>
+              <div class="data-cell"><span>ASN</span><b id="ipAsn">—</b></div>
+              <div class="data-cell"><span>IP VERSION</span><b id="ipVersion">—</b></div>
+              <div class="data-cell"><span>PUBLIC IPv4</span><b id="ipV4">—</b></div>
+              <div class="data-cell"><span>PUBLIC IPv6</span><b id="ipV6">—</b></div>
+              <div class="data-cell"><span>TIME ZONE</span><b id="ipTimezone">—</b></div>
+              <div class="data-cell"><span>HOST / DOMAIN</span><b id="ipDomain">—</b></div>
+              <div class="data-cell"><span>POSTAL / COORDINATES</span><b id="ipPostal">—</b></div>
+            </div>
+            <div class="ip-lookup">
+              <div><b>Look up another IP</b><small>Check public IPv4 or IPv6 details from the same lookup provider.</small></div>
+              <div class="ip-lookup-controls"><input id="ipLookupInput" type="text" inputmode="url" autocomplete="off" placeholder="Enter an IPv4 or IPv6 address"><button id="ipLookupButton" type="button">Lookup ↗</button></div>
+              <div id="ipLookupResult" class="lookup-result" hidden></div>
+            </div>
+            <div class="privacy-checks">
+              <div class="subheading"><div><b>Browser privacy signals</b><small>Checks that can run safely on this page</small></div><span id="browserCheckStatus" class="status-pill">CHECKING</span></div>
+              <div class="check-row"><span><i class="check-dot"></i> WebRTC address exposure</span><b id="webrtcStatus">Checking…</b></div>
+              <div class="check-row"><span><i class="check-dot"></i> Time zone &amp; locale</span><b id="localeStatus">—</b></div>
+              <div class="check-row"><span><i class="check-dot"></i> Browser fingerprint details</span><b id="fingerprintStatus">Available</b></div>
+              <div class="fingerprint-grid" id="fingerprintGrid">
+                <div><span>BROWSER / PLATFORM</span><b id="fpBrowser">—</b></div>
+                <div><span>LANGUAGE</span><b id="fpLanguage">—</b></div>
+                <div><span>SCREEN</span><b id="fpScreen">—</b></div>
+                <div><span>TIME ZONE</span><b id="fpTimezone">—</b></div>
+                <div><span>CPU THREADS</span><b id="fpCores">—</b></div>
+                <div><span>COOKIES</span><b id="fpCookies">—</b></div>
+              </div>
+              <div class="privacy-footnote">This is not a complete VPN, DNS-leak, proxy-port, or blacklist audit. Those checks need dedicated server-side tests; browser restrictions prevent this static page from verifying them reliably.</div>
+              <div class="external-checks"><a href="https://whoer.net/" target="_blank" rel="noopener">Advanced IP checks at Whoer ↗</a><a href="https://www.dnsleaktest.com/" target="_blank" rel="noopener">Run a DNS leak test ↗</a><a href="https://whoer.net/port-scanner" target="_blank" rel="noopener">Port scanner ↗</a></div>
+            </div>
+            <div class="api-note" id="ipApiNote">Network details are supplied by IPWho.is. Location is approximate. The free endpoint has a shared daily request limit and does not include VPN / proxy / Tor reputation data.</div>
+          </section>
+
+          <section class="tool-panel" id="panel-speed" role="tabpanel" aria-labelledby="tab-speed" hidden>
+            <div class="panel-heading">
+              <div><span class="kicker">CONNECTION PERFORMANCE</span><h3>Internet speed test</h3><p>Measure latency, jitter, download, and upload using Cloudflare's test endpoints.</p></div>
+              <span class="live-indicator"><i></i> READY TO TEST</span>
+            </div>
+            <div class="speed-stage">
+              <div class="speed-dial"><div class="dial-ring"><span id="speedMainValue">—</span><small id="speedMainUnit">Mbps</small></div><span class="dial-caption" id="speedPhase">PRESS START TO TEST</span></div>
+              <button class="speed-start" id="startSpeedTest" type="button"><span class="start-icon">▶</span><span>Start test</span></button>
+              <div class="speed-progress"><span id="speedProgress"></span></div>
+              <p class="speed-status" id="speedStatus">Ready. Close other downloads for a more accurate result.</p>
+            </div>
+            <div class="speed-results">
+              <div class="speed-result"><span class="result-icon">◷</span><small>PING</small><b id="pingResult">— <em>ms</em></b><span>Idle latency</span></div>
+              <div class="speed-result"><span class="result-icon">≈</span><small>JITTER</small><b id="jitterResult">— <em>ms</em></b><span>Latency variation</span></div>
+              <div class="speed-result"><span class="result-icon">↓</span><small>DOWNLOAD</small><b id="downloadResult">— <em>Mbps</em></b><span>Downlink throughput</span></div>
+              <div class="speed-result"><span class="result-icon">↑</span><small>UPLOAD</small><b id="uploadResult">— <em>Mbps</em></b><span>Uplink throughput</span></div>
+            </div>
+            <div class="speed-note"><b>About this test</b><span>Speed is measured between your browser and Cloudflare's nearest test infrastructure. Ping is browser HTTP round-trip time, not an ICMP ping. Results depend on device load, Wi-Fi, routing, and test-server conditions. Each run transfers about 12 MiB down and 5 MiB up.</span></div>
+          </section>
+
+          <section class="tool-panel" id="panel-downloads" role="tabpanel" aria-labelledby="tab-downloads" hidden>
+            <div class="panel-heading">
+              <div><span class="kicker">UPSTREAM DOWNLOAD CENTER</span><h3>Windows &amp; Office</h3><p>Browse current ISO and installer links sourced from the Massgrave documentation repository.</p></div>
+              <button class="outline-btn" id="refreshDownloads" type="button"><span>↻</span> Sync now</button>
+            </div>
+            <div class="feed-status"><span class="feed-dot" id="feedDot"></span><span id="feedStatus">Connecting to upstream documentation…</span><small id="feedUpdated">—</small></div>
+            <div class="resource-tabs" role="tablist" aria-label="Download type">
+              <button class="resource-tab active" data-resource="win11" type="button" aria-pressed="true">Windows 11</button>
+              <button class="resource-tab" data-resource="win10" type="button" aria-pressed="false">Windows 10</button>
+              <button class="resource-tab" data-resource="office" type="button" aria-pressed="false">Microsoft Office</button>
+            </div>
+            <div class="resource-panel active" id="resource-win11">
+              <div class="resource-controls">
+                <label>EDITION<select id="win11Edition"><option value="consumer">Consumer (Home / Pro)</option><option value="business">Business (Pro / Enterprise)</option><option value="iot">IoT Enterprise</option></select></label>
+                <label>LANGUAGE<select id="win11Language"><option value="English">English</option></select></label>
+                <label>ARCHITECTURE<select id="win11Arch"><option value="x64">x64</option><option value="x86">x86</option><option value="arm64">ARM64</option></select></label>
+              </div>
+              <div class="download-resource-card" id="win11ResourceCard"><span class="resource-kicker">LATEST SOURCE ENTRY</span><h4>Loading Windows 11 links…</h4><p>Reading the latest Windows 11 link table from upstream.</p></div>
+              <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_11_links.md" target="_blank" rel="noopener">View full Windows 11 source page ↗</a> <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_ltsc_links.md" target="_blank" rel="noopener">Windows / IoT LTSC resources ↗</a>
+            </div>
+            <div class="resource-panel" id="resource-win10" hidden>
+              <div class="resource-controls">
+                <label>EDITION<select id="win10Edition"><option value="consumer">Consumer (Home / Pro)</option><option value="business">Business (Pro / Enterprise)</option><option value="iot">IoT Enterprise</option></select></label>
+                <label>LANGUAGE<select id="win10Language"><option value="English">English</option></select></label>
+                <label>ARCHITECTURE<select id="win10Arch"><option value="x64">x64</option><option value="x86">x86</option></select></label>
+              </div>
+              <div class="download-resource-card" id="win10ResourceCard"><span class="resource-kicker">ARCHIVED RELEASE</span><h4>Loading Windows 10 links…</h4><p>Reading the latest Windows 10 link table from upstream.</p></div>
+              <div class="resource-warning">Windows 10 reached end of support on October 14, 2025. The upstream page marks the current ISO set as an archived release; check the ESU information before using Windows 10 online.</div>
+              <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_10_links.md" target="_blank" rel="noopener">View full Windows 10 source page ↗</a> <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_ltsc_links.md" target="_blank" rel="noopener">Windows / IoT LTSC resources ↗</a>
+            </div>
+            <div class="resource-panel" id="resource-office" hidden>
+              <div class="office-intro"><div class="office-badge">365</div><div><b>Microsoft 365 / Office C2R</b><p>Microsoft Click-to-Run installers. Online installers fetch the latest version; offline images may be several months behind.</p></div></div>
+              <div class="office-links" id="officeLinks"><span class="muted-copy">Loading current Office installer links…</span></div>
+              <div class="office-extra"><a href="https://officecdn.microsoft.com/pr/wsus/setup.exe" target="_blank" rel="noopener">Office Deployment Tool ↗</a><a href="https://config.office.com/deploymentsettings" target="_blank" rel="noopener">Office customization tool ↗</a></div>
+              <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/office_c2r_links.md" target="_blank" rel="noopener">View full Office source page ↗</a>
+            </div>
+            <div class="mas-card">
+              <div><span class="resource-kicker">PROJECT DOCUMENTATION</span><h4>Microsoft Activation Scripts (MAS)</h4><p>Read the official open-source project documentation, release notes, and safety guidance. This panel links to the project; it does not execute scripts.</p><small id="masVersion">Checking latest project release…</small></div>
+              <a class="small-btn" href="https://massgrave.dev/" target="_blank" rel="noopener">Open MAS docs ↗</a>
+            </div>
+            <div class="downloads-disclaimer">LILAX is an independent directory, not affiliated with Microsoft or Massgrave. Download links are retrieved from upstream documentation at page load. Always verify the source, edition, language, architecture, and file integrity before installing.</div>
+          </section>
+        </div>
       </div>
     </section>
 
     <section id="downloads" class="section download-section">
       <div class="download-panel reveal">
-        <div class="download-glow"></div>
-        <div class="download-copy">
-          <span class="kicker">LATEST RELEASE</span>
-          <h2>LILAX VPN <em>4.6.7</em></h2>
-          <p>Get the current Windows installer and jump into the LILAX experience.</p>
-          <div class="release-tags"><span>WINDOWS 10/11</span><span>STABLE</span><span>64-BIT</span></div>
-        </div>
-        <div class="download-action">
-          <div class="download-big"><span id="vpnDownloadsLarge">12.4K</span><small>downloads</small></div>
-          <a class="btn btn-primary big" href="https://github.com/noname404-code3/LiLaX_VPN/releases/download/lilax-final/LILAX_v4.6.7_Setup.exe" target="_blank" rel="noopener">Download for Windows <span>↓</span></a>
-          <small class="release-note">Official GitHub release · LILAX_v4.6.7_Setup.exe</small>
-        </div>
+        <div class="download-copy"><span class="kicker">LATEST LILAX RELEASE</span><h2>LILAX VPN <em>4.6.7</em></h2><p>Get the current Windows installer and jump into the LILAX experience.</p><div class="release-tags"><span>WINDOWS 10 / 11</span><span>STABLE</span><span>64-BIT</span></div></div>
+        <div class="download-action"><div class="download-big">v4.6.7 <small>STABLE</small></div><a class="btn btn-primary big" href="https://github.com/noname404-code3/LiLaX_VPN/releases/download/lilax-final/LILAX_v4.6.7_Setup.exe" target="_blank" rel="noopener">Download for Windows <span>↓</span></a><small class="release-note">Official LILAX GitHub release · LILAX_v4.6.7_Setup.exe</small></div>
       </div>
     </section>
 
     <section id="about" class="section about-section">
       <div class="about-mark reveal"><img src="assets/lilax-mark.svg" alt="LILAX"></div>
-      <div class="about-copy reveal">
-        <span class="kicker">WHY LILAX</span>
-        <h2>Less noise.<br><em>More software.</em></h2>
-        <p>We build focused desktop tools that look intentional, feel fast, and stay out of your way. LILAX Labs is a small software playground for useful ideas.</p>
-      </div>
-      <div class="principles reveal">
-        <div><b>01</b><span>Clean by default</span></div>
-        <div><b>02</b><span>Performance first</span></div>
-        <div><b>03</b><span>Built with intent</span></div>
-      </div>
+      <div class="about-copy reveal"><span class="kicker">WHY LILAX</span><h2>Less noise.<br><em>More capability.</em></h2><p>LILAX Labs is a small software workspace for tools that solve real problems. We focus on clarity, performance, and an experience that feels intentional on every screen.</p></div>
+      <div class="principles reveal"><div><b>01</b><span>Useful by design</span></div><div><b>02</b><span>Performance first</span></div><div><b>03</b><span>Transparent sources</span></div></div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="footer-main">
-      <a class="brand" href="#home">
-        <img src="assets/lilax-mark.svg" alt="" class="brand-mark">
-        <span><strong>LILAX</strong><small>LABS</small></span>
-      </a>
-      <p>DEV By OSAxERROR.</p>
-      <a class="github" href="https://github.com/noname404-code3/LiLaX_VPN" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 LILAX Labs</span>
-      <span class="toronto-clock"><i></i> TORONTO, CANADA <b id="torontoTime">--:--:--</b> <small id="torontoDate">---</small></span>
-      <span>Built for Windows</span>
-    </div>
+    <div class="footer-main"><a class="brand" href="#home"><img src="assets/lilax-mark.svg" alt="" class="brand-mark"><span><strong>LILAX</strong><small>LABS</small></span></a><p>DEV BY OSAxERROR.</p><a class="github" href="https://github.com/noname404-code3/LILAX-Labs" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div class="footer-bottom"><span>© 2026 LILAX Labs</span><span class="toronto-clock"><i></i> TORONTO, CANADA <b id="torontoTime">--:--:--</b> <small id="torontoDate">---</small></span><span>BUILT FOR THE WEB</span></div>
   </footer>
-
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
