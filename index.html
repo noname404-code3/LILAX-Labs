@@ -37,13 +37,13 @@
       <div class="hero-copy reveal">
         <div class="eyebrow"><span class="pulse"></span> LILAX LABS <span class="eyebrow-divider">/</span> DIGITAL TOOLKIT</div>
         <h1>Your digital world.<br><em>Under control.</em></h1>
-        <p class="hero-text">A cleaner place for network insights, real-world speed tests, and trusted Windows &amp; Office resources. Built with the LILAX attention to detail.</p>
+        <p class="hero-text">A cleaner place for network insights, real-world speed tests, and Windows, Apple, and Xiaomi firmware resources. Built with the LILAX attention to detail.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#tools">Explore tools <span>↓</span></a>
           <a class="btn btn-ghost" href="#products">Discover LILAX <span>→</span></a>
         </div>
         <div class="hero-stats">
-          <div><b>03</b><span>Tool categories</span></div>
+          <div><b>05</b><span>Tool categories</span></div>
           <div><b>LIVE</b><span>Upstream resources</span></div>
           <div><b>FREE</b><span>Browser-based tools</span></div>
         </div>
@@ -67,8 +67,8 @@
 
     <div class="ticker" aria-label="LILAX features">
       <div class="ticker-track">
-        <div class="ticker-set"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
-        <div class="ticker-set" aria-hidden="true"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
+        <div class="ticker-set"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>XIAOMI FIRMWARE</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
+        <div class="ticker-set" aria-hidden="true"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>XIAOMI FIRMWARE</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
       </div>
     </div>
 
@@ -99,7 +99,7 @@
     <section id="tools" class="section tools-section">
       <div class="section-heading reveal">
         <div><span class="kicker">THE LILAX TOOLKIT</span><h2>Everything you need.<br><em>One workspace.</em></h2></div>
-        <p>Check your connection, measure performance, and find current Windows and Office downloads in one place.</p>
+        <p>Check your connection, measure performance, and browse live Windows, Apple, and Xiaomi firmware resources in one place.</p>
       </div>
 
       <div class="tools-shell reveal">
@@ -108,7 +108,9 @@
           <button class="tool-tab active" id="tab-ip" role="tab" aria-selected="true" aria-controls="panel-ip" data-tool="ip"><span class="tool-tab-icon">◎</span><span><b>IP &amp; Privacy</b><small>Connection identity</small></span><span class="tab-arrow">↗</span></button>
           <button class="tool-tab" id="tab-speed" role="tab" aria-selected="false" aria-controls="panel-speed" data-tool="speed"><span class="tool-tab-icon">⌁</span><span><b>Speed Test</b><small>Ping · jitter · throughput</small></span><span class="tab-arrow">↗</span></button>
           <button class="tool-tab" id="tab-downloads" role="tab" aria-selected="false" aria-controls="panel-downloads" data-tool="downloads"><span class="tool-tab-icon">↓</span><span><b>Windows &amp; Office</b><small>Live download resources</small></span><span class="tab-arrow">↗</span></button>
-          <div class="sidebar-note"><span class="pulse"></span><span>TOOLS RUN IN YOUR BROWSER</span></div>
+          <button class="tool-tab" id="tab-ios" role="tab" aria-selected="false" aria-controls="panel-ios" data-tool="ios"><span class="tool-tab-icon">A</span><span><b>Apple Firmware</b><small>iOS · iPadOS · macOS</small></span><span class="tab-arrow">↗</span></button>
+          <button class="tool-tab" id="tab-xiaomi" role="tab" aria-selected="false" aria-controls="panel-xiaomi" data-tool="xiaomi"><span class="tool-tab-icon">◈</span><span><b>Xiaomi Firmware</b><small>MIUI / HyperOS ROMs</small></span><span class="tab-arrow">↗</span></button>
+          <div class="sidebar-note"><span class="pulse"></span><span>TOOLS &amp; LIVE SOURCE DIRECTORIES</span></div>
         </div>
 
         <div class="tools-content">
@@ -230,6 +232,57 @@
               <a class="small-btn" href="https://massgrave.dev/" target="_blank" rel="noopener">Open MAS docs ↗</a>
             </div>
             <div class="downloads-disclaimer">LILAX is an independent directory, not affiliated with Microsoft or Massgrave. Download links are retrieved from upstream documentation at page load. Always verify the source, edition, language, architecture, and file integrity before installing.</div>
+          </section>
+
+          <section class="tool-panel" id="panel-ios" role="tabpanel" aria-labelledby="tab-ios" hidden>
+            <div class="panel-heading">
+              <div><span class="kicker">APPLE FIRMWARE DIRECTORY</span><h3>iOS &amp; Apple firmware</h3><p>Browse live IPSW releases and device-specific firmware from IPSW Beta. The catalog includes public releases, release candidates, and beta builds.</p></div>
+              <span class="live-indicator"><i></i> LIVE CATALOG</span>
+            </div>
+            <div class="firmware-hero-card apple-firmware-card">
+              <div class="firmware-hero-icon apple-mark" aria-hidden="true">A</div>
+              <div class="firmware-hero-copy">
+                <span class="resource-kicker">UPSTREAM SOURCE · IPSWBETA.DEV</span>
+                <h4>Find the right IPSW for your Apple device</h4>
+                <p>Choose your exact device on the live catalog to see compatible builds, release history, build numbers, and available download links.</p>
+                <a class="firmware-primary-link" href="https://ipswbeta.dev/" target="_blank" rel="noopener noreferrer">Browse IPSW Beta catalog <span>↗</span></a>
+              </div>
+            </div>
+            <div class="firmware-platform-grid" aria-label="Supported Apple firmware categories">
+              <div class="firmware-platform"><span>01</span><b>iPhone</b><small>iOS IPSW releases</small></div>
+              <div class="firmware-platform"><span>02</span><b>iPad</b><small>iPadOS IPSW releases</small></div>
+              <div class="firmware-platform"><span>03</span><b>Mac</b><small>macOS firmware</small></div>
+              <div class="firmware-platform"><span>04</span><b>Apple TV</b><small>tvOS firmware</small></div>
+              <div class="firmware-platform"><span>05</span><b>Apple Vision</b><small>visionOS firmware</small></div>
+            </div>
+            <div class="firmware-safety-note"><b>Before downloading</b><span>Confirm the exact device model and variant before selecting a file. Beta firmware can contain bugs and may affect everyday use; make a backup first. IPSW Beta states that its firmware download links point to Apple's servers. LILAX does not host or modify these files.</span></div>
+            <div class="firmware-source-row"><span>Firmware catalog and install instructions</span><span class="firmware-source-actions"><a href="https://ipswbeta.dev/" target="_blank" rel="noopener noreferrer">Open IPSW Beta ↗</a><a href="https://ipswbeta.dev/how-to-install/" target="_blank" rel="noopener noreferrer">IPSW install guide ↗</a></span></div>
+          </section>
+
+          <section class="tool-panel" id="panel-xiaomi" role="tabpanel" aria-labelledby="tab-xiaomi" hidden>
+            <div class="panel-heading">
+              <div><span class="kicker">XIAOMI FIRMWARE DIRECTORY</span><h3>Xiaomi / Redmi / POCO</h3><p>Browse MIUI and HyperOS firmware listings by device, ROM type, and region through MiFirm.</p></div>
+              <span class="live-indicator"><i></i> LIVE DIRECTORY</span>
+            </div>
+            <div class="firmware-hero-card xiaomi-firmware-card">
+              <div class="firmware-hero-icon" aria-hidden="true">◈</div>
+              <div class="firmware-hero-copy">
+                <span class="resource-kicker">UPSTREAM SOURCE · MIFIRM.NET</span>
+                <h4>Search firmware for your Xiaomi device</h4>
+                <p>Use the model list to find your exact Xiaomi, Redmi, or POCO device, then choose the matching ROM type and region.</p>
+                <a class="firmware-primary-link" href="https://mifirm.net/list/model" target="_blank" rel="noopener noreferrer">Browse all device models <span>↗</span></a>
+              </div>
+            </div>
+            <div class="firmware-link-grid" aria-label="MiFirm download categories">
+              <a class="firmware-link-card" href="https://mifirm.net/list/fastboot" target="_blank" rel="noopener noreferrer"><span class="firmware-link-icon">⇩</span><span><b>Fastboot ROM</b><small>Fastboot firmware packages</small></span><span class="firmware-link-arrow">↗</span></a>
+              <a class="firmware-link-card" href="https://mifirm.net/list/zip" target="_blank" rel="noopener noreferrer"><span class="firmware-link-icon">▣</span><span><b>Recovery ZIP ROM</b><small>Recovery update packages</small></span><span class="firmware-link-arrow">↗</span></a>
+              <a class="firmware-link-card" href="https://mifirm.net/list/eu" target="_blank" rel="noopener noreferrer"><span class="firmware-link-icon">◎</span><span><b>EU ROM</b><small>Xiaomi.eu ROM listings</small></span><span class="firmware-link-arrow">↗</span></a>
+              <a class="firmware-link-card" href="https://mifirm.net/list/twrp" target="_blank" rel="noopener noreferrer"><span class="firmware-link-icon">◇</span><span><b>TWRP</b><small>Recovery-related files</small></span><span class="firmware-link-arrow">↗</span></a>
+              <a class="firmware-link-card" href="https://mifirm.net/list/file" target="_blank" rel="noopener noreferrer"><span class="firmware-link-icon">▤</span><span><b>Files</b><small>Additional device files</small></span><span class="firmware-link-arrow">↗</span></a>
+              <a class="firmware-link-card" href="https://mifirm.net/" target="_blank" rel="noopener noreferrer"><span class="firmware-link-icon">⌕</span><span><b>MiFirm home</b><small>Search and browse the full library</small></span><span class="firmware-link-arrow">↗</span></a>
+            </div>
+            <div class="firmware-safety-note warning"><b>Important: match your exact device</b><span>MiFirm notes that firmware must match the device model. Check the exact model name, product codename, and ROM region (such as Global, EEA, India, or China) before downloading. MiFirm lists both official and unofficial ROMs; read each entry carefully. Installing an incorrect package can make a device unusable. LILAX does not host or verify these files.</span></div>
+            <div class="firmware-source-row"><span>Device list, ROM categories, and current files</span><a href="https://mifirm.net/" target="_blank" rel="noopener noreferrer">Open MiFirm ↗</a></div>
           </section>
         </div>
       </div>

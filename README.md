@@ -36,3 +36,8 @@ The speed test transfers approximately 12 MiB down and 5 MiB up, plus small late
 ## Privacy
 
 The site does not store IP data or browser fingerprint information on a LILAX server. The visitor's browser requests metadata from IPWho.is and test traffic from Cloudflare when the relevant tools are used. The Windows / Office panel fetches public documentation from GitHub's raw content host. These third parties receive the usual connection information needed to serve the requests.
+
+
+## Firmware directories
+
+The Tools section includes external firmware directories for Apple devices (IPSW Beta) and Xiaomi / Redmi / POCO devices (MiFirm). Firmware files remain hosted and served by those upstream sites; LILAX only provides navigation links. Always verify the exact device model, product codename, ROM region, and release type before downloading or installing.

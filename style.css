@@ -380,3 +380,49 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .speed-result{padding:12px}.speed-result>b{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){.gauge-arc,.gauge-needle,.speed-progress span{transition:none!important}}
+
+
+/* Apple + Xiaomi firmware directory panels */
+.firmware-hero-card{display:flex;align-items:center;gap:22px;padding:25px;border:1px solid #e5dcf4;border-radius:20px;background:linear-gradient(115deg,#f6f1ff 0%,#fff 78%);box-shadow:0 12px 32px rgba(85,62,139,.055)}
+.firmware-hero-icon{width:66px;height:66px;flex:0 0 66px;display:grid;place-items:center;border-radius:19px;background:#e9e0fa;color:#7157ad;font-size:34px;font-weight:800}
+.firmware-hero-icon.apple-mark{font-family:Manrope,system-ui,sans-serif;font-size:31px;letter-spacing:-.06em}.xiaomi-firmware-card .firmware-hero-icon{background:#e7f6ed;color:#36845c}
+.firmware-hero-copy{min-width:0}
+.firmware-hero-copy h4{font-size:21px;line-height:1.3;letter-spacing:-.025em;color:#34284f;margin:0 0 7px}
+.firmware-hero-copy p{font-size:14px;line-height:1.7;color:#706583;margin:0 0 15px;max-width:650px}
+.firmware-primary-link{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;border-radius:11px;background:#7659bd;color:#fff;font-size:13px;font-weight:800;box-shadow:0 7px 16px rgba(105,78,170,.18);transition:transform .2s,background .2s}
+.firmware-primary-link:hover{background:#6244a9;transform:translateY(-1px)}
+.firmware-platform-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:15px}
+.firmware-platform{display:grid;gap:6px;padding:14px 12px;border:1px solid #e8e1f2;border-radius:13px;background:#fcfbff;min-width:0}
+.firmware-platform>span{font:700 10px "DM Mono",monospace;color:#9a88bc}
+.firmware-platform b{font-size:13px;color:#3d3156}
+.firmware-platform small{font-size:11px;line-height:1.45;color:#817792}
+.firmware-safety-note{display:grid;gap:6px;margin-top:17px;padding:15px 17px;border:1px solid #e5dcf3;border-radius:13px;background:#f8f5ff}
+.firmware-safety-note b{font-size:13px;color:#4b3b70}
+.firmware-safety-note span{font-size:12px;line-height:1.65;color:#716783}
+.firmware-safety-note.warning{border-color:#eadfc6;background:#fffaf0}
+.firmware-safety-note.warning b{color:#775b2a}
+.firmware-safety-note.warning span{color:#77694e}
+.firmware-source-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:15px;margin-top:13px;border-top:1px solid #ebe5f3;color:#7c718e;font-size:12px}
+.firmware-source-row a{color:#7155b0;font-size:12px;font-weight:800}.firmware-source-actions{display:flex;gap:18px;flex-wrap:wrap}
+.firmware-link-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.firmware-link-card{display:flex;align-items:center;gap:12px;min-width:0;padding:15px;border:1px solid #e7e0f1;border-radius:14px;background:#fff;transition:transform .18s,border-color .18s,box-shadow .18s}
+.firmware-link-card:hover{transform:translateY(-2px);border-color:#cdbde9;box-shadow:0 9px 24px rgba(86,63,137,.08)}
+.firmware-link-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:11px;background:#f0eafb;color:#775db2;font-size:19px}
+.firmware-link-card>span:nth-child(2){display:grid;gap:4px;min-width:0}
+.firmware-link-card b{font-size:13px;color:#42365d}
+.firmware-link-card small{font-size:11px;line-height:1.4;color:#837994}
+.firmware-link-arrow{margin-left:auto;color:#9a89ba;font-size:16px}
+@media(max-width:950px){.firmware-platform-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+  .firmware-hero-card{align-items:flex-start;gap:14px;padding:17px;flex-direction:column}
+  .firmware-hero-icon{width:52px;height:52px;flex-basis:52px;border-radius:15px;font-size:27px}
+  .firmware-hero-copy h4{font-size:19px}
+  .firmware-hero-copy p{font-size:13px}
+  .firmware-primary-link{font-size:12px}
+  .firmware-platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .firmware-platform{padding:12px}
+  .firmware-link-grid{grid-template-columns:1fr}
+  .firmware-link-card{padding:13px}
+  .firmware-safety-note{padding:13px}
+  .firmware-source-row{align-items:flex-start;flex-direction:column}.firmware-source-actions{gap:12px}
+}
