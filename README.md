@@ -5,9 +5,13 @@ A static GitHub Pages site for LILAX products and browser-based network tools.
 ## What's included
 
 - **IP & Privacy:** public IP, approximate geolocation, ISP, organization, ASN, timezone, IP version, browser-visible characteristics, and a WebRTC candidate check.
-- **Speed Test:** ping, jitter, download and upload measurements using Cloudflare's public speed-test endpoints.
+- **Speed Test:** ping, jitter, download and upload measurements using Cloudflare's public speed-test endpoints, with a live SVG gauge that animates during the test.
 - **Windows & Office:** current Windows 10/11 ISO rows and Office Click-to-Run installer links are fetched from the public `massgravel/massgrave.dev` documentation repository at page load. The page also refreshes this feed every 30 minutes while open.
 - **LILAX products:** existing LILAX VPN product and download links.
+
+## Interface
+
+The interface uses a light lavender theme, larger high-contrast typography, responsive layouts, and clearer product, tools, downloads, and about sections. IP results show the full country name and flag when country metadata is available.
 
 ## Deploy
 

@@ -69,6 +69,24 @@ let ipLoaded = false;
 let currentPublicIp = "";
 const IP_API = "https://ipwho.is/";
 
+function countryFlag(countryCode, fallback = "") {
+  const code = String(countryCode || "").trim().toUpperCase();
+  if (/^[A-Z]{2}$/.test(code)) {
+    return [...code].map((letter) => String.fromCodePoint(127397 + letter.charCodeAt(0))).join("");
+  }
+  return fallback || "🌍";
+}
+
+function fullCountryLabel(data) {
+  const countryCode = data?.country_code || data?.countryCode || "";
+  let countryName = data?.country || data?.country_name || "";
+  if (!countryName && countryCode && "DisplayNames" in Intl) {
+    try { countryName = new Intl.DisplayNames(["en"], { type: "region" }).of(countryCode); } catch { /* keep fallback */ }
+  }
+  const flag = data?.flag?.emoji || countryFlag(countryCode);
+  return { countryName: countryName || "Country unavailable", flag };
+}
+
 function text(selector, value) {
   const element = $(selector);
   if (element) element.textContent = value == null || value === "" ? "—" : String(value);
@@ -176,11 +194,12 @@ async function loadIpDetails() {
     currentPublicIp = data.ip;
     const connection = data.connection || {};
     const timezone = data.timezone || {};
-    const country = [data.city, data.region, data.country].filter(Boolean).join(", ");
-    const flag = data.flag?.emoji || "◎";
+    const { countryName, flag } = fullCountryLabel(data);
+    const cityRegion = [data.city, data.region].filter(Boolean).join(", ");
     text("#publicIp", data.ip);
-    text("#ipLocation", country || "Location not provided by lookup service");
+    text("#ipLocation", cityRegion || "City / region not provided by lookup service");
     text("#ipFlag", flag);
+    text("#ipCountryName", countryName);
     text("#ipIsp", connection.isp || "Not available");
     text("#ipOrg", connection.org || "Not available");
     text("#ipAsn", connection.asn ? `AS${String(connection.asn).replace(/^AS/i, "")}` : "Not available");
@@ -208,6 +227,8 @@ async function loadIpDetails() {
   } catch (error) {
     text("#publicIp", "Unavailable");
     text("#ipLocation", "Could not load IP details. Check your connection or try again.");
+    text("#ipFlag", "🌍");
+    text("#ipCountryName", "Country unavailable");
     text("#ipApiNote", `IP lookup unavailable: ${error.message}`);
   }
   await runWebRtcCheck(currentPublicIp);
@@ -249,7 +270,8 @@ async function lookupAnotherIp() {
     const connection = data.connection || {};
     const fields = [
       ["IP ADDRESS", data.ip],
-      ["LOCATION", [data.city, data.region, data.country].filter(Boolean).join(", ")],
+      ["LOCATION", [data.city, data.region].filter(Boolean).join(", ")],
+      ["COUNTRY", `${fullCountryLabel(data).flag} ${fullCountryLabel(data).countryName}`],
       ["ISP", connection.isp],
       ["ORGANIZATION", connection.org],
       ["ASN", connection.asn ? `AS${String(connection.asn).replace(/^AS/i, "")}` : ""],
@@ -277,19 +299,40 @@ $("#ipLookupInput")?.addEventListener("keydown", (event) => {
 /* Browser-based connection test using Cloudflare's public speed-test endpoints */
 const SPEED_BASE = "https://speed.cloudflare.com";
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const GAUGE_VISIBLE_LENGTH = 485;
+
 function setSpeedProgress(value, phase) {
   const progress = $("#speedProgress");
   if (progress) progress.style.width = `${Math.max(0, Math.min(100, value))}%`;
   if (phase) text("#speedPhase", phase.toUpperCase());
 }
+
+function updateSpeedGauge(value, unit = "Mbps", phase = "download") {
+  const needle = $("#speedNeedle");
+  const arc = $("#speedGaugeArc");
+  const numericValue = Number(value);
+  let ratio = 0;
+  if (Number.isFinite(numericValue)) {
+    if (phase === "ping") ratio = 1 - Math.min(Math.max(numericValue, 0), 200) / 200;
+    else ratio = Math.log1p(Math.max(numericValue, 0)) / Math.log1p(1000);
+  }
+  ratio = Math.max(0, Math.min(1, ratio));
+  if (needle) needle.style.transform = `rotate(${-130 + ratio * 260}deg)`;
+  if (arc) arc.style.strokeDashoffset = String(GAUGE_VISIBLE_LENGTH * (1 - ratio));
+  text("#speedMainValue", Number.isFinite(numericValue) ? formatMetric(numericValue) : "—");
+  text("#speedMainUnit", unit);
+}
+
 function median(values) {
   const sorted = [...values].sort((a, b) => a - b);
   const middle = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 }
+
 function formatMetric(value) {
   return Number.isFinite(value) ? (value < 10 ? value.toFixed(2) : value.toFixed(1)) : "—";
 }
+
 function setMetric(selector, value, unit) {
   const element = $(selector);
   if (element) element.innerHTML = `${formatMetric(value)} <em>${unit}</em>`;
@@ -302,8 +345,11 @@ async function measurePing() {
     const response = await fetch(`${SPEED_BASE}/__down?bytes=1&lilax=${Date.now()}-${index}`, { cache: "no-store", credentials: "omit" });
     if (!response.ok) throw new Error(`Ping probe failed (${response.status})`);
     await response.arrayBuffer();
-    values.push(performance.now() - started);
+    const elapsed = performance.now() - started;
+    values.push(elapsed);
+    updateSpeedGauge(elapsed, "ms", "ping");
     setSpeedProgress(5 + ((index + 1) / 7) * 17, "Measuring ping");
+    await sleep(90);
   }
   const ping = median(values);
   const differences = values.slice(1).map((value, index) => Math.abs(value - values[index]));
@@ -316,23 +362,62 @@ async function measureDownload() {
   const started = performance.now();
   const response = await fetch(`${SPEED_BASE}/__down?bytes=${bytes}&lilax=${Date.now()}`, { cache: "no-store", credentials: "omit" });
   if (!response.ok) throw new Error(`Download test failed (${response.status})`);
-  const body = await response.arrayBuffer();
+
+  let received = 0;
+  let lastPaint = started;
+  if (response.body?.getReader) {
+    const reader = response.body.getReader();
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      received += value.byteLength;
+      const now = performance.now();
+      if (now - lastPaint >= 100) {
+        const seconds = Math.max((now - started) / 1000, 0.001);
+        const liveMbps = (received * 8) / seconds / 1_000_000;
+        updateSpeedGauge(liveMbps, "Mbps", "download");
+        setSpeedProgress(28 + (received / bytes) * 39, "Live download speed");
+        text("#speedStatus", `Downloading… ${Math.min(100, (received / bytes) * 100).toFixed(0)}%`);
+        lastPaint = now;
+      }
+    }
+  } else {
+    const body = await response.arrayBuffer();
+    received = body.byteLength;
+  }
   const seconds = Math.max((performance.now() - started) / 1000, 0.001);
-  return (body.byteLength * 8) / seconds / 1_000_000;
+  return (received * 8) / seconds / 1_000_000;
 }
 
 async function measureUpload() {
   const bytes = 5 * 1024 * 1024;
   const payload = new Uint8Array(bytes);
   const started = performance.now();
-  const response = await fetch(`${SPEED_BASE}/__up?lilax=${Date.now()}`, {
-    method: "POST", body: payload, cache: "no-store", credentials: "omit",
-    headers: { "Content-Type": "application/octet-stream" }
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", `${SPEED_BASE}/__up?lilax=${Date.now()}`, true);
+    xhr.responseType = "arraybuffer";
+    xhr.setRequestHeader("Content-Type", "application/octet-stream");
+    xhr.upload.addEventListener("progress", (event) => {
+      if (!event.lengthComputable) return;
+      const seconds = Math.max((performance.now() - started) / 1000, 0.001);
+      const liveMbps = (event.loaded * 8) / seconds / 1_000_000;
+      updateSpeedGauge(liveMbps, "Mbps", "upload");
+      setSpeedProgress(68 + (event.loaded / event.total) * 30, "Live upload speed");
+      text("#speedStatus", `Uploading… ${Math.min(100, (event.loaded / event.total) * 100).toFixed(0)}%`);
+    });
+    xhr.addEventListener("load", () => {
+      if (xhr.status < 200 || xhr.status >= 300) {
+        reject(new Error(`Upload test failed (${xhr.status})`));
+        return;
+      }
+      const seconds = Math.max((performance.now() - started) / 1000, 0.001);
+      resolve((bytes * 8) / seconds / 1_000_000);
+    });
+    xhr.addEventListener("error", () => reject(new Error("Upload request failed. Check network or browser CORS permissions.")));
+    xhr.addEventListener("abort", () => reject(new Error("Upload test was cancelled.")));
+    xhr.send(payload);
   });
-  if (!response.ok) throw new Error(`Upload test failed (${response.status})`);
-  await response.arrayBuffer().catch(() => new ArrayBuffer(0));
-  const seconds = Math.max((performance.now() - started) / 1000, 0.001);
-  return (bytes * 8) / seconds / 1_000_000;
 }
 
 async function runSpeedTest() {
@@ -341,34 +426,32 @@ async function runSpeedTest() {
   button.disabled = true;
   button.innerHTML = '<span class="start-icon">…</span><span>Testing…</span>';
   text("#speedStatus", "Connecting to the nearest Cloudflare test endpoint…");
-  text("#speedMainValue", "—");
   ["#pingResult", "#jitterResult", "#downloadResult", "#uploadResult"].forEach((selector) => text(selector, "—"));
+  updateSpeedGauge(0, "Mbps", "download");
   setSpeedProgress(0, "Starting test");
   try {
+    setSpeedProgress(0, "Measuring ping");
     const { ping, jitter } = await measurePing();
     setMetric("#pingResult", ping, "ms");
     setMetric("#jitterResult", jitter, "ms");
-    text("#speedMainValue", Math.round(ping));
-    text("#speedMainUnit", "ms");
-    text("#speedStatus", "Ping measured. Testing download throughput…");
+    updateSpeedGauge(ping, "ms", "ping");
+    text("#speedStatus", "Ping measured. Testing live download throughput…");
     setSpeedProgress(28, "Testing download");
     const download = await measureDownload();
     setMetric("#downloadResult", download, "Mbps");
-    text("#speedMainValue", formatMetric(download));
-    text("#speedMainUnit", "Mbps");
-    text("#speedStatus", "Download complete. Testing upload throughput…");
+    updateSpeedGauge(download, "Mbps", "download");
+    text("#speedStatus", "Download complete. Testing live upload throughput…");
     setSpeedProgress(68, "Testing upload");
     const upload = await measureUpload();
     setMetric("#uploadResult", upload, "Mbps");
-    text("#speedMainValue", formatMetric(download));
-    text("#speedMainUnit", "Mbps");
+    updateSpeedGauge(upload, "Mbps", "upload");
     setSpeedProgress(100, "Test complete");
     text("#speedStatus", `Completed ${new Date().toLocaleTimeString()}. Download ${formatMetric(download)} Mbps · upload ${formatMetric(upload)} Mbps.`);
   } catch (error) {
     text("#speedStatus", `Test could not finish: ${error.message}. A browser extension, network policy, or endpoint issue may be blocking the test.`);
     setSpeedProgress(0, "Test unavailable");
+    updateSpeedGauge(0, "", "download");
     text("#speedMainValue", "ERR");
-    text("#speedMainUnit", "");
   } finally {
     button.disabled = false;
     button.innerHTML = '<span class="start-icon">▶</span><span>Run again</span>';
