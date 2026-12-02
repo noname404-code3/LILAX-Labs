@@ -81,6 +81,17 @@ createWinterSnow();
     });
   }
 
+  // Extend the KAIRO-inspired reveal rhythm across the entire site, not just the hero.
+  const cinematicTargets = [
+    ".arrival-topline", ".arrival-footer", ".weather-card", ".music-player",
+    ".story-heading", ".software-card", ".toolkit-section > .section-index",
+    ".directory-card", ".workspace-head", ".tools-shell", ".download-panel",
+    ".about-section > .section-index", ".about-mark", ".about-copy", ".principles",
+    ".footer-main", ".footer-bottom"
+  ];
+  const expandedRevealTargets = cinematicTargets.flatMap((selector) => $$(selector));
+  expandedRevealTargets.forEach((element) => element.classList.add("reveal"));
+
   if ("IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -91,7 +102,9 @@ createWinterSnow();
       }
     }, { threshold: 0.01, rootMargin: "0px 0px 180px 0px" });
     $$(".reveal").forEach((el, index) => {
-      el.style.setProperty("--reveal-delay", `${Math.min(index % 5, 4) * 75}ms`);
+      el.style.setProperty("--reveal-delay", `${Math.min(index % 5, 4) * 85}ms`);
+      const direction = index % 6 === 1 ? "left" : index % 6 === 4 ? "right" : index % 6 === 5 ? "zoom" : "up";
+      el.dataset.reveal = el.dataset.reveal || direction;
       revealObserver.observe(el);
     });
   } else {
@@ -105,7 +118,21 @@ createWinterSnow();
     const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
     if (scrollProgress) scrollProgress.style.transform = `scaleX(${ratio})`;
     document.documentElement.style.setProperty("--page-scroll", ratio.toFixed(4));
-    document.documentElement.style.setProperty("--page-parallax", `${Math.min(150, Math.max(0, window.scrollY * 0.11))}px`);
+    document.documentElement.style.setProperty("--page-parallax", `${Math.min(190, Math.max(0, window.scrollY * 0.13))}px`);
+    document.documentElement.style.setProperty("--backdrop-parallax", `${-Math.min(180, window.scrollY * 0.10)}px`);
+    document.documentElement.style.setProperty("--hero-parallax", `${-Math.min(230, window.scrollY * 0.20)}px`);
+    document.documentElement.style.setProperty("--grid-parallax", `${-Math.min(52, window.scrollY * 0.035)}px`);
+    document.documentElement.style.setProperty("--tower-parallax", `${-Math.min(70, window.scrollY * 0.065)}px`);
+    document.documentElement.style.setProperty("--haze-parallax", `${-Math.min(38, window.scrollY * 0.04)}px`);
+    const navWrap = $(".nav-wrap");
+    navWrap?.classList.toggle("is-scrolled", window.scrollY > 36);
+    const chapters = $$("main > section");
+    let activeChapter = 0;
+    chapters.forEach((chapter, index) => { if (chapter.getBoundingClientRect().top <= window.innerHeight * 0.48) activeChapter = index; });
+    const chapterNumber = $("#chapterRailNumber");
+    const chapterFill = $("#chapterRailFill");
+    if (chapterNumber) chapterNumber.textContent = String(activeChapter).padStart(2, "0");
+    if (chapterFill) chapterFill.style.transform = `scaleY(${ratio})`;
     scrollQueued = false;
   };
   window.addEventListener("scroll", () => {
@@ -139,6 +166,23 @@ createWinterSnow();
       });
     }, { passive: true });
     document.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"));
+
+    const tiltCards = $$(".software-card, .directory-card, .weather-card, .download-panel, .tools-shell");
+    tiltCards.forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const box = card.getBoundingClientRect();
+        const x = (event.clientX - box.left) / Math.max(1, box.width) - 0.5;
+        const y = (event.clientY - box.top) / Math.max(1, box.height) - 0.5;
+        card.style.setProperty("--tilt-x", `${(x * 2.6).toFixed(2)}deg`);
+        card.style.setProperty("--tilt-y", `${(-y * 2.6).toFixed(2)}deg`);
+        card.style.setProperty("--spot-x", `${(x + 0.5) * 100}%`);
+        card.style.setProperty("--spot-y", `${(y + 0.5) * 100}%`);
+      }, { passive: true });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--tilt-x", "0deg");
+        card.style.setProperty("--tilt-y", "0deg");
+      });
+    });
   }
 })();
 
@@ -325,7 +369,7 @@ if ($("#ottawaWeatherCard")) {
   window.setInterval(loadOttawaWeather, 15 * 60 * 1000);
 }
 
-/* Compact background music player. Browsers require a deliberate user gesture before audible playback. */
+/* Background soundtrack — attempt autoplay immediately, then unlock on the first gesture if blocked. */
 (function initWeatherMusicPlayer() {
   const audio = $("#lilaxBackgroundMusic");
   const player = $("#backgroundMusicPlayer");
@@ -334,6 +378,8 @@ if ($("#ottawaWeatherCard")) {
   const muteButton = $("#musicMute");
   if (!audio || !player || !playButton || !seek) return;
   audio.volume = 0.34;
+  audio.autoplay = true;
+  audio.loop = true;
 
   const formatTrackTime = (seconds) => {
     const value = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
@@ -343,10 +389,10 @@ if ($("#ottawaWeatherCard")) {
     const playing = !audio.paused && !audio.ended;
     player.classList.toggle("is-playing", playing);
     playButton.setAttribute("aria-label", playing ? "Pause background music" : "Play background music");
-    playButton.title = playing ? "Pause" : "Play";
+    playButton.title = playing ? "Pause" : "Play soundtrack";
     const icon = $("#musicPlayIcon");
     if (icon) icon.innerHTML = playing ? '<path d="M8 5h3v14H8zM14 5h3v14h-3z"/>' : '<path d="m8 5 11 7-11 7z"/>';
-    setWeatherText("musicPlaybackStatus", playing ? "NOW PLAYING · LOOP ENABLED" : "TAP PLAY TO START THE TRACK");
+    if (playing) setWeatherText("musicPlaybackStatus", "NOW PLAYING · LOOP ENABLED");
   };
   const paintTrackTime = () => {
     const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
@@ -354,15 +400,40 @@ if ($("#ottawaWeatherCard")) {
     setWeatherText("musicDuration", formatTrackTime(duration));
     seek.value = duration ? String((audio.currentTime / duration) * 100) : "0";
   };
+  const attemptPlayback = async (statusOnFailure = true) => {
+    if (!audio.paused) return true;
+    try {
+      await audio.play();
+      paintPlaybackState();
+      return true;
+    } catch (error) {
+      if (statusOnFailure) setWeatherText("musicPlaybackStatus", "AUTOPLAY BLOCKED · TAP ANYWHERE TO START");
+      console.info("Browser blocked audible autoplay; waiting for a user gesture.", error?.name || error);
+      return false;
+    }
+  };
+
+  // Try on initial page load / refresh. Chrome, Safari and Firefox may still require a user gesture.
+  const autoplayAttempt = attemptPlayback(true);
+  const unlockOnGesture = async (event) => {
+    if (event?.target?.closest?.("#musicPlayPause")) return;
+    if (audio.paused) await attemptPlayback(true);
+    if (!audio.paused) {
+      window.removeEventListener("pointerdown", unlockOnGesture, true);
+      window.removeEventListener("keydown", unlockOnGesture, true);
+    }
+  };
+  window.addEventListener("pointerdown", unlockOnGesture, { capture: true, passive: true });
+  window.addEventListener("keydown", unlockOnGesture, true);
 
   playButton.addEventListener("click", async () => {
     if (audio.paused) {
-      try { await audio.play(); }
-      catch (error) { setWeatherText("musicPlaybackStatus", "PLAYBACK BLOCKED · PRESS PLAY TO RETRY"); console.warn("Audio playback was blocked:", error); }
+      await attemptPlayback(true);
     } else audio.pause();
     paintPlaybackState();
   });
   audio.addEventListener("play", paintPlaybackState);
+  audio.addEventListener("playing", paintPlaybackState);
   audio.addEventListener("pause", paintPlaybackState);
   audio.addEventListener("ended", paintPlaybackState);
   audio.addEventListener("loadedmetadata", paintTrackTime);
@@ -375,7 +446,7 @@ if ($("#ottawaWeatherCard")) {
     audio.muted = !audio.muted;
     muteButton.classList.toggle("is-muted", audio.muted);
     muteButton.setAttribute("aria-label", audio.muted ? "Unmute background music" : "Mute background music");
-    setWeatherText("musicPlaybackStatus", audio.muted ? "MUTED" : (!audio.paused ? "NOW PLAYING · LOOP ENABLED" : "TAP PLAY TO START THE TRACK"));
+    setWeatherText("musicPlaybackStatus", audio.muted ? "MUTED" : (!audio.paused ? "NOW PLAYING · LOOP ENABLED" : "AUTOPLAY BLOCKED · TAP PLAY"));
   });
   paintPlaybackState();
   paintTrackTime();

@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080811">
   <meta name="description" content="LILAX Labs — live Ottawa weather, internet performance, Windows resources, Apple firmware, and phone-number analysis.">
-  <title>LILAX Labs — Tools & Software</title>
+  <title>LILAX Labs — Cinematic Digital District</title>
   <link rel="icon" href="assets/lilax-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=12">
   <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.17/bundle/libphonenumber-max.js" crossorigin="anonymous"></script>
   <script defer src="config.js"></script>
 </head>
@@ -27,6 +27,8 @@
   </div>
   <div class="page-transition-curtain" id="pageTransitionCurtain" aria-hidden="true"></div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <aside class="chapter-rail" id="chapterRail" aria-hidden="true"><span>SCROLL</span><i><b id="chapterRailFill"></b></i><strong id="chapterRailNumber">00</strong></aside>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
 
   <header class="nav-wrap">
     <nav class="nav" aria-label="Main navigation">
@@ -59,7 +61,7 @@
               <a class="btn btn-primary" href="#tools">Enter the toolkit <span>↓</span></a>
               <a class="btn btn-ghost" href="#products">Explore products <span>↗</span></a>
             </div>
-            <div class="arrival-scroll"><span class="scroll-cue-line"></span><span>SCROLL TO ENTER</span><b>↓</b></div>
+            <div class="arrival-scroll"><span class="scroll-cue-line"></span><span>SCROLL TO EXPLORE</span><b>↓</b></div>
           </div>
           <div class="arrival-side reveal delay">
             <div class="district-clock-card"><div class="district-card-label"><span>LOCAL SYSTEM TIME</span><i></i></div><strong id="districtClockLarge">--:--</strong><span class="district-weather">AFTER DARK <b>·</b> SIGNAL CLEAR</span><div class="clock-card-line"></div><div class="clock-card-bottom"><span>DISTRICT 01</span><span>LATENCY / READY</span></div></div>
@@ -119,7 +121,7 @@
               <div class="weather-attribution">Live weather feed: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://www.msn.com/en-ph/weather/forecast/in-Ottawa,Ontario?loc=eyJsIjoiT3R0YXdhIiwiciI6Ik9udGFyaW8iLCJyMiI6Ik90dGF3YSIsImMiOiJDYW5hZGEiLCJpIjoiQ0EiLCJ0IjoxMDIsImciOiJlbi1waCIsIngiOiItNzUuNjkyNCIsInkiOiI0NS40MjA0In0%3D&weadegreetype=C" target="_blank" rel="noopener noreferrer">MSN Weather</a></div>
             </div>
             <div class="music-player" id="backgroundMusicPlayer">
-              <audio id="lilaxBackgroundMusic" src="assets/lilax-weather-track.mp3" preload="metadata" loop></audio>
+              <audio id="lilaxBackgroundMusic" src="assets/lilax-weather-track.mp3" preload="auto" autoplay loop playsinline></audio>
               <div class="music-player-top">
                 <div class="music-record" aria-hidden="true"><span></span></div>
                 <div class="music-track-copy">
@@ -142,7 +144,7 @@
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg>
                 </button>
               </div>
-              <div class="music-player-foot"><span id="musicPlaybackStatus">TAP PLAY TO START THE TRACK</span><span>LOOP <i></i></span></div>
+              <div class="music-player-foot"><span id="musicPlaybackStatus">AUTO-STARTING SOUNDTRACK…</span><span>LOOP <i></i></span></div>
             </div>
           </div>
         </div>
@@ -410,6 +412,6 @@
     <div class="footer-main"><a class="brand" href="#home"><img src="assets/lilax-mark.svg" alt="" class="brand-mark"><span><strong>LILAX</strong><small>回路 / LABS</small></span></a><p>DEV BY OSAxERROR.</p><a class="github" href="https://github.com/noname404-code3/LILAX-Labs" target="_blank" rel="noopener">GITHUB ↗</a></div>
     <div class="footer-bottom"><span>© 2026 LILAX LABS / DISTRICT 01</span><span class="system-clock"><i></i> SYSTEM TIME <b id="systemTime">--:--:--</b> <small id="systemDate">---</small></span><span>BUILT FOR THE WEB</span></div>
   </footer>
-  <script defer src="script.js"></script>
+  <script defer src="script.js?v=12"></script>
 </body>
 </html>

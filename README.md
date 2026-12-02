@@ -1,11 +1,11 @@
-# LILAX Labs — V11 Ottawa Weather Edition
+# LILAX Labs — V12 Cinematic Motion Edition
 
 A static GitHub Pages workspace with a dark cinematic interface, winter aurora background, Ottawa weather dashboard, compact music player, and five browser-based tool areas.
 
 ## What's included
 
 - **Ottawa Weather:** current conditions, feels-like temperature, today's high/low, humidity, wind, gusts, precipitation, visibility, cloud cover, pressure, dew point, UV index, six hourly points, a seven-day forecast, sunrise and sunset. Weather data refreshes every 15 minutes from Open-Meteo using the Ottawa coordinates from the supplied MSN location. The MSN page is linked inside the card for its full forecast.
-- **Background Music:** the supplied `assets/lilax-weather-track.mp3` is bundled locally. The compact player includes play/pause, animated visualizer, elapsed time, duration, seeking, mute and looping. Playback starts after a visitor presses Play because browsers generally block audible autoplay.
+- **Background Music:** the supplied `assets/lilax-weather-track.mp3` is bundled locally. The compact player includes play/pause, animated visualizer, elapsed time, duration, seeking, mute and looping. The page attempts audible autoplay on load/refresh and retries on the visitor’s first pointer or keyboard interaction if the browser blocks it.
 - **IP & Privacy:** public IP and network metadata, browser details, and privacy checks.
 - **Speed Test:** ping, jitter, download and upload measurements using Cloudflare's public speed-test endpoints. This requires no Cloudflare account, Worker, domain or backend.
 - **Windows & Office:** Windows ISO and Office download resources fetched from public upstream documentation; links open directly at their sources.
@@ -48,3 +48,13 @@ The MP3 supplied for this project is included in `assets/lilax-weather-track.mp3
 ## Privacy
 
 LILAX has no custom backend and does not store visitor files. The browser requests IP metadata from IPWho.is, speed-test data from Cloudflare's public test endpoints, weather data from Open-Meteo, resource documentation from GitHub, and Apple firmware metadata from IPSW.info. Phone-number formatting runs locally in the browser.
+
+
+## V12 cinematic motion and soundtrack
+
+- A restrained city-at-night 3D perspective grid shifts with page scroll.
+- Sections use staggered reveal transitions; the header compacts as the visitor scrolls; navigation includes a transition curtain and the page has a chapter progress rail.
+- Cards use gentle pointer-based tilt and lighting on desktop. Touch layouts and `prefers-reduced-motion` are supported.
+- The soundtrack attempts audible autoplay on page load and refresh. Browser autoplay rules can reject this; the first click/tap or keyboard action then starts playback automatically.
+
+The motion language is an original LILAX implementation inspired by the KAIRO demo's scroll-led night-city presentation. It does not reuse KAIRO branding or photographs.
