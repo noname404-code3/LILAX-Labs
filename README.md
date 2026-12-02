@@ -58,3 +58,8 @@ LILAX has no custom backend and does not store visitor files. The browser reques
 - The soundtrack attempts audible autoplay on page load and refresh. Browser autoplay rules can reject this; the first click/tap or keyboard action then starts playback automatically.
 
 The motion language is an original LILAX implementation inspired by the KAIRO demo's scroll-led night-city presentation. It does not reuse KAIRO branding or photographs.
+
+
+## V13 motion update
+
+See [`docs/CHANGELOG-V13.md`](docs/CHANGELOG-V13.md) for the Lenis smooth-scroll and performance changes.

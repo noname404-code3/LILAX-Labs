@@ -30,158 +30,195 @@ setInterval(updateFestiveCountdowns, 1000);
 
 function createWinterSnow() {
   const layer = $("#snowLayer");
-  if (!layer || Date.now() >= NEW_YEAR_AT || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-  const count = window.innerWidth < 700 ? 24 : 48;
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (!layer || Date.now() >= NEW_YEAR_AT || reducedMotion) return;
+
+  // Fewer, lighter flakes keep the effect decorative rather than GPU-heavy.
+  const smallScreen = window.matchMedia?.("(max-width: 700px)").matches;
+  const count = smallScreen ? 14 : 30;
   const fragment = document.createDocumentFragment();
   for (let index = 0; index < count; index += 1) {
     const flake = document.createElement("span");
     flake.className = "snowflake";
     flake.style.setProperty("--snow-left", `${Math.random() * 100}%`);
     flake.style.setProperty("--snow-delay", `${-Math.random() * 22}s`);
-    flake.style.setProperty("--snow-duration", `${12 + Math.random() * 16}s`);
-    flake.style.setProperty("--snow-size", `${2 + Math.random() * 4}px`);
-    flake.style.setProperty("--snow-drift", `${-40 + Math.random() * 80}px`);
+    flake.style.setProperty("--snow-duration", `${15 + Math.random() * 19}s`);
+    flake.style.setProperty("--snow-size", `${1.5 + Math.random() * 3}px`);
+    flake.style.setProperty("--snow-drift", `${-32 + Math.random() * 64}px`);
+    flake.style.setProperty("--snow-depth", `${(0.18 + Math.random() * 0.72).toFixed(2)}`);
     fragment.append(flake);
   }
   layer.replaceChildren(fragment);
 }
 createWinterSnow();
 
-/* Cinematic arrival sequence: loader, scroll reveals, page transitions and subtle parallax. */
+/* LILAX motion engine — Lenis scroll, low-cost reveals, and pointer-driven snowfall. */
 (function initLILAXMotion() {
   const loader = $("#siteLoader");
   const progressText = $("#loaderProgress");
   const progressBar = $("#loaderProgressBar");
-  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const reducedMotion = Boolean(reducedMotionQuery?.matches);
 
   if (loader) {
-    let progress = 0;
     const paintProgress = (value) => {
-      progress = Math.max(progress, Math.min(100, Math.round(value)));
-      if (progressText) progressText.textContent = `${progress}%`;
-      if (progressBar) progressBar.style.transform = `scaleX(${progress / 100})`;
+      if (progressText) progressText.textContent = `${Math.max(0, Math.min(100, Math.round(value)))}%`;
+      if (progressBar) progressBar.style.transform = `scaleX(${Math.max(0, Math.min(100, value)) / 100})`;
     };
     paintProgress(0);
-    const began = performance.now();
-    let rafId = 0;
+    const startedAt = performance.now();
+    let progressFrame = 0;
     const animateProgress = (now) => {
-      const elapsed = now - began;
-      paintProgress(Math.min(92, (elapsed / 850) * 92));
-      if (elapsed < 850) rafId = requestAnimationFrame(animateProgress);
+      const elapsed = now - startedAt;
+      paintProgress(Math.min(92, elapsed / 7.5));
+      if (elapsed < 690) progressFrame = requestAnimationFrame(animateProgress);
     };
-    if (!reducedMotion) rafId = requestAnimationFrame(animateProgress);
-    const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
-    const safety = new Promise((resolve) => setTimeout(resolve, 1100));
+    if (!reducedMotion) progressFrame = requestAnimationFrame(animateProgress);
+    const loaded = document.readyState === "complete"
+      ? Promise.resolve()
+      : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+    const safety = new Promise((resolve) => setTimeout(resolve, 850));
     Promise.race([loaded, safety]).then(() => {
-      if (rafId) cancelAnimationFrame(rafId);
+      if (progressFrame) cancelAnimationFrame(progressFrame);
       paintProgress(100);
       document.body.classList.add("site-ready");
-      setTimeout(() => { loader.classList.add("is-done"); loader.setAttribute("aria-hidden", "true"); }, reducedMotion ? 0 : 260);
-      setTimeout(() => loader.remove(), reducedMotion ? 100 : 1050);
+      setTimeout(() => {
+        loader.classList.add("is-done");
+        loader.setAttribute("aria-hidden", "true");
+      }, reducedMotion ? 0 : 120);
+      setTimeout(() => loader.remove(), reducedMotion ? 80 : 720);
     });
   }
 
-  // Extend the KAIRO-inspired reveal rhythm across the entire site, not just the hero.
-  const cinematicTargets = [
+  // Short, transform-only section reveals; no blur or permanent will-change layers.
+  const revealGroups = [
     ".arrival-topline", ".arrival-footer", ".weather-card", ".music-player",
     ".story-heading", ".software-card", ".toolkit-section > .section-index",
     ".directory-card", ".workspace-head", ".tools-shell", ".download-panel",
     ".about-section > .section-index", ".about-mark", ".about-copy", ".principles",
     ".footer-main", ".footer-bottom"
   ];
-  const expandedRevealTargets = cinematicTargets.flatMap((selector) => $$(selector));
-  expandedRevealTargets.forEach((element) => element.classList.add("reveal"));
+  revealGroups.flatMap((selector) => $$(selector)).forEach((element) => element.classList.add("reveal"));
 
-  if ("IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
+  if (!reducedMotion && "IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
-          revealObserver.unobserve(entry.target);
+          observer.unobserve(entry.target);
         }
-      }
-    }, { threshold: 0.01, rootMargin: "0px 0px 180px 0px" });
-    $$(".reveal").forEach((el, index) => {
-      el.style.setProperty("--reveal-delay", `${Math.min(index % 5, 4) * 85}ms`);
-      const direction = index % 6 === 1 ? "left" : index % 6 === 4 ? "right" : index % 6 === 5 ? "zoom" : "up";
-      el.dataset.reveal = el.dataset.reveal || direction;
-      revealObserver.observe(el);
+      });
+    }, { threshold: 0.02, rootMargin: "0px 0px 100px 0px" });
+    $$(".reveal").forEach((element, index) => {
+      element.style.setProperty("--reveal-delay", `${Math.min(index % 3, 2) * 45}ms`);
+      revealObserver.observe(element);
     });
   } else {
-    $$(".reveal").forEach((el) => el.classList.add("visible"));
+    $$(".reveal").forEach((element) => element.classList.add("visible"));
+  }
+
+  // Native scroll remains the fallback when the CDN is unavailable or motion is reduced.
+  let lenis = null;
+  if (!reducedMotion && typeof window.Lenis === "function") {
+    try {
+      lenis = new window.Lenis({
+        autoRaf: true,
+        lerp: 0.095,
+        smoothWheel: true,
+        wheelMultiplier: 0.88,
+        touchMultiplier: 1,
+        syncTouch: false,
+        anchors: { offset: -94 }
+      });
+      window.lilaxLenis = lenis;
+    } catch (error) {
+      console.warn("LILAX smooth scroll unavailable; using native scrolling.", error);
+      lenis = null;
+    }
   }
 
   const scrollProgress = $("#scrollProgress");
+  const chapterFill = $("#chapterRailFill");
+  const navWrap = $(".nav-wrap");
   let scrollQueued = false;
   const updateScroll = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    const ratio = Math.max(0, Math.min(1, scrollTop / maxScroll));
     if (scrollProgress) scrollProgress.style.transform = `scaleX(${ratio})`;
-    document.documentElement.style.setProperty("--page-scroll", ratio.toFixed(4));
-    document.documentElement.style.setProperty("--page-parallax", `${Math.min(190, Math.max(0, window.scrollY * 0.13))}px`);
-    document.documentElement.style.setProperty("--backdrop-parallax", `${-Math.min(180, window.scrollY * 0.10)}px`);
-    document.documentElement.style.setProperty("--hero-parallax", `${-Math.min(230, window.scrollY * 0.20)}px`);
-    document.documentElement.style.setProperty("--grid-parallax", `${-Math.min(52, window.scrollY * 0.035)}px`);
-    document.documentElement.style.setProperty("--tower-parallax", `${-Math.min(70, window.scrollY * 0.065)}px`);
-    document.documentElement.style.setProperty("--haze-parallax", `${-Math.min(38, window.scrollY * 0.04)}px`);
-    const navWrap = $(".nav-wrap");
-    navWrap?.classList.toggle("is-scrolled", window.scrollY > 36);
-    const chapters = $$("main > section");
-    let activeChapter = 0;
-    chapters.forEach((chapter, index) => { if (chapter.getBoundingClientRect().top <= window.innerHeight * 0.48) activeChapter = index; });
-    const chapterNumber = $("#chapterRailNumber");
-    const chapterFill = $("#chapterRailFill");
-    if (chapterNumber) chapterNumber.textContent = String(activeChapter).padStart(2, "0");
     if (chapterFill) chapterFill.style.transform = `scaleY(${ratio})`;
+    navWrap?.classList.toggle("is-scrolled", scrollTop > 36);
     scrollQueued = false;
   };
-  window.addEventListener("scroll", () => {
-    if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(updateScroll); }
-  }, { passive: true });
+  const queueScrollUpdate = () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(updateScroll);
+  };
+  if (lenis) lenis.on("scroll", queueScrollUpdate);
+  else window.addEventListener("scroll", queueScrollUpdate, { passive: true });
+  window.addEventListener("resize", queueScrollUpdate, { passive: true });
   updateScroll();
 
-  const curtain = $("#pageTransitionCurtain");
-  document.addEventListener("click", (event) => {
-    const link = event.target.closest('a[href^="#"]');
-    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const target = document.querySelector(link.getAttribute("href"));
-    if (!target) return;
-    event.preventDefault();
-    curtain?.classList.add("active");
-    setTimeout(() => {
-      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-      if (history.replaceState) history.replaceState(null, "", link.getAttribute("href"));
-      setTimeout(() => curtain?.classList.remove("active"), reducedMotion ? 0 : 360);
-    }, reducedMotion ? 0 : 120);
-  });
+  // A tiny observer updates the chapter counter without measuring every section on every scroll frame.
+  const chapters = $$("main > section");
+  const chapterNumber = $("#chapterRailNumber");
+  if (chapterNumber && chapters.length && "IntersectionObserver" in window) {
+    const chapterObserver = new IntersectionObserver((entries) => {
+      const current = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (current) chapterNumber.textContent = String(chapters.indexOf(current.target)).padStart(2, "0");
+    }, { rootMargin: "-38% 0px -48% 0px", threshold: [0, 0.15, 0.35, 0.6] });
+    chapters.forEach((chapter) => chapterObserver.observe(chapter));
+  }
 
+  // Pointer motion gently pushes individual snowflakes. Updates are coalesced to one RAF.
   const cursor = $("#cursorAura");
-  if (cursor && matchMedia("(pointer:fine)").matches && !reducedMotion) {
-    let cursorFrame = 0;
-    window.addEventListener("pointermove", (event) => {
-      if (cursorFrame) cancelAnimationFrame(cursorFrame);
-      cursorFrame = requestAnimationFrame(() => {
-        cursor.style.transform = `translate3d(${event.clientX - 110}px, ${event.clientY - 110}px, 0)`;
-        cursor.classList.add("is-visible");
-      });
-    }, { passive: true });
-    document.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"));
+  const snowflakes = $$(".snowflake", $("#snowLayer") || document);
+  const finePointer = window.matchMedia?.("(pointer: fine)").matches;
+  if (finePointer && !reducedMotion && (cursor || snowflakes.length)) {
+    let pointerFrame = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+    let pointerClientX = window.innerWidth / 2;
+    let pointerClientY = window.innerHeight / 2;
 
-    const tiltCards = $$(".software-card, .directory-card, .weather-card, .download-panel, .tools-shell");
-    tiltCards.forEach((card) => {
-      card.addEventListener("pointermove", (event) => {
-        const box = card.getBoundingClientRect();
-        const x = (event.clientX - box.left) / Math.max(1, box.width) - 0.5;
-        const y = (event.clientY - box.top) / Math.max(1, box.height) - 0.5;
-        card.style.setProperty("--tilt-x", `${(x * 2.6).toFixed(2)}deg`);
-        card.style.setProperty("--tilt-y", `${(-y * 2.6).toFixed(2)}deg`);
-        card.style.setProperty("--spot-x", `${(x + 0.5) * 100}%`);
-        card.style.setProperty("--spot-y", `${(y + 0.5) * 100}%`);
-      }, { passive: true });
-      card.addEventListener("pointerleave", () => {
-        card.style.setProperty("--tilt-x", "0deg");
-        card.style.setProperty("--tilt-y", "0deg");
-      });
+    const animatePointer = () => {
+      currentX += (targetX - currentX) * 0.14;
+      currentY += (targetY - currentY) * 0.14;
+      if (cursor) {
+        cursor.style.transform = `translate3d(${pointerClientX - 74}px, ${pointerClientY - 74}px, 0)`;
+      }
+      if (snowflakes.length) {
+        snowflakes.forEach((flake) => {
+          const depth = Number.parseFloat(flake.style.getPropertyValue("--snow-depth")) || 0.4;
+          flake.style.transform = `translate3d(${(currentX * depth).toFixed(1)}px, ${(currentY * depth).toFixed(1)}px, 0)`;
+        });
+      }
+      if (Math.abs(targetX - currentX) > 0.18 || Math.abs(targetY - currentY) > 0.18) {
+        pointerFrame = requestAnimationFrame(animatePointer);
+      } else {
+        pointerFrame = 0;
+      }
+    };
+
+    window.addEventListener("pointermove", (event) => {
+      pointerClientX = event.clientX;
+      pointerClientY = event.clientY;
+      targetX = ((event.clientX / Math.max(1, window.innerWidth)) - 0.5) * 52;
+      targetY = ((event.clientY / Math.max(1, window.innerHeight)) - 0.5) * 36;
+      cursor?.classList.add("is-visible");
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(animatePointer);
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", () => {
+      targetX = 0;
+      targetY = 0;
+      cursor?.classList.remove("is-visible");
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(animatePointer);
     });
   }
 })();

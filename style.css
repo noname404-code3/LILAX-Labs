@@ -1011,3 +1011,88 @@ body>*:not(.site-backdrop):not(.snow-layer):not(.site-loader):not(.page-transiti
 }
 
 @media (prefers-reduced-motion:no-preference) { .download-panel { position:relative; overflow:hidden; } .download-panel:before { z-index:0; } .download-panel>* { position:relative; z-index:1; } }
+
+
+/* V13 performance pass — Lenis smooth scroll with stable, low-cost visual layers. */
+html { scroll-behavior: auto !important; }
+html.lenis, html.lenis body { height: auto; }
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+html.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+html.lenis.lenis-stopped { overflow: hidden; }
+html.lenis.lenis-scrolling iframe { pointer-events: none; }
+
+/* Keep the full-page image static: no scroll-linked full-viewport transforms. */
+body:before { transform: none !important; }
+.site-backdrop, .arrival-background {
+  transform: none !important;
+  translate: none !important;
+  will-change: auto !important;
+}
+.site-backdrop { transition: none !important; }
+.arrival-background { backface-visibility: hidden; }
+.arrival-background:after { animation: none !important; }
+.city-grid {
+  transform: perspective(520px) rotateX(66deg) !important;
+  filter: none !important;
+}
+.city-haze { filter: blur(58px) !important; opacity: .16 !important; animation: none !important; translate: none !important; }
+.city-tower { translate: none !important; opacity: .46 !important; }
+.city-orbit { translate: none !important; animation: none !important; opacity: .34 !important; }
+
+/* Remove the costly 3D tilt/filter stack from large content cards. */
+.reveal {
+  opacity: 0;
+  filter: none !important;
+  transform: translate3d(0, 18px, 0) !important;
+  transition: opacity .52s ease, transform .56s cubic-bezier(.2,.72,.2,1) !important;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: auto !important;
+}
+.reveal[data-reveal="left"], .reveal[data-reveal="right"], .reveal[data-reveal="zoom"] {
+  transform: translate3d(0, 18px, 0) !important;
+}
+.reveal.visible { opacity: 1 !important; filter: none !important; transform: translate3d(0, 0, 0) !important; }
+.software-card, .directory-card, .weather-card, .download-panel, .tools-shell {
+  transform: none !important;
+  transform-style: flat !important;
+  will-change: auto !important;
+  transition: border-color .22s ease, box-shadow .22s ease, background-color .22s ease !important;
+}
+.software-card:hover, .directory-card:hover, .weather-card:hover, .download-panel:hover, .tools-shell:hover {
+  transform: none !important;
+}
+.software-card:after, .directory-card:after, .weather-card:after, .download-panel:after { display: none !important; }
+.download-panel:before { animation: none !important; opacity: 0 !important; }
+.arrival-scroll { animation-duration: 3.6s !important; }
+
+/* Snowfall uses the individual translate property for its fall animation.
+   The JS controls transform separately to add a gentle cursor breeze. */
+.snow-layer { contain: strict; }
+.snowflake {
+  box-shadow: 0 0 4px rgba(198,224,255,.55) !important;
+  transform: translate3d(0,0,0);
+  animation-name: snowFallV13 !important;
+}
+@keyframes snowFallV13 {
+  from { translate: 0 -14px; opacity: .52; }
+  to { translate: var(--snow-drift) 110vh; opacity: .12; }
+}
+.cursor-aura {
+  width: 148px !important;
+  height: 148px !important;
+  background: radial-gradient(circle, rgba(143,105,242,.10), transparent 70%) !important;
+  will-change: auto !important;
+}
+
+/* Reduce expensive overlays and motion on compact / low-motion devices. */
+@media (max-width: 700px) {
+  .snowflake { box-shadow: 0 0 3px rgba(198,224,255,.45) !important; }
+  .city-haze, .city-orbit { display: none !important; }
+  .nav-wrap { backdrop-filter: blur(8px) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .snow-layer, .cursor-aura, .chapter-rail, .page-transition-curtain { display: none !important; }
+  .reveal, .reveal.visible { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .city-orbit, .city-haze, .arrival-background:after { animation: none !important; }
+}
