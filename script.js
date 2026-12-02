@@ -3,6 +3,75 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
+/* Theme switcher and seasonal winter layer. Countdown dates use Sri Lanka time (Asia/Colombo). */
+function setSiteTheme(theme) {
+  const selected = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = selected;
+  const button = document.getElementById("themeToggle");
+  if (button) {
+    const dark = selected === "dark";
+    button.setAttribute("aria-pressed", String(dark));
+    button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    const icon = button.querySelector(".theme-toggle-icon");
+    const label = button.querySelector(".theme-toggle-label");
+    if (icon) icon.textContent = dark ? "☀" : "☾";
+    if (label) label.textContent = dark ? "Light" : "Dark";
+  }
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = selected === "dark" ? "#100c1e" : "#f6f2ff";
+}
+
+let savedTheme = "light";
+try {
+  const storedTheme = localStorage.getItem("lilax-theme");
+  savedTheme = storedTheme === "dark" || storedTheme === "light" ? storedTheme : (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+} catch {}
+setSiteTheme(savedTheme);
+$("#themeToggle")?.addEventListener("click", () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setSiteTheme(next);
+  try { localStorage.setItem("lilax-theme", next); } catch {}
+});
+
+const CHRISTMAS_AT = new Date("2026-12-25T00:00:00+05:30").getTime();
+const NEW_YEAR_AT = new Date("2027-01-01T00:00:00+05:30").getTime();
+function formatCountdown(target, completedLabel) {
+  const remaining = Math.max(0, target - Date.now());
+  if (remaining <= 0) return completedLabel;
+  const totalSeconds = Math.floor(remaining / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return `${days}d ${String(hours).padStart(2, "0")}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+}
+function updateFestiveCountdowns() {
+  text("#christmasCount", formatCountdown(CHRISTMAS_AT, "Merry Christmas!"));
+  text("#newYearCount", formatCountdown(NEW_YEAR_AT, "Happy New Year 2027!"));
+  if (Date.now() >= NEW_YEAR_AT) $("#snowLayer")?.replaceChildren();
+}
+updateFestiveCountdowns();
+setInterval(updateFestiveCountdowns, 1000);
+
+function createWinterSnow() {
+  const layer = $("#snowLayer");
+  if (!layer || Date.now() >= NEW_YEAR_AT || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const count = window.innerWidth < 700 ? 24 : 48;
+  const fragment = document.createDocumentFragment();
+  for (let index = 0; index < count; index += 1) {
+    const flake = document.createElement("span");
+    flake.className = "snowflake";
+    flake.style.setProperty("--snow-left", `${Math.random() * 100}%`);
+    flake.style.setProperty("--snow-delay", `${-Math.random() * 22}s`);
+    flake.style.setProperty("--snow-duration", `${12 + Math.random() * 16}s`);
+    flake.style.setProperty("--snow-size", `${2 + Math.random() * 4}px`);
+    flake.style.setProperty("--snow-drift", `${-40 + Math.random() * 80}px`);
+    fragment.append(flake);
+  }
+  layer.replaceChildren(fragment);
+}
+createWinterSnow();
+
 /* Scroll reveals */
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver((entries) => {
@@ -49,6 +118,8 @@ function activateTool(name) {
   });
   if (name === "ip" && !ipLoaded) loadIpDetails();
   if (name === "downloads" && !downloadsLoaded) syncDownloadFeeds();
+  if (name === "ios" && !appleFirmwareInitialized) initAppleFirmware();
+  if (name === "xiaomi" && !xiaomiFirmwareInitialized) initXiaomiFirmware();
 }
 
 $$(".tool-tab").forEach((tab) => {
@@ -562,10 +633,11 @@ $("#ipLookupInput")?.addEventListener("keydown", (event) => {
   if (event.key === "Enter") lookupAnotherIp();
 });
 
-/* Browser-based connection test using Cloudflare's public speed-test endpoints */
+/* Reliable browser speed test using Cloudflare's public test endpoints.
+   XHR is used deliberately: it exposes progress events and has native timeout/error handling. */
 const SPEED_BASE = "https://speed.cloudflare.com";
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const GAUGE_VISIBLE_LENGTH = 485;
+let speedTestInProgress = false;
 
 function setSpeedProgress(value, phase) {
   const progress = $("#speedProgress");
@@ -604,18 +676,75 @@ function setMetric(selector, value, unit) {
   if (element) element.innerHTML = `${formatMetric(value)} <em>${unit}</em>`;
 }
 
+function speedXhr({ method = "GET", url, body = null, timeout = 120000, idleTimeout = 30000, onDownloadProgress, onUploadProgress }) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    const started = performance.now();
+    let settled = false;
+    let idleTimer = null;
+    const clearTimers = () => {
+      if (idleTimer) clearTimeout(idleTimer);
+      idleTimer = null;
+    };
+    const fail = (message) => {
+      if (settled) return;
+      settled = true;
+      clearTimers();
+      reject(new Error(message));
+    };
+    const markActivity = () => {
+      clearTimers();
+      idleTimer = setTimeout(() => {
+        fail("No data arrived for 30 seconds. The speed test stopped safely; check the connection and retry.");
+        try { xhr.abort(); } catch {}
+      }, idleTimeout);
+    };
+
+    xhr.open(method, url, true);
+    xhr.responseType = "arraybuffer";
+    xhr.timeout = timeout;
+    if (body) xhr.setRequestHeader("Content-Type", "application/octet-stream");
+    if (typeof onDownloadProgress === "function") {
+      xhr.addEventListener("progress", (event) => { markActivity(); onDownloadProgress(event, started); });
+    }
+    if (typeof onUploadProgress === "function") {
+      xhr.upload.addEventListener("progress", (event) => { markActivity(); onUploadProgress(event, started); });
+    }
+    xhr.addEventListener("load", () => {
+      if (settled) return;
+      clearTimers();
+      if (xhr.status < 200 || xhr.status >= 300) {
+        fail(`Cloudflare endpoint returned HTTP ${xhr.status}`);
+        return;
+      }
+      settled = true;
+      resolve({
+        bytes: xhr.response?.byteLength || 0,
+        elapsed: Math.max(performance.now() - started, 1),
+        status: xhr.status
+      });
+    });
+    xhr.addEventListener("error", () => fail("Network error while contacting Cloudflare. Check your connection or browser extensions."));
+    xhr.addEventListener("timeout", () => fail("The speed test timed out because the network stopped responding."));
+    xhr.addEventListener("abort", () => fail("The speed test request was cancelled."));
+    markActivity();
+    try { xhr.send(body); }
+    catch (error) { fail(error?.message || "Could not start the speed test request."); }
+  });
+}
+
 async function measurePing() {
   const values = [];
   for (let index = 0; index < 7; index += 1) {
-    const started = performance.now();
-    const response = await fetch(`${SPEED_BASE}/__down?bytes=1&lilax=${Date.now()}-${index}`, { cache: "no-store", credentials: "omit" });
-    if (!response.ok) throw new Error(`Ping probe failed (${response.status})`);
-    await response.arrayBuffer();
-    const elapsed = performance.now() - started;
-    values.push(elapsed);
-    updateSpeedGauge(elapsed, "ms", "ping");
-    setSpeedProgress(5 + ((index + 1) / 7) * 17, "Measuring ping");
-    await sleep(90);
+    const result = await speedXhr({
+      url: `${SPEED_BASE}/__down?bytes=1&lilax=${Date.now()}-${index}`,
+      timeout: 12000
+    });
+    values.push(result.elapsed);
+    const current = median(values);
+    updateSpeedGauge(current, "ms", "ping");
+    setSpeedProgress(4 + ((index + 1) / 7) * 20, `Measuring ping ${index + 1}/7`);
+    text("#speedStatus", `Latency probe ${index + 1} of 7… ${formatMetric(result.elapsed)} ms`);
   }
   const ping = median(values);
   const differences = values.slice(1).map((value, index) => Math.abs(value - values[index]));
@@ -624,106 +753,442 @@ async function measurePing() {
 }
 
 async function measureDownload() {
-  const bytes = 12 * 1024 * 1024;
-  const started = performance.now();
-  const response = await fetch(`${SPEED_BASE}/__down?bytes=${bytes}&lilax=${Date.now()}`, { cache: "no-store", credentials: "omit" });
-  if (!response.ok) throw new Error(`Download test failed (${response.status})`);
-
-  let received = 0;
-  let lastPaint = started;
-  if (response.body?.getReader) {
-    const reader = response.body.getReader();
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      received += value.byteLength;
-      const now = performance.now();
-      if (now - lastPaint >= 100) {
-        const seconds = Math.max((now - started) / 1000, 0.001);
-        const liveMbps = (received * 8) / seconds / 1_000_000;
-        updateSpeedGauge(liveMbps, "Mbps", "download");
-        setSpeedProgress(28 + (received / bytes) * 39, "Live download speed");
-        text("#speedStatus", `Downloading… ${Math.min(100, (received / bytes) * 100).toFixed(0)}%`);
-        lastPaint = now;
-      }
+  const expectedBytes = 12 * 1024 * 1024;
+  text("#speedStatus", "Receiving download test data…");
+  const result = await speedXhr({
+    url: `${SPEED_BASE}/__down?bytes=${expectedBytes}&lilax=${Date.now()}`,
+    timeout: 150000,
+    onDownloadProgress(event, started) {
+      const received = event.loaded || 0;
+      const elapsed = Math.max((performance.now() - started) / 1000, 0.001);
+      const liveMbps = (received * 8) / elapsed / 1_000_000;
+      if (received > 0) updateSpeedGauge(liveMbps, "Mbps", "download");
+      const progress = event.lengthComputable && event.total > 0 ? received / event.total : received / expectedBytes;
+      setSpeedProgress(24 + Math.min(1, progress) * 39, "Live download speed");
+      text("#speedStatus", `Downloading… ${Math.min(100, progress * 100).toFixed(0)}%`);
     }
-  } else {
-    const body = await response.arrayBuffer();
-    received = body.byteLength;
-  }
-  const seconds = Math.max((performance.now() - started) / 1000, 0.001);
-  return (received * 8) / seconds / 1_000_000;
+  });
+  const bytes = result.bytes || expectedBytes;
+  if (!bytes) throw new Error("The download endpoint returned an empty response.");
+  return (bytes * 8) / (result.elapsed / 1000) / 1_000_000;
 }
 
 async function measureUpload() {
   const bytes = 5 * 1024 * 1024;
   const payload = new Uint8Array(bytes);
-  const started = performance.now();
-  return new Promise((resolve, reject) => {
-    const xhr = new XMLHttpRequest();
-    xhr.open("POST", `${SPEED_BASE}/__up?lilax=${Date.now()}`, true);
-    xhr.responseType = "arraybuffer";
-    xhr.setRequestHeader("Content-Type", "application/octet-stream");
-    xhr.upload.addEventListener("progress", (event) => {
-      if (!event.lengthComputable) return;
-      const seconds = Math.max((performance.now() - started) / 1000, 0.001);
-      const liveMbps = (event.loaded * 8) / seconds / 1_000_000;
+  text("#speedStatus", "Sending upload test data…");
+  const result = await speedXhr({
+    method: "POST",
+    url: `${SPEED_BASE}/__up?lilax=${Date.now()}`,
+    body: payload,
+    timeout: 150000,
+    onUploadProgress(event, started) {
+      if (!event.lengthComputable || !event.total) return;
+      const elapsed = Math.max((performance.now() - started) / 1000, 0.001);
+      const liveMbps = (event.loaded * 8) / elapsed / 1_000_000;
       updateSpeedGauge(liveMbps, "Mbps", "upload");
-      setSpeedProgress(68 + (event.loaded / event.total) * 30, "Live upload speed");
-      text("#speedStatus", `Uploading… ${Math.min(100, (event.loaded / event.total) * 100).toFixed(0)}%`);
-    });
-    xhr.addEventListener("load", () => {
-      if (xhr.status < 200 || xhr.status >= 300) {
-        reject(new Error(`Upload test failed (${xhr.status})`));
-        return;
-      }
-      const seconds = Math.max((performance.now() - started) / 1000, 0.001);
-      resolve((bytes * 8) / seconds / 1_000_000);
-    });
-    xhr.addEventListener("error", () => reject(new Error("Upload request failed. Check network or browser CORS permissions.")));
-    xhr.addEventListener("abort", () => reject(new Error("Upload test was cancelled.")));
-    xhr.send(payload);
+      const progress = event.loaded / event.total;
+      setSpeedProgress(63 + Math.min(1, progress) * 36, "Live upload speed");
+      text("#speedStatus", `Uploading… ${Math.min(100, progress * 100).toFixed(0)}%`);
+    }
   });
+  return (bytes * 8) / (result.elapsed / 1000) / 1_000_000;
 }
 
 async function runSpeedTest() {
   const button = $("#startSpeedTest");
-  if (!button || button.disabled) return;
+  if (!button || speedTestInProgress) return;
+  speedTestInProgress = true;
   button.disabled = true;
   button.innerHTML = '<span class="start-icon">…</span><span>Testing…</span>';
-  text("#speedStatus", "Connecting to the nearest Cloudflare test endpoint…");
+  text("#speedStatus", "Connecting to Cloudflare's nearest test infrastructure…");
   ["#pingResult", "#jitterResult", "#downloadResult", "#uploadResult"].forEach((selector) => text(selector, "—"));
-  updateSpeedGauge(0, "Mbps", "download");
+  updateSpeedGauge(0, "ms", "ping");
   setSpeedProgress(0, "Starting test");
+  let completedPhase = "starting";
   try {
-    setSpeedProgress(0, "Measuring ping");
+    setSpeedProgress(2, "Measuring ping");
     const { ping, jitter } = await measurePing();
     setMetric("#pingResult", ping, "ms");
     setMetric("#jitterResult", jitter, "ms");
     updateSpeedGauge(ping, "ms", "ping");
-    text("#speedStatus", "Ping measured. Testing live download throughput…");
-    setSpeedProgress(28, "Testing download");
+
+    completedPhase = "ping";
     const download = await measureDownload();
     setMetric("#downloadResult", download, "Mbps");
     updateSpeedGauge(download, "Mbps", "download");
-    text("#speedStatus", "Download complete. Testing live upload throughput…");
-    setSpeedProgress(68, "Testing upload");
+
+    completedPhase = "download";
     const upload = await measureUpload();
     setMetric("#uploadResult", upload, "Mbps");
     updateSpeedGauge(upload, "Mbps", "upload");
+
     setSpeedProgress(100, "Test complete");
     text("#speedStatus", `Completed ${new Date().toLocaleTimeString()}. Download ${formatMetric(download)} Mbps · upload ${formatMetric(upload)} Mbps.`);
   } catch (error) {
-    text("#speedStatus", `Test could not finish: ${error.message}. A browser extension, network policy, or endpoint issue may be blocking the test.`);
-    setSpeedProgress(0, "Test unavailable");
-    updateSpeedGauge(0, "", "download");
-    text("#speedMainValue", "ERR");
+    const phaseLabel = completedPhase === "starting" ? "latency" : completedPhase;
+    setSpeedProgress(100, "Test stopped");
+    text("#speedStatus", `The ${phaseLabel} test did not finish: ${error.message} You can safely run it again.`);
+    if (completedPhase === "starting") updateSpeedGauge(0, "Mbps", "download");
   } finally {
+    speedTestInProgress = false;
     button.disabled = false;
-    button.innerHTML = '<span class="start-icon">▶</span><span>Run again</span>';
+    button.innerHTML = '<span class="start-icon">↻</span><span>Run again</span>';
   }
 }
 $("#startSpeedTest")?.addEventListener("click", runSpeedTest);
+
+/* Apple firmware browser: in-page metadata search with direct Apple CDN download URLs. */
+const IPSW_API = "https://ipsw.info/api/v1";
+let appleFirmwareInitialized = false;
+let selectedAppleDevice = null;
+
+async function fetchJsonWithTimeout(url, timeoutMs = 20000, options = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, {
+      ...options,
+      signal: controller.signal,
+      cache: "no-store",
+      credentials: "omit",
+      headers: { Accept: "application/json", ...(options.headers || {}) }
+    });
+    if (!response.ok) {
+      let detail = "";
+      try { detail = (await response.json())?.error || ""; } catch {}
+      throw new Error(detail || `Service returned HTTP ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    if (error.name === "AbortError") throw new Error("The catalogue request timed out. Please try again.");
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function setFirmwareStatus(id, message, state = "info") {
+  const element = document.getElementById(id);
+  if (!element) return;
+  element.textContent = message;
+  element.dataset.state = state;
+}
+
+function formatFileSize(bytes) {
+  if (typeof bytes === "string") {
+    const human = bytes.trim().match(/^([0-9]+(?:\.[0-9]+)?)\s*(B|KB|MB|GB|TB)$/i);
+    if (human) return `${Number(human[1]).toFixed(2)} ${human[2].toUpperCase()}`;
+  }
+  const value = Number(bytes);
+  if (!Number.isFinite(value) || value <= 0) return "Size not supplied";
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  const index = Math.min(Math.floor(Math.log(value) / Math.log(1024)), units.length - 1);
+  return `${(value / Math.pow(1024, index)).toFixed(index > 1 ? 2 : 1)} ${units[index]}`;
+}
+
+function safeAppleDownloadUrl(raw) {
+  try {
+    const url = new URL(raw);
+    return url.protocol === "https:" && (url.hostname === "apple.com" || url.hostname.endsWith(".apple.com") || url.hostname.endsWith(".cdn-apple.com")) ? url.href : "";
+  } catch { return ""; }
+}
+
+function initAppleFirmware() {
+  appleFirmwareInitialized = true;
+  $("#appleSearchButton")?.addEventListener("click", searchAppleDevices);
+  $("#appleDeviceQuery")?.addEventListener("keydown", (event) => { if (event.key === "Enter") searchAppleDevices(); });
+  $("#appleFamily")?.addEventListener("change", () => {
+    if (($("#appleDeviceQuery")?.value || "").trim().length >= 2) searchAppleDevices();
+    else searchAppleDevices();
+  });
+  $("#appleSignedOnly")?.addEventListener("change", renderSelectedAppleFirmwares);
+  $("#appleClearSelection")?.addEventListener("click", () => {
+    selectedAppleDevice = null;
+    $("#appleSelectedDevice").hidden = true;
+    $("#appleDeviceQuery").focus();
+    searchAppleDevices();
+  });
+  searchAppleDevices();
+}
+
+function productFamilyName(type) {
+  return ({ AppleTV: "Apple TV", AudioAccessory: "HomePod", RealityDevice: "Apple Vision", Watch: "Apple Watch", iPod: "iPod touch" })[type] || type || "Apple device";
+}
+
+async function searchAppleDevices() {
+  const button = $("#appleSearchButton");
+  const query = ($("#appleDeviceQuery")?.value || "").trim();
+  const family = $("#appleFamily")?.value || "";
+  if (query.length < 2 && !family) {
+    setFirmwareStatus("appleFirmwareStatus", "Enter at least two characters, or select an Apple device family to browse.");
+    $("#appleDeviceResults")?.replaceChildren();
+    return;
+  }
+  if (button) { button.disabled = true; button.textContent = "Searching…"; }
+  setFirmwareStatus("appleFirmwareStatus", "Searching the live Apple firmware catalogue…");
+  $("#appleDeviceResults")?.replaceChildren();
+  try {
+    let devices;
+    if (query.length >= 2) {
+      const data = await fetchJsonWithTimeout(`${IPSW_API}/search?q=${encodeURIComponent(query)}`);
+      devices = Array.isArray(data) ? data : [];
+    } else {
+      const data = await fetchJsonWithTimeout(`${IPSW_API}/devices?format=full${family ? `&type=${encodeURIComponent(family)}` : ""}`);
+      devices = Array.isArray(data) ? data : [];
+    }
+    if (family) devices = devices.filter((device) => device.product_type === family);
+    devices = devices.slice(0, 30);
+    renderAppleDeviceResults(devices);
+    setFirmwareStatus("appleFirmwareStatus", devices.length ? `${devices.length} matching device${devices.length === 1 ? "" : "s"}. Select your exact model to load firmware.` : "No matching devices were found. Try another model name or identifier.", devices.length ? "success" : "warning");
+  } catch (error) {
+    setFirmwareStatus("appleFirmwareStatus", `Apple catalogue unavailable: ${error.message}`, "error");
+  } finally {
+    if (button) { button.disabled = false; button.innerHTML = 'Find device <span>⌕</span>'; }
+  }
+}
+
+function renderAppleDeviceResults(devices) {
+  const container = $("#appleDeviceResults");
+  if (!container) return;
+  container.replaceChildren();
+  devices.forEach((device) => {
+    const identifier = String(device.identifier || "");
+    const name = String(device.name || identifier || "Unknown Apple device");
+    if (!identifier) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "firmware-device-option";
+    const main = document.createElement("span"); main.className = "firmware-device-option-main";
+    const title = document.createElement("b"); title.textContent = name;
+    const meta = document.createElement("small"); meta.textContent = `${productFamilyName(device.product_type)} · ${identifier}${device.models?.length ? ` · ${device.models.slice(0, 2).join(", ")}` : ""}`;
+    main.append(title, meta);
+    const arrow = document.createElement("span"); arrow.className = "firmware-device-arrow"; arrow.textContent = "→";
+    button.append(main, arrow);
+    button.addEventListener("click", () => loadAppleDevice(identifier, name));
+    container.append(button);
+  });
+}
+
+async function loadAppleDevice(identifier, fallbackName = identifier) {
+  setFirmwareStatus("appleFirmwareStatus", `Loading firmware for ${fallbackName}…`);
+  $("#appleDeviceResults")?.replaceChildren();
+  try {
+    const data = await fetchJsonWithTimeout(`${IPSW_API}/device/${encodeURIComponent(identifier)}`);
+    selectedAppleDevice = data;
+    $("#appleSelectedName").textContent = data.name || fallbackName;
+    const models = Array.isArray(data.models) && data.models.length ? ` · Models: ${data.models.join(", ")}` : "";
+    $("#appleSelectedMeta").textContent = `${data.product_type || "Apple device"} · ${data.identifier || identifier}${models}`;
+    $("#appleSelectedDevice").hidden = false;
+    renderSelectedAppleFirmwares();
+    setFirmwareStatus("appleFirmwareStatus", "Firmware loaded. Choose a build to download the file directly from Apple's CDN.", "success");
+  } catch (error) {
+    setFirmwareStatus("appleFirmwareStatus", `Could not load this device: ${error.message}`, "error");
+  }
+}
+
+function createFirmwareDownloadCard(entry, familyLabel, isSigned = null) {
+  const card = document.createElement("article");
+  card.className = "firmware-download-card";
+  const top = document.createElement("div"); top.className = "firmware-download-top";
+  const title = document.createElement("b"); title.textContent = `${entry.version || "Unknown version"}${entry.buildid ? ` · ${entry.buildid}` : ""}`;
+  const badge = document.createElement("span");
+  badge.className = `firmware-state-badge ${isSigned === true ? "signed" : isSigned === false ? "unsigned" : "unknown"}`;
+  badge.textContent = isSigned === true ? "SIGNED" : isSigned === false ? "UNSIGNED" : "STATUS UNKNOWN";
+  top.append(title, badge);
+  const meta = document.createElement("p");
+  const bits = [familyLabel, entry.releasedate || entry.uploaddate || entry.date, formatFileSize(entry.filesize || entry.size)];
+  meta.textContent = bits.filter(Boolean).join(" · ");
+  card.append(top, meta);
+  const hash = entry.sha256sum || entry.sha1sum || entry.md5sum;
+  if (hash) {
+    const hashLine = document.createElement("small");
+    hashLine.className = "firmware-hash";
+    hashLine.textContent = `${entry.sha256sum ? "SHA-256" : entry.sha1sum ? "SHA-1" : "MD5"}: ${hash}`;
+    card.append(hashLine);
+  }
+  const directUrl = safeAppleDownloadUrl(entry.url || entry.link || "");
+  if (directUrl) {
+    const link = document.createElement("a");
+    link.className = "firmware-download-button";
+    link.href = directUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = `Download ${familyLabel} ↓`;
+    card.append(link);
+  } else {
+    const unavailable = document.createElement("span"); unavailable.className = "firmware-no-link"; unavailable.textContent = "No verified Apple CDN URL supplied"; card.append(unavailable);
+  }
+  return card;
+}
+
+function renderAppleFirmwaresInto(containerId, countId, entries, familyLabel) {
+  const container = $(containerId);
+  const count = $(countId);
+  if (!container) return;
+  container.replaceChildren();
+  if (count) count.textContent = `${entries.length} available`;
+  if (!entries.length) {
+    const empty = document.createElement("p"); empty.className = "firmware-empty-state"; empty.textContent = "No matching firmware packages are listed for this device."; container.append(empty); return;
+  }
+  entries.forEach((entry) => container.append(createFirmwareDownloadCard(entry, familyLabel, typeof entry.signed === "boolean" ? entry.signed : null)));
+}
+
+function renderSelectedAppleFirmwares() {
+  if (!selectedAppleDevice) return;
+  const signedOnly = $("#appleSignedOnly")?.checked !== false;
+  const firmwares = Array.isArray(selectedAppleDevice.firmwares) ? selectedAppleDevice.firmwares : [];
+  const otas = Array.isArray(selectedAppleDevice.ota) ? selectedAppleDevice.ota : [];
+  const applyFilter = (list) => list.filter((item) => safeAppleDownloadUrl(item.url || item.link) && (!signedOnly || item.signed === true))
+    .sort((a, b) => String(b.releasedate || b.uploaddate || "").localeCompare(String(a.releasedate || a.uploaddate || "")));
+  renderAppleFirmwaresInto("#appleIpswList", "#appleIpswCount", applyFilter(firmwares), "IPSW");
+  renderAppleFirmwaresInto("#appleOtaList", "#appleOtaCount", applyFilter(otas), "OTA");
+}
+
+/* Xiaomi firmware browser: secure Worker metadata proxy, direct vendor CDN downloads. */
+let xiaomiFirmwareInitialized = false;
+let selectedXiaomiDevice = null;
+let xiaomiDevicesCache = null;
+let xiaomiFastbootCache = null;
+
+function getFirmwareApiBase() {
+  const configured = String(window.LILAX_CONFIG?.firmwareApiBase || "").trim();
+  if (configured) return configured.replace(/\/+$/, "");
+  const phoneEndpoint = String(window.LILAX_CONFIG?.phoneLookupEndpoint || "").trim();
+  return phoneEndpoint ? phoneEndpoint.replace(/\/lookup\/?$/, "").replace(/\/+$/, "") : "";
+}
+
+async function xiaomiApi(path) {
+  const base = getFirmwareApiBase();
+  if (!base) throw new Error("The Cloudflare Worker URL is not configured yet. Set firmwareApiBase in config.js and deploy backend/worker.js. See docs/FIRMWARE-DOWNLOAD-SETUP.md.");
+  return fetchJsonWithTimeout(`${base}${path}`, 25000);
+}
+
+function initXiaomiFirmware() {
+  xiaomiFirmwareInitialized = true;
+  $("#xiaomiSearchButton")?.addEventListener("click", searchXiaomiFirmware);
+  $("#xiaomiDeviceQuery")?.addEventListener("keydown", (event) => { if (event.key === "Enter") searchXiaomiFirmware(); });
+  $("#xiaomiClearSelection")?.addEventListener("click", () => {
+    selectedXiaomiDevice = null;
+    $("#xiaomiSelectedDevice").hidden = true;
+    $("#xiaomiDeviceQuery").focus();
+    searchXiaomiFirmware();
+  });
+  setFirmwareStatus("xiaomiFirmwareStatus", "Enter a device name or codename. Deploy the included Worker to enable Xiaomi's live catalogue.");
+}
+
+function normalizeSearchKey(value) { return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
+
+async function searchXiaomiFirmware() {
+  const query = ($("#xiaomiDeviceQuery")?.value || "").trim();
+  const type = $("#xiaomiPackageType")?.value || "recovery";
+  const button = $("#xiaomiSearchButton");
+  if (query.length < 2) {
+    setFirmwareStatus("xiaomiFirmwareStatus", "Enter at least two characters, such as Redmi 12 5G or sky.", "warning");
+    $("#xiaomiDeviceResults")?.replaceChildren();
+    return;
+  }
+  if (button) { button.disabled = true; button.textContent = "Searching…"; }
+  $("#xiaomiDeviceResults")?.replaceChildren();
+  $("#xiaomiSelectedDevice").hidden = true;
+  try {
+    if (type === "fastboot") {
+      setFirmwareStatus("xiaomiFirmwareStatus", "Searching the official Xiaomi Fastboot package catalogue…");
+      if (!xiaomiFastbootCache) xiaomiFastbootCache = await xiaomiApi("/firmware/xiaomi/fastboot");
+      const all = Array.isArray(xiaomiFastbootCache.packages) ? xiaomiFastbootCache.packages : [];
+      const q = normalizeSearchKey(query);
+      const matches = all.filter((item) => normalizeSearchKey(`${item.device} ${item.codename} ${item.region} ${item.package_name}`).includes(q)).slice(0, 40);
+      renderXiaomiPackageCards(matches, "Fastboot");
+      setFirmwareStatus("xiaomiFirmwareStatus", matches.length ? `${matches.length} matching Fastboot package${matches.length === 1 ? "" : "s"}. Download links point directly to Xiaomi's file servers.` : "No Fastboot packages matched. Try the device codename or a shorter model name.", matches.length ? "success" : "warning");
+    } else {
+      setFirmwareStatus("xiaomiFirmwareStatus", "Searching the official Xiaomi Community device catalogue…");
+      if (!xiaomiDevicesCache) xiaomiDevicesCache = await xiaomiApi("/firmware/xiaomi/devices");
+      const devices = Array.isArray(xiaomiDevicesCache.devices) ? xiaomiDevicesCache.devices : [];
+      const q = normalizeSearchKey(query);
+      const matches = devices.filter((item) => normalizeSearchKey(item.name).includes(q) || normalizeSearchKey(item.id).includes(q)).slice(0, 30);
+      renderXiaomiDeviceResults(matches);
+      setFirmwareStatus("xiaomiFirmwareStatus", matches.length ? `${matches.length} matching Xiaomi devices. Select the exact device to load available ROM ZIPs.` : "No Recovery ROM catalogue match. Try the official device name; for codenames, choose Fastboot ROM search.", matches.length ? "success" : "warning");
+    }
+  } catch (error) {
+    setFirmwareStatus("xiaomiFirmwareStatus", `Xiaomi catalogue unavailable: ${error.message}`, "error");
+  } finally {
+    if (button) { button.disabled = false; button.innerHTML = 'Search ROMs <span>⌕</span>'; }
+  }
+}
+
+function renderXiaomiDeviceResults(devices) {
+  const container = $("#xiaomiDeviceResults");
+  if (!container) return;
+  container.replaceChildren();
+  devices.forEach((device) => {
+    if (!device.id) return;
+    const button = document.createElement("button"); button.type = "button"; button.className = "firmware-device-option";
+    const main = document.createElement("span"); main.className = "firmware-device-option-main";
+    const title = document.createElement("b"); title.textContent = device.name || "Xiaomi device";
+    const meta = document.createElement("small"); meta.textContent = `Xiaomi Community device ID: ${device.id}`;
+    main.append(title, meta);
+    const arrow = document.createElement("span"); arrow.className = "firmware-device-arrow"; arrow.textContent = "→";
+    button.append(main, arrow);
+    button.addEventListener("click", () => loadXiaomiDevice(device));
+    container.append(button);
+  });
+}
+
+async function loadXiaomiDevice(device) {
+  selectedXiaomiDevice = device;
+  setFirmwareStatus("xiaomiFirmwareStatus", `Loading ROM packages for ${device.name}…`);
+  $("#xiaomiDeviceResults")?.replaceChildren();
+  try {
+    const data = await xiaomiApi(`/firmware/xiaomi/roms/${encodeURIComponent(device.id)}`);
+    const roms = Array.isArray(data.roms) ? data.roms : [];
+    $("#xiaomiSelectedName").textContent = device.name || "Xiaomi device";
+    $("#xiaomiSelectedMeta").textContent = `Recovery / ROM ZIP packages · Xiaomi Community ID ${device.id}`;
+    $("#xiaomiSelectedDevice").hidden = false;
+    renderXiaomiPackageCards(roms, "Recovery / ROM ZIP");
+    setFirmwareStatus("xiaomiFirmwareStatus", roms.length ? `${roms.length} official Recovery / ROM ZIP package${roms.length === 1 ? "" : "s"} found.` : "Xiaomi did not return a ROM ZIP for this device at the moment.", roms.length ? "success" : "warning");
+  } catch (error) {
+    setFirmwareStatus("xiaomiFirmwareStatus", `Could not load this device: ${error.message}`, "error");
+  }
+}
+
+function renderXiaomiPackageCards(packages, label) {
+  const container = label === "Fastboot" ? $("#xiaomiDeviceResults") : $("#xiaomiRomList");
+  if (!container) return;
+  container.replaceChildren();
+  if (!packages.length) {
+    const empty = document.createElement("p"); empty.className = "firmware-empty-state"; empty.textContent = "No direct firmware packages were returned for this search."; container.append(empty); return;
+  }
+  packages.forEach((item) => {
+    const card = document.createElement("article"); card.className = "firmware-download-card";
+    const top = document.createElement("div"); top.className = "firmware-download-top";
+    const title = document.createElement("b"); title.textContent = item.version || item.package_name || item.filename || `${label} package`;
+    const badge = document.createElement("span"); badge.className = "firmware-state-badge signed"; badge.textContent = item.region || item.branch || label.toUpperCase();
+    top.append(title, badge);
+    const meta = document.createElement("p");
+    const metaParts = [item.device, item.codename ? `Codename: ${item.codename}` : "", item.method || "", item.region, item.branch, item.android ? `Android ${item.android}` : "", formatFileSize(item.size)];
+    meta.textContent = metaParts.filter(Boolean).join(" · ");
+    card.append(top, meta);
+    if (item.filename) {
+      const filename = document.createElement("small"); filename.className = "firmware-hash"; filename.textContent = item.filename; card.append(filename);
+    }
+    const url = safeXiaomiDownloadUrl(item.url || item.package_url || item.link || "");
+    if (url) {
+      const link = document.createElement("a"); link.className = "firmware-download-button"; link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = `Download ${label} ↓`; card.append(link);
+    } else {
+      const noLink = document.createElement("span"); noLink.className = "firmware-no-link"; noLink.textContent = "No verified Xiaomi CDN URL supplied"; card.append(noLink);
+    }
+    container.append(card);
+  });
+}
+
+function safeXiaomiDownloadUrl(raw) {
+  try {
+    const url = new URL(raw);
+    const host = url.hostname.toLowerCase();
+    const trusted = host === "mi.com" || host.endsWith(".mi.com") || host === "miui.com" || host.endsWith(".miui.com") || host === "xiaomi.com" || host.endsWith(".xiaomi.com");
+    return url.protocol === "https:" && trusted ? url.href : "";
+  } catch { return ""; }
+}
 
 /* Live Massgrave documentation feed — read-only links, no local copy of URLs */
 const UPSTREAM = {

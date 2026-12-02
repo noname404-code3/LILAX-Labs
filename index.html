@@ -17,6 +17,7 @@
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
   <header class="nav-wrap">
     <nav class="nav" aria-label="Main navigation">
@@ -30,9 +31,18 @@
         <a href="#downloads">Downloads</a>
         <a href="#about">About</a>
       </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark</span></button>
       <a class="nav-cta" href="#tools">Open tools <span>↗</span></a>
     </nav>
   </header>
+
+  <section class="season-strip" id="seasonStrip" aria-label="Holiday countdowns">
+    <div class="season-intro"><span class="season-sparkle">✦</span><span>WINTER FESTIVE SEASON</span></div>
+    <div class="season-countdown">
+      <div class="countdown-card christmas-countdown"><span class="countdown-emoji">🎄</span><div><small>CHRISTMAS COUNTDOWN</small><strong id="christmasCount">Loading…</strong></div></div>
+      <div class="countdown-card newyear-countdown"><span class="countdown-emoji">✨</span><div><small>WELCOME 2027 IN</small><strong id="newYearCount">Loading…</strong></div></div>
+    </div>
+  </section>
 
   <main id="home">
     <section class="hero section">
@@ -166,7 +176,7 @@
 
           <section class="tool-panel" id="panel-speed" role="tabpanel" aria-labelledby="tab-speed" hidden>
             <div class="panel-heading">
-              <div><span class="kicker">CONNECTION PERFORMANCE</span><h3>Internet speed test</h3><p>Measure latency, jitter, download, and upload using Cloudflare's test endpoints.</p></div>
+              <div><span class="kicker">CONNECTION PERFORMANCE</span><h3>Internet speed test</h3><p>Measure latency, jitter, download and upload with a timeout-protected live meter powered by Cloudflare's test endpoints.</p></div>
               <span class="live-indicator"><i></i> READY TO TEST</span>
             </div>
             <div class="speed-stage">
@@ -239,53 +249,54 @@
 
           <section class="tool-panel" id="panel-ios" role="tabpanel" aria-labelledby="tab-ios" hidden>
             <div class="panel-heading">
-              <div><span class="kicker">APPLE FIRMWARE DIRECTORY</span><h3>iOS &amp; Apple firmware</h3><p>Browse live IPSW releases and device-specific firmware from IPSW Beta. The catalog includes public releases, release candidates, and beta builds.</p></div>
-              <span class="live-indicator"><i></i> LIVE CATALOG</span>
+              <div><span class="kicker">APPLE FIRMWARE DOWNLOAD CENTER</span><h3>Apple firmware</h3><p>Find your exact Apple device, choose a firmware build, check signing status and download the firmware directly from Apple's CDN without opening a firmware catalogue page.</p></div>
+              <span class="live-indicator"><i></i> LIVE APPLE CATALOG</span>
             </div>
-            <div class="firmware-hero-card apple-firmware-card">
-              <div class="firmware-hero-icon apple-mark" aria-hidden="true">A</div>
-              <div class="firmware-hero-copy">
-                <span class="resource-kicker">UPSTREAM SOURCE · IPSWBETA.DEV</span>
-                <h4>Find the right IPSW for your Apple device</h4>
-                <p>Choose your exact device on the live catalog to see compatible builds, release history, build numbers, and available download links.</p>
-                <a class="firmware-primary-link" href="https://ipswbeta.dev/" target="_blank" rel="noopener noreferrer">Browse IPSW Beta catalog <span>↗</span></a>
+            <div class="firmware-source-badges"><span>Live metadata · IPSW.info</span><span>IPSW.me reference</span><span>IPSW Beta reference</span><span>Apple CDN files</span></div>
+            <div class="firmware-search-card apple-search-card">
+              <div class="firmware-search-title"><div class="firmware-search-icon apple-mark">A</div><div><b>Find Apple firmware</b><small>Search by device name, model or identifier</small></div></div>
+              <div class="firmware-search-controls apple-search-controls">
+                <label class="firmware-field"><span>APPLE DEVICE FAMILY</span><select id="appleFamily"><option value="">All device families</option><option value="iPhone">iPhone · iOS</option><option value="iPad">iPad · iPadOS</option><option value="Mac">Mac · macOS</option><option value="Watch">Apple Watch · watchOS</option><option value="AppleTV">Apple TV · tvOS</option><option value="AudioAccessory">HomePod</option><option value="iPod">iPod touch · iOS</option><option value="RealityDevice">Apple Vision · visionOS</option></select></label>
+                <label class="firmware-field firmware-query-field"><span>DEVICE NAME / MODEL</span><input id="appleDeviceQuery" type="search" autocomplete="off" placeholder="e.g. iPhone 17 Pro or iPhone18,1"></label>
+                <button class="firmware-search-button" id="appleSearchButton" type="button">Find device <span>⌕</span></button>
               </div>
+              <div class="firmware-inline-status" id="appleFirmwareStatus" role="status" aria-live="polite">Enter at least two characters, or choose a device family to browse its devices.</div>
+              <div class="firmware-device-results" id="appleDeviceResults" aria-live="polite"></div>
             </div>
-            <div class="firmware-platform-grid" aria-label="Supported Apple firmware categories">
-              <div class="firmware-platform"><span>01</span><b>iPhone</b><small>iOS IPSW releases</small></div>
-              <div class="firmware-platform"><span>02</span><b>iPad</b><small>iPadOS IPSW releases</small></div>
-              <div class="firmware-platform"><span>03</span><b>Mac</b><small>macOS firmware</small></div>
-              <div class="firmware-platform"><span>04</span><b>Apple TV</b><small>tvOS firmware</small></div>
-              <div class="firmware-platform"><span>05</span><b>Apple Vision</b><small>visionOS firmware</small></div>
+            <div class="firmware-selected-device" id="appleSelectedDevice" hidden>
+              <div class="selected-device-heading"><div><span class="resource-kicker">SELECTED DEVICE</span><h4 id="appleSelectedName">—</h4><p id="appleSelectedMeta">—</p></div><button class="outline-btn" id="appleClearSelection" type="button">Change device</button></div>
+              <div class="firmware-filter-row"><label class="firmware-check"><input id="appleSignedOnly" type="checkbox" checked><span>Show signed firmware only</span></label><span class="firmware-filter-hint">Unsigned builds may no longer restore on the device.</span></div>
+              <div class="firmware-list-heading"><b>Full firmware (IPSW)</b><span id="appleIpswCount">—</span></div>
+              <div class="firmware-download-list" id="appleIpswList"></div>
+              <div class="firmware-list-heading ota-list-heading"><b>OTA update packages</b><span id="appleOtaCount">—</span></div>
+              <div class="firmware-download-list" id="appleOtaList"></div>
             </div>
-            <div class="firmware-safety-note"><b>Before downloading</b><span>Confirm the exact device model and variant before selecting a file. Beta firmware can contain bugs and may affect everyday use; make a backup first. IPSW Beta states that its firmware download links point to Apple's servers. LILAX does not host or modify these files.</span></div>
-            <div class="firmware-source-row"><span>Firmware catalog and install instructions</span><span class="firmware-source-actions"><a href="https://ipswbeta.dev/" target="_blank" rel="noopener noreferrer">Open IPSW Beta ↗</a><a href="https://ipswbeta.dev/how-to-install/" target="_blank" rel="noopener noreferrer">IPSW install guide ↗</a></span></div>
+            <div class="firmware-safety-note"><b>Download information</b><span>Downloads are direct links to the original Apple CDN file servers. LILAX does not mirror, repackage, or store IPSW files. A signed build is generally required for a normal restore; always verify your exact model and back up your data first.</span></div>
+            <div class="firmware-source-row"><span>Live metadata sources</span><span class="firmware-source-actions"><a href="https://ipsw.me/" target="_blank" rel="noopener noreferrer">IPSW.me ↗</a><a href="https://ipswbeta.dev/" target="_blank" rel="noopener noreferrer">IPSW Beta ↗</a><a href="https://ipsw.info/api/docs" target="_blank" rel="noopener noreferrer">API details ↗</a></span></div>
           </section>
 
           <section class="tool-panel" id="panel-xiaomi" role="tabpanel" aria-labelledby="tab-xiaomi" hidden>
             <div class="panel-heading">
-              <div><span class="kicker">XIAOMI FIRMWARE DIRECTORY</span><h3>Xiaomi / Redmi / POCO</h3><p>Browse MIUI and HyperOS firmware listings by device, ROM type, and region through MiFirm.</p></div>
-              <span class="live-indicator"><i></i> LIVE DIRECTORY</span>
+              <div><span class="kicker">XIAOMI FIRMWARE DOWNLOAD CENTER</span><h3>Xiaomi / Redmi / POCO</h3><p>Search the official Xiaomi Community ROM catalogue for Recovery packages and Fastboot packages. Firmware files are downloaded from Xiaomi's file servers directly.</p></div>
+              <span class="live-indicator"><i></i> LIVE XIAOMI CATALOG</span>
             </div>
-            <div class="firmware-hero-card xiaomi-firmware-card">
-              <div class="firmware-hero-icon" aria-hidden="true">◈</div>
-              <div class="firmware-hero-copy">
-                <span class="resource-kicker">UPSTREAM SOURCE · MIFIRM.NET</span>
-                <h4>Search firmware for your Xiaomi device</h4>
-                <p>Use the model list to find your exact Xiaomi, Redmi, or POCO device, then choose the matching ROM type and region.</p>
-                <a class="firmware-primary-link" href="https://mifirm.net/list/model" target="_blank" rel="noopener noreferrer">Browse all device models <span>↗</span></a>
+            <div class="firmware-source-badges xiaomi-source-badges"><span>Official Xiaomi Community</span><span>XM Firmware Updater reference</span><span>MiFirmware reference</span></div>
+            <div class="firmware-search-card xiaomi-search-card">
+              <div class="firmware-search-title"><div class="firmware-search-icon xiaomi-mark">◈</div><div><b>Find Xiaomi firmware</b><small>Search by device name, model or codename</small></div></div>
+              <div class="firmware-search-controls xiaomi-search-controls">
+                <label class="firmware-field firmware-query-field"><span>DEVICE NAME / CODENAME</span><input id="xiaomiDeviceQuery" type="search" autocomplete="off" placeholder="e.g. Redmi 12 5G, POCO, sky"></label>
+                <label class="firmware-field"><span>PACKAGE TYPE</span><select id="xiaomiPackageType"><option value="recovery">Recovery / ROM ZIP</option><option value="fastboot">Fastboot ROM</option></select></label>
+                <button class="firmware-search-button xiaomi-search-button" id="xiaomiSearchButton" type="button">Search ROMs <span>⌕</span></button>
               </div>
+              <div class="firmware-inline-status" id="xiaomiFirmwareStatus" role="status" aria-live="polite">Search by a Xiaomi, Redmi or POCO device name or codename. Xiaomi catalogue backend setup is required.</div>
+              <div class="firmware-device-results" id="xiaomiDeviceResults" aria-live="polite"></div>
             </div>
-            <div class="firmware-link-grid" aria-label="MiFirm download categories">
-              <a class="firmware-link-card" href="https://mifirm.net/list/fastboot" target="_blank" rel="noopener noreferrer"><span class="firmware-link-icon">⇩</span><span><b>Fastboot ROM</b><small>Fastboot firmware packages</small></span><span class="firmware-link-arrow">↗</span></a>
-              <a class="firmware-link-card" href="https://mifirm.net/list/zip" target="_blank" rel="noopener noreferrer"><span class="firmware-link-icon">▣</span><span><b>Recovery ZIP ROM</b><small>Recovery update packages</small></span><span class="firmware-link-arrow">↗</span></a>
-              <a class="firmware-link-card" href="https://mifirm.net/list/eu" target="_blank" rel="noopener noreferrer"><span class="firmware-link-icon">◎</span><span><b>EU ROM</b><small>Xiaomi.eu ROM listings</small></span><span class="firmware-link-arrow">↗</span></a>
-              <a class="firmware-link-card" href="https://mifirm.net/list/twrp" target="_blank" rel="noopener noreferrer"><span class="firmware-link-icon">◇</span><span><b>TWRP</b><small>Recovery-related files</small></span><span class="firmware-link-arrow">↗</span></a>
-              <a class="firmware-link-card" href="https://mifirm.net/list/file" target="_blank" rel="noopener noreferrer"><span class="firmware-link-icon">▤</span><span><b>Files</b><small>Additional device files</small></span><span class="firmware-link-arrow">↗</span></a>
-              <a class="firmware-link-card" href="https://mifirm.net/" target="_blank" rel="noopener noreferrer"><span class="firmware-link-icon">⌕</span><span><b>MiFirm home</b><small>Search and browse the full library</small></span><span class="firmware-link-arrow">↗</span></a>
+            <div class="firmware-selected-device" id="xiaomiSelectedDevice" hidden>
+              <div class="selected-device-heading"><div><span class="resource-kicker">AVAILABLE PACKAGES</span><h4 id="xiaomiSelectedName">—</h4><p id="xiaomiSelectedMeta">—</p></div><button class="outline-btn" id="xiaomiClearSelection" type="button">New search</button></div>
+              <div class="firmware-download-list" id="xiaomiRomList"></div>
             </div>
-            <div class="firmware-safety-note warning"><b>Important: match your exact device</b><span>MiFirm notes that firmware must match the device model. Check the exact model name, product codename, and ROM region (such as Global, EEA, India, or China) before downloading. MiFirm lists both official and unofficial ROMs; read each entry carefully. Installing an incorrect package can make a device unusable. LILAX does not host or verify these files.</span></div>
-            <div class="firmware-source-row"><span>Device list, ROM categories, and current files</span><a href="https://mifirm.net/" target="_blank" rel="noopener noreferrer">Open MiFirm ↗</a></div>
+            <div class="firmware-safety-note warning"><b>Important: match your exact device</b><span>Confirm the device model, codename and ROM region (Global, EEA, India, China, etc.) before downloading or flashing. Recovery ZIP and Fastboot TGZ packages are not interchangeable. Unlocking and flashing can erase data or make a device unusable. LILAX does not host or modify firmware files.</span></div>
+            <div class="firmware-source-row"><span>Reference sources and official catalogue</span><span class="firmware-source-actions"><a href="https://c.mi.com/global/miuidownload/index" target="_blank" rel="noopener noreferrer">Xiaomi Community ↗</a><a href="https://xmfirmwareupdater.com/" target="_blank" rel="noopener noreferrer">XM Firmware Updater ↗</a><a href="https://mifirmware.com/" target="_blank" rel="noopener noreferrer">MiFirmware ↗</a></span></div>
           </section>
 
           <section class="tool-panel" id="panel-unknown" role="tabpanel" aria-labelledby="tab-unknown" hidden>

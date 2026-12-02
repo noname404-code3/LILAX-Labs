@@ -1,18 +1,18 @@
-# LILAX Labs
+# LILAX Labs — V6 Winter Firmware Edition
 
 A static GitHub Pages site for LILAX products and browser-based network tools.
 
 ## What's included
 
 - **IP & Privacy:** public IP, approximate geolocation, ISP, organization, ASN, timezone, IP version, browser-visible characteristics, and a WebRTC candidate check.
-- **Speed Test:** ping, jitter, download and upload measurements using Cloudflare's public speed-test endpoints, with a live SVG gauge that animates during the test.
+- **Speed Test:** ping, jitter, download and upload measurements using Cloudflare's public speed-test endpoints, with a live SVG gauge, XHR progress events, bounded timeouts, and reliable recovery from stalled requests.
 - **Windows & Office:** current Windows 10/11 ISO rows and Office Click-to-Run installer links are fetched from the public `massgravel/massgrave.dev` documentation repository at page load. The page also refreshes this feed every 30 minutes while open.
 - **Unknown Finder:** performs real global numbering-plan parsing/validation using libphonenumber-js max metadata, showing country/flag, calling code, E.164 and national formatting, and number type when available. An optional Cloudflare Worker connects Twilio Lookup v2 Basic for a live external validity check. Truecaller is only a user-initiated official handoff; there is no private subscriber-name database.
 - **LILAX products:** existing LILAX VPN product and download links.
 
 ## Interface
 
-The interface uses a light lavender theme, larger high-contrast typography, responsive layouts, and clearer product, tools, downloads, and about sections. IP results show the full country name and flag when country metadata is available.
+The interface uses light lavender and dark neon-lavender themes, a winter aurora background, responsive layouts, and seasonal snow/countdowns. Snow ends at the start of January 1, 2027 (Sri Lanka time). The header includes Christmas 2026 and New Year 2027 countdowns.
 
 ## Deploy
 
@@ -20,7 +20,7 @@ The interface uses a light lavender theme, larger high-contrast typography, resp
 2. Keep the GitHub Pages workflow at `.github/workflows/deploy.yml` enabled.
 3. Push to the `main` branch. GitHub Actions publishes the static site to GitHub Pages.
 
-No server or build step is required. Use the published HTTPS address for browser APIs and clipboard access.
+No build step is required for GitHub Pages. Apple firmware search works in the browser. Xiaomi live catalogue search requires the included Cloudflare Worker to be deployed and `firmwareApiBase` configured in `config.js`; optional Twilio number verification uses the same Worker. Use the published HTTPS address for browser APIs and clipboard access.
 
 ## External services and limitations
 
@@ -36,12 +36,17 @@ The speed test transfers approximately 12 MiB down and 5 MiB up, plus small late
 
 ## Privacy
 
-The site does not store IP data or browser fingerprint information on a LILAX server. The visitor's browser requests metadata from IPWho.is and test traffic from Cloudflare when the relevant tools are used. The Windows / Office panel fetches public documentation from GitHub's raw content host. These third parties receive the usual connection information needed to serve the requests.
+The site does not store IP data or browser fingerprint information on a LILAX server. The visitor's browser requests metadata from IPWho.is and test traffic from Cloudflare when the relevant tools are used. The Windows / Office panel fetches public documentation from GitHub's raw content host. Apple device metadata is requested from IPSW.info; Xiaomi catalogue metadata passes through the LILAX Worker to Xiaomi's public Community catalogue. Download bytes are fetched directly by the visitor's browser from the relevant manufacturer CDN. These services receive the usual connection information needed to serve the requests.
 
 
-## Firmware directories
+## Firmware download center
 
-The Tools section includes external firmware directories for Apple devices (IPSW Beta) and Xiaomi / Redmi / POCO devices (MiFirm). Firmware files remain hosted and served by those upstream sites; LILAX only provides navigation links. Always verify the exact device model, product codename, ROM region, and release type before downloading or installing.
+- **Apple Firmware:** device search and firmware/build selection powered by the IPSW.info metadata API, referenced against IPSW.me and IPSW Beta. The UI displays version, build, signing state, file size, release date and available checksums. Download buttons link directly to Apple's CDN file URLs.
+- **Xiaomi Firmware:** device selection, Recovery/ROM ZIP packages and Fastboot packages using Xiaomi's global Community firmware catalogue through the included Cloudflare Worker. The API integration follows the public endpoints used by the open-source XiaomiFirmwareUpdater project. Download buttons link directly to trusted Xiaomi CDN file URLs.
+- **No third-party catalogue redirect in the selection flow:** users search and select devices inside LILAX. The actual multi-gigabyte files remain hosted on the manufacturer CDN; LILAX does not mirror or proxy those binaries because GitHub Pages and a serverless Worker are not appropriate storage for multi-gigabyte firmware.
+- Reference sources: IPSW.me, IPSW Beta, Xiaomi Community, XM Firmware Updater, and MiFirmware.
+
+Deploy the Worker and configure `firmwareApiBase` in `config.js` to enable Xiaomi live search. Apple catalogue search works directly from the browser. See [`docs/FIRMWARE-DOWNLOAD-SETUP.md`](docs/FIRMWARE-DOWNLOAD-SETUP.md). Always verify exact model, codename, region and package type before flashing.
 
 
 ## Unknown Finder and supplied TruecallerJS archive
