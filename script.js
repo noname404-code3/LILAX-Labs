@@ -386,7 +386,7 @@ async function performOnlinePhoneLookup() {
   }
   const endpoint = getPhoneLookupEndpoint();
   if (!endpoint) {
-    setUnknownStatus("Online verification is not configured yet. Deploy the included Cloudflare Worker, add its URL to config.js, and publish the site again. Local numbering-plan analysis is working.", "info");
+    setUnknownStatus("Online verification is not enabled in this static-only website. Local number-format analysis is available; use the official lookup provider for caller identity.", "info");
     return;
   }
 
@@ -1384,7 +1384,7 @@ setInterval(() => { if (downloadsLoaded && document.visibilityState === "visible
 
 
 /* LILAX Download Manager — browser-streamed downloads with truthful progress.
-   Direct CORS first, then optional allow-listed Cloudflare relay; large files use File System Access when available. */
+   No proxy/backend required: stream directly when the source permits CORS, otherwise offer a native browser download. */
 (() => {
   const urlInput = $("#downloadUrl");
   const filenameInput = $("#downloadFilename");
@@ -1482,7 +1482,7 @@ setInterval(() => { if (downloadsLoaded && document.visibilityState === "visible
   };
   const openDirectFallback = (url) => {
     showFallback(url);
-    setStatus("Browser streaming is blocked by the file host or unavailable here. Use the direct link to let your browser handle the transfer.");
+    setStatus("This file cannot be streamed inside LILAX in this browser. Select Download directly to use your browser's native download manager.");
     setValue("downloadTransferMode", "Native browser download fallback");
   };
   const startDownload = async () => {
@@ -1538,7 +1538,7 @@ setInterval(() => { if (downloadsLoaded && document.visibilityState === "visible
 
       setStatus("Connecting to file host…");
       let response;
-      let transferSource = "Direct file host";
+      const transferSource = "Direct file host";
       try {
         response = await fetch(url.href, {
           method: "GET",
@@ -1550,34 +1550,9 @@ setInterval(() => { if (downloadsLoaded && document.visibilityState === "visible
         });
       } catch (directError) {
         if (directError?.name === "AbortError" || activeController.signal.aborted) throw directError;
-        const proxyEndpoint = String(window.LILAX_CONFIG?.downloadProxyEndpoint || "").trim();
-        if (!proxyEndpoint) {
-          throw new Error("The file host blocked browser streaming (CORS). The LILAX download relay is not configured yet. Deploy backend/worker.js and set downloadProxyEndpoint in config.js, or use the direct link.");
-        }
-        setStatus("The file host blocked browser access. Retrying through the LILAX secure download relay…");
-        setValue("downloadTransferMode", "Connecting to LILAX secure relay");
-        let relayUrl;
-        try {
-          relayUrl = new URL(proxyEndpoint);
-          if (relayUrl.protocol !== "https:") throw new Error("The download relay URL must use HTTPS.");
-          relayUrl.searchParams.set("url", url.href);
-        } catch (relayConfigError) {
-          throw new Error(relayConfigError.message || "The LILAX download relay URL is invalid.");
-        }
-        try {
-          response = await fetch(relayUrl.href, {
-            method: "GET",
-            mode: "cors",
-            credentials: "omit",
-            cache: "no-store",
-            redirect: "follow",
-            signal: activeController.signal
-          });
-          transferSource = "LILAX secure relay";
-        } catch (relayError) {
-          if (relayError?.name === "AbortError" || activeController.signal.aborted) throw relayError;
-          throw new Error("Both direct streaming and the LILAX relay failed. Check that the Worker is deployed, allows this website origin, and permits the file host.");
-        }
+        const corsError = new Error("LILAX could not read this file from the source host. The host may block browser streaming (CORS), or the source may be unavailable. Use Download directly to let your browser handle the transfer.");
+        corsError.name = "CorsBlockedError";
+        throw corsError;
       }
       if (!response.ok) {
         let serverMessage = "";
@@ -1588,7 +1563,6 @@ setInterval(() => { if (downloadsLoaded && document.visibilityState === "visible
         }
         throw new Error(serverMessage || `File server returned HTTP ${response.status}.`);
       }
-      if (response.headers.get("X-LILAX-Download-Relay") === "active") transferSource = "LILAX secure relay";
       setValue("downloadTransferMode", transferSource);
       if (!response.body || !response.body.getReader) throw new Error("This browser cannot stream the response. Use the direct-link fallback.");
       const contentLength = Number(response.headers.get("content-length"));
@@ -1662,12 +1636,12 @@ setInterval(() => { if (downloadsLoaded && document.visibilityState === "visible
       }
       const wasCancelled = !stallError && (error?.name === "AbortError" || activeController?.signal.aborted);
       const reportedError = stallError || error;
-      const fallbackRecommended = !wasCancelled && /Failed to fetch|CORS|NetworkError|Load failed|HTTP \d{3}|150 MiB|direct link|relay|allow-list|redirect/i.test(reportedError?.message || "");
+      const fallbackRecommended = !wasCancelled && /Failed to fetch|CORS|NetworkError|Load failed|HTTP \d{3}|150 MiB|direct link|redirect|does not permit in-page streaming/i.test(reportedError?.message || "");
       if (fallbackRecommended) showFallback(url.href);
       const message = stallError ? stallError.message : (wasCancelled ? "Download cancelled." : (reportedError?.message || "Download failed."));
-      setStatus(fallbackRecommended ? `${message} Use the direct link below if this source does not permit relaying.` : message);
+      setStatus(fallbackRecommended ? `${message} Select Download directly below to use your browser's native download handling.` : message);
       if (received > 0) renderTransfer({ received, total, elapsed: Math.max((performance.now() - startedAt) / 1000, .01) });
-      setValue("downloadTransferMode", wasCancelled ? "Transfer cancelled" : "Transfer stopped · see status");
+      setValue("downloadTransferMode", wasCancelled ? "Transfer cancelled" : (fallbackRecommended ? "Native browser download available" : "Transfer stopped · see status"));
     } finally {
       if (stallTimer) clearTimeout(stallTimer);
       activeController = null;

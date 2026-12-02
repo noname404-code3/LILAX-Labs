@@ -218,9 +218,9 @@
       <div class="download-manager-actions">
         <button class="download-manager-start" id="startFileDownload" type="button"> <span>↓</span> Start download</button>
         <button class="download-manager-stop" id="stopFileDownload" type="button" disabled>Cancel</button>
-        <a class="download-manager-fallback" id="directDownloadFallback" href="#" target="_blank" rel="noopener noreferrer" hidden>Open direct link ↗</a>
+        <a class="download-manager-fallback" id="directDownloadFallback" href="#" target="_blank" rel="noopener noreferrer" hidden>Download directly ↗</a>
       </div>
-      <small id="downloadManagerHelp" class="download-manager-help">Paste a direct HTTPS file URL. LILAX tries the source first; if its CORS policy blocks the browser, the configured LILAX relay retries approved Apple and Microsoft download hosts. Other hosts must be added to the Worker allow-list.</small>
+      <small id="downloadManagerHelp" class="download-manager-help">Paste a direct HTTPS file URL. LILAX streams it inside the page when the file host allows browser access. If the host blocks CORS, use the native browser download option.</small>
     </div>
     <div class="download-transfer-card">
       <div class="download-transfer-top"><div><span class="resource-kicker">CURRENT TRANSFER</span><strong id="downloadManagerStatus" role="status" aria-live="polite">Waiting for a file URL</strong></div><span id="downloadManagerPercent" class="download-manager-percent">0%</span></div>
@@ -236,7 +236,7 @@
       <div class="download-manager-foot"><span><i class="download-engine-dot"></i> STREAMING TRANSFER</span><span id="downloadTransferMode">Waiting for browser support check</span></div>
     </div>
   </div>
-  <div class="download-manager-note"><b>Compatibility &amp; privacy</b><span>LILAX first tries a direct browser stream. If the host blocks CORS, an optional Cloudflare Worker relay can stream approved Apple and Microsoft file hosts with live progress. The relay uses a strict host allow-list to prevent it becoming an unrestricted public proxy. Deploy backend/worker.js and set downloadProxyEndpoint in config.js to enable it; add other trusted domains to ALLOWED_DOWNLOAD_HOSTS in the Worker settings. Exact percentage and ETA require the source to expose Content-Length. Chromium on HTTPS can save large files directly to disk; other browsers use a 150 MiB memory fallback. LILAX does not store downloaded files.</span></div>
+  <div class="download-manager-note"><b>Compatibility &amp; privacy</b><span>No Cloudflare account, relay, server or backend is required. LILAX streams files inside the page only when the source host permits cross-origin browser access (CORS). If the source blocks CORS, use <b>Download directly</b> to let your browser handle the file transfer; the browser will show its own progress, while LILAX cannot read the transfer speed or percentage. Exact in-page percentage and ETA also require the source to expose Content-Length. Chromium on HTTPS can save large CORS-enabled files directly to disk; other browsers use a 150 MiB memory fallback. LILAX does not store downloaded files.</span></div>
 </section>
 
 <section aria-labelledby="tab-downloads" class="tool-panel" hidden="" id="panel-downloads" role="tabpanel">
@@ -310,7 +310,7 @@
 </section>
 <section aria-labelledby="tab-unknown" class="tool-panel" hidden="" id="panel-unknown" role="tabpanel">
 <div class="panel-heading">
-<div><span class="kicker">PHONE NUMBER INTELLIGENCE</span><h3>Unknown Finder</h3><p>Analyze one phone number against current international numbering-plan metadata. An optional secure network lookup can verify the number format through Twilio. Caller identity and spam reputation require a separately authorized provider.</p></div>
+<div><span class="kicker">PHONE NUMBER INTELLIGENCE</span><h3>Unknown Finder</h3><p>Analyze one phone number locally using international numbering-plan metadata. Caller identity and spam reputation are not inferred or retrieved by this static tool.</p></div>
 <span class="live-indicator"><i></i> NUMBER ANALYSIS</span>
 </div>
 <div class="unknown-finder-card">
@@ -335,10 +335,10 @@
 <div class="unknown-actions">
 <button class="unknown-action-primary" id="validateUnknown" type="button">Analyze number</button>
 <button class="unknown-action-secondary" disabled="" id="copyUnknown" type="button">Copy E.164</button>
-<button class="unknown-action-secondary" disabled="" id="remoteLookup" type="button">Online verification</button>
+<button class="unknown-action-secondary" disabled="" id="remoteLookup" type="button">Online lookup unavailable</button>
 <a aria-disabled="true" class="unknown-action-link is-disabled" href="https://www.truecaller.com/reverse-phone-number-lookup" id="openTruecaller" rel="noopener noreferrer" tabindex="-1" target="_blank">Open Truecaller ↗</a>
 </div>
-<small class="unknown-help">Online verification stays disabled until the secure backend is deployed. See the Backend setup guide below.</small>
+<small class="unknown-help">Online verification is not enabled in this static-only version. Number-format analysis runs locally in your browser.</small>
 <p aria-live="polite" class="unknown-status" id="unknownStatus" role="status">Enter one phone number and select Analyze number. No caller identity is guessed or invented.</p>
 </div>
 </div>
@@ -355,11 +355,11 @@
 </section>
 <div class="unknown-result-grid">
 <div class="unknown-info-card"><span class="unknown-info-icon">✓</span><b>Real numbering-plan analysis</b><p>Uses libphonenumber metadata derived from Google's phone-number rules to parse, format, and validate global numbering plans. It does not call the number or test whether a SIM is active.</p></div>
-<div class="unknown-info-card"><span class="unknown-info-icon">⇄</span><b>Optional live network check</b><p>Connect the included Cloudflare Worker to Twilio Lookup v2. Its Basic Lookup can return a remote validity and formatting response. Caller name and advanced line intelligence are separate provider packages.</p></div>
+<div class="unknown-info-card"><span class="unknown-info-icon">⇄</span><b>Local-only number analysis</b><p>This static website checks number formatting and numbering-plan metadata in your browser. It does not need a backend or send phone numbers to a remote lookup service.</p></div>
 <div class="unknown-info-card"><span class="unknown-info-icon">⌑</span><b>Identity is not inferred</b><p>LILAX does not scrape Truecaller or expose account credentials. Use the official Truecaller handoff for any caller-name or community spam information it makes available.</p></div>
 </div>
-<div class="unknown-safety-note"><b>Accuracy and privacy</b><span>A valid number format does not prove a number is currently assigned or active. Mobile-number portability can also make prefix-based carrier guesses inaccurate. The optional network lookup sends the number to Twilio only when you press Online verification. Do not use lookup results to harass, stalk, threaten, or publish personal information.</span></div>
-<div class="unknown-source-row"><span>Number metadata · libphonenumber-js · Optional Twilio Lookup v2</span><span class="unknown-source-actions"><a href="docs/UNKNOWN-FINDER-SETUP.md" rel="noopener noreferrer" target="_blank">Backend setup guide ↗</a><a href="https://www.truecaller.com/reverse-phone-number-lookup" rel="noopener noreferrer" target="_blank">Truecaller official lookup ↗</a></span></div>
+<div class="unknown-safety-note"><b>Accuracy and privacy</b><span>A valid number format does not prove a number is currently assigned or active. Mobile-number portability can also make prefix-based carrier guesses inaccurate. This static-only version processes number formatting locally and does not send the number to a remote lookup service. Do not use lookup results to harass, stalk, threaten, or publish personal information.</span></div>
+<div class="unknown-source-row"><span>Local number metadata · libphonenumber-js</span><span class="unknown-source-actions"><a href="https://www.truecaller.com/reverse-phone-number-lookup" rel="noopener noreferrer" target="_blank">Truecaller official lookup ↗</a></span></div>
 </section>
           </div>
         </div>

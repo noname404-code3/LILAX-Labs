@@ -1,3 +1,7 @@
+# V10 history (superseded by V10.2 Static-only)
+
+This file records the original V10 and V10.1 implementation history. The optional CORS relay described below has been removed in V10.2. It is not present in the current project and no Cloudflare account, Worker, subdomain, or backend deployment is needed. See [DOWNLOAD-MANAGER.md](DOWNLOAD-MANAGER.md) for the current static-only behaviour.
+
 # V10 — Winter Download Manager
 
 - Added a single full-site winter aurora background and re-enabled snowfall through December 31, 2026.
