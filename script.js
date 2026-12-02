@@ -66,12 +66,12 @@ createWinterSnow();
     let rafId = 0;
     const animateProgress = (now) => {
       const elapsed = now - began;
-      paintProgress(Math.min(92, (elapsed / 1050) * 92));
-      if (elapsed < 1050) rafId = requestAnimationFrame(animateProgress);
+      paintProgress(Math.min(92, (elapsed / 850) * 92));
+      if (elapsed < 850) rafId = requestAnimationFrame(animateProgress);
     };
     if (!reducedMotion) rafId = requestAnimationFrame(animateProgress);
     const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
-    const safety = new Promise((resolve) => setTimeout(resolve, 1450));
+    const safety = new Promise((resolve) => setTimeout(resolve, 1100));
     Promise.race([loaded, safety]).then(() => {
       if (rafId) cancelAnimationFrame(rafId);
       paintProgress(100);
