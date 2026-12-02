@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.17/bundle/libphonenumber-max.js" crossorigin="anonymous"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js" crossorigin="anonymous"></script>
+
   <script defer src="config.js"></script>
 </head>
 <body>
@@ -27,10 +27,6 @@
     <div class="loader-rail"><i id="loaderProgressBar"></i></div>
     <p>SCROLL TO ENTER <span>↓</span></p>
   </div>
-  <div class="page-transition-curtain" id="pageTransitionCurtain" aria-hidden="true"></div>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-  <aside class="chapter-rail" id="chapterRail" aria-hidden="true"><span>SCROLL</span><i><b id="chapterRailFill"></b></i><strong id="chapterRailNumber">00</strong></aside>
-  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
 
   <header class="nav-wrap">
     <nav class="nav" aria-label="Main navigation">
@@ -51,7 +47,7 @@
   </header>
 <main>
     <section id="home" class="arrival-screen" aria-labelledby="arrivalTitle">
-      <div class="arrival-background" aria-hidden="true"><div class="city-grid"></div><div class="city-haze haze-a"></div><div class="city-haze haze-b"></div><div class="city-tower tower-a"></div><div class="city-tower tower-b"></div><div class="city-tower tower-c"></div><div class="city-tower tower-d"></div><div class="city-orbit"></div></div>
+      <div class="arrival-background" aria-hidden="true"></div>
       <div class="arrival-inner">
         <div class="arrival-topline"><span>00 — ARRIVAL <b>/</b> DIGITAL DISTRICT</span><span><i></i> LIVE SYSTEMS <b class="topline-divider">·</b> <strong id="districtClock">--:--:--</strong></span></div>
         <div class="arrival-layout">
@@ -132,7 +128,7 @@
                   <span>SABI × MIA BOYKA</span>
                 </div>
                 <div class="music-visualizer" id="musicVisualizer" aria-label="Audio visualizer" role="img">
-                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  <i></i><i></i><i></i><i></i><i></i>
                 </div>
               </div>
               <div class="music-player-controls">
@@ -414,6 +410,6 @@
     <div class="footer-main"><a class="brand" href="#home"><img src="assets/lilax-mark.svg" alt="" class="brand-mark"><span><strong>LILAX</strong><small>回路 / LABS</small></span></a><p>DEV BY OSAxERROR.</p><a class="github" href="https://github.com/noname404-code3/LILAX-Labs" target="_blank" rel="noopener">GITHUB ↗</a></div>
     <div class="footer-bottom"><span>© 2026 LILAX LABS / DISTRICT 01</span><span class="system-clock"><i></i> SYSTEM TIME <b id="systemTime">--:--:--</b> <small id="systemDate">---</small></span><span>BUILT FOR THE WEB</span></div>
   </footer>
-  <script defer src="script.js?v=13"></script>
+  <script defer src="script.js?v=14"></script>
 </body>
 </html>

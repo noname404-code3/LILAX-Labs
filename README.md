@@ -60,6 +60,11 @@ LILAX has no custom backend and does not store visitor files. The browser reques
 The motion language is an original LILAX implementation inspired by the KAIRO demo's scroll-led night-city presentation. It does not reuse KAIRO branding or photographs.
 
 
-## V13 motion update
+## V14 motion update
 
-See [`docs/CHANGELOG-V13.md`](docs/CHANGELOG-V13.md) for the Lenis smooth-scroll and performance changes.
+See [`docs/CHANGELOG-V14.md`](docs/CHANGELOG-V14.md) for the Lenis smooth-scroll and performance changes.
+
+
+## V14 performance mode
+
+V14 removes Lenis and uses native browser scrolling to avoid a permanent animation loop. Large fixed wallpapers, backdrop blur, pointer aura, 3D tilt, and city parallax are disabled. Snow is reduced to 5 desktop / 2 mobile dots with event-driven pointer breeze; no JavaScript scroll listeners or animated scroll indicators remain. See `docs/CHANGELOG-V14.md`.

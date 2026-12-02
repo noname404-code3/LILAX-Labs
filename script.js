@@ -33,196 +33,88 @@ function createWinterSnow() {
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   if (!layer || Date.now() >= NEW_YEAR_AT || reducedMotion) return;
 
-  // Fewer, lighter flakes keep the effect decorative rather than GPU-heavy.
   const smallScreen = window.matchMedia?.("(max-width: 700px)").matches;
-  const count = smallScreen ? 14 : 30;
+  const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
+    || (navigator.deviceMemory && navigator.deviceMemory <= 4)
+    || navigator.connection?.saveData;
+  const count = smallScreen ? 2 : (lowPower ? 3 : 5);
   const fragment = document.createDocumentFragment();
+
   for (let index = 0; index < count; index += 1) {
     const flake = document.createElement("span");
     flake.className = "snowflake";
     flake.style.setProperty("--snow-left", `${Math.random() * 100}%`);
-    flake.style.setProperty("--snow-delay", `${-Math.random() * 22}s`);
-    flake.style.setProperty("--snow-duration", `${15 + Math.random() * 19}s`);
-    flake.style.setProperty("--snow-size", `${1.5 + Math.random() * 3}px`);
-    flake.style.setProperty("--snow-drift", `${-32 + Math.random() * 64}px`);
-    flake.style.setProperty("--snow-depth", `${(0.18 + Math.random() * 0.72).toFixed(2)}`);
+    flake.style.setProperty("--snow-delay", `${-Math.random() * 28}s`);
+    flake.style.setProperty("--snow-duration", `${28 + Math.random() * 18}s`);
+    flake.style.setProperty("--snow-size", `${1.5 + Math.random() * 1.5}px`);
+    flake.style.setProperty("--snow-drift", `${-18 + Math.random() * 36}px`);
+    flake.style.setProperty("--breeze-x", "0px");
     fragment.append(flake);
   }
   layer.replaceChildren(fragment);
 }
 createWinterSnow();
 
-/* LILAX motion engine — Lenis scroll, low-cost reveals, and pointer-driven snowfall. */
+/* LILAX V14 motion: native browser scrolling + event-driven, lightweight effects. */
 (function initLILAXMotion() {
   const loader = $("#siteLoader");
   const progressText = $("#loaderProgress");
   const progressBar = $("#loaderProgressBar");
-  const reducedMotionQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-  const reducedMotion = Boolean(reducedMotionQuery?.matches);
+  const reducedMotion = Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
 
   if (loader) {
-    const paintProgress = (value) => {
-      if (progressText) progressText.textContent = `${Math.max(0, Math.min(100, Math.round(value)))}%`;
-      if (progressBar) progressBar.style.transform = `scaleX(${Math.max(0, Math.min(100, value)) / 100})`;
-    };
-    paintProgress(0);
-    const startedAt = performance.now();
-    let progressFrame = 0;
-    const animateProgress = (now) => {
-      const elapsed = now - startedAt;
-      paintProgress(Math.min(92, elapsed / 7.5));
-      if (elapsed < 690) progressFrame = requestAnimationFrame(animateProgress);
-    };
-    if (!reducedMotion) progressFrame = requestAnimationFrame(animateProgress);
+    if (progressText) progressText.textContent = "100%";
+    if (progressBar) progressBar.style.transform = "scaleX(1)";
     const loaded = document.readyState === "complete"
       ? Promise.resolve()
       : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
-    const safety = new Promise((resolve) => setTimeout(resolve, 850));
+    const safety = new Promise((resolve) => setTimeout(resolve, 350));
     Promise.race([loaded, safety]).then(() => {
-      if (progressFrame) cancelAnimationFrame(progressFrame);
-      paintProgress(100);
       document.body.classList.add("site-ready");
-      setTimeout(() => {
-        loader.classList.add("is-done");
-        loader.setAttribute("aria-hidden", "true");
-      }, reducedMotion ? 0 : 120);
-      setTimeout(() => loader.remove(), reducedMotion ? 80 : 720);
+      loader.classList.add("is-done");
+      loader.setAttribute("aria-hidden", "true");
+      setTimeout(() => loader.remove(), reducedMotion ? 0 : 260);
     });
   }
 
-  // Short, transform-only section reveals; no blur or permanent will-change layers.
-  const revealGroups = [
-    ".arrival-topline", ".arrival-footer", ".weather-card", ".music-player",
-    ".story-heading", ".software-card", ".toolkit-section > .section-index",
-    ".directory-card", ".workspace-head", ".tools-shell", ".download-panel",
-    ".about-section > .section-index", ".about-mark", ".about-copy", ".principles",
-    ".footer-main", ".footer-bottom"
-  ];
-  revealGroups.flatMap((selector) => $$(selector)).forEach((element) => element.classList.add("reveal"));
+  // V14 deliberately avoids per-section reveal observers; content is ready immediately.
 
-  if (!reducedMotion && "IntersectionObserver" in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.02, rootMargin: "0px 0px 100px 0px" });
-    $$(".reveal").forEach((element, index) => {
-      element.style.setProperty("--reveal-delay", `${Math.min(index % 3, 2) * 45}ms`);
-      revealObserver.observe(element);
-    });
-  } else {
-    $$(".reveal").forEach((element) => element.classList.add("visible"));
-  }
+  // No JavaScript scroll listeners: the browser owns the complete scroll path.
 
-  // Native scroll remains the fallback when the CDN is unavailable or motion is reduced.
-  let lenis = null;
-  if (!reducedMotion && typeof window.Lenis === "function") {
-    try {
-      lenis = new window.Lenis({
-        autoRaf: true,
-        lerp: 0.095,
-        smoothWheel: true,
-        wheelMultiplier: 0.88,
-        touchMultiplier: 1,
-        syncTouch: false,
-        anchors: { offset: -94 }
-      });
-      window.lilaxLenis = lenis;
-    } catch (error) {
-      console.warn("LILAX smooth scroll unavailable; using native scrolling.", error);
-      lenis = null;
-    }
-  }
-
-  const scrollProgress = $("#scrollProgress");
-  const chapterFill = $("#chapterRailFill");
-  const navWrap = $(".nav-wrap");
-  let scrollQueued = false;
-  const updateScroll = () => {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = Math.max(0, Math.min(1, scrollTop / maxScroll));
-    if (scrollProgress) scrollProgress.style.transform = `scaleX(${ratio})`;
-    if (chapterFill) chapterFill.style.transform = `scaleY(${ratio})`;
-    navWrap?.classList.toggle("is-scrolled", scrollTop > 36);
-    scrollQueued = false;
-  };
-  const queueScrollUpdate = () => {
-    if (scrollQueued) return;
-    scrollQueued = true;
-    requestAnimationFrame(updateScroll);
-  };
-  if (lenis) lenis.on("scroll", queueScrollUpdate);
-  else window.addEventListener("scroll", queueScrollUpdate, { passive: true });
-  window.addEventListener("resize", queueScrollUpdate, { passive: true });
-  updateScroll();
-
-  // A tiny observer updates the chapter counter without measuring every section on every scroll frame.
-  const chapters = $$("main > section");
-  const chapterNumber = $("#chapterRailNumber");
-  if (chapterNumber && chapters.length && "IntersectionObserver" in window) {
-    const chapterObserver = new IntersectionObserver((entries) => {
-      const current = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (current) chapterNumber.textContent = String(chapters.indexOf(current.target)).padStart(2, "0");
-    }, { rootMargin: "-38% 0px -48% 0px", threshold: [0, 0.15, 0.35, 0.6] });
-    chapters.forEach((chapter) => chapterObserver.observe(chapter));
-  }
-
-  // Pointer motion gently pushes individual snowflakes. Updates are coalesced to one RAF.
-  const cursor = $("#cursorAura");
+  // Snow responds to pointer movement only when the user moves the pointer.
+  // The handler writes a handful of CSS variables; it never starts a perpetual RAF loop.
   const snowflakes = $$(".snowflake", $("#snowLayer") || document);
   const finePointer = window.matchMedia?.("(pointer: fine)").matches;
-  if (finePointer && !reducedMotion && (cursor || snowflakes.length)) {
-    let pointerFrame = 0;
-    let targetX = 0;
-    let targetY = 0;
-    let currentX = 0;
-    let currentY = 0;
-    let pointerClientX = window.innerWidth / 2;
-    let pointerClientY = window.innerHeight / 2;
-
-    const animatePointer = () => {
-      currentX += (targetX - currentX) * 0.14;
-      currentY += (targetY - currentY) * 0.14;
-      if (cursor) {
-        cursor.style.transform = `translate3d(${pointerClientX - 74}px, ${pointerClientY - 74}px, 0)`;
-      }
-      if (snowflakes.length) {
-        snowflakes.forEach((flake) => {
-          const depth = Number.parseFloat(flake.style.getPropertyValue("--snow-depth")) || 0.4;
-          flake.style.transform = `translate3d(${(currentX * depth).toFixed(1)}px, ${(currentY * depth).toFixed(1)}px, 0)`;
-        });
-      }
-      if (Math.abs(targetX - currentX) > 0.18 || Math.abs(targetY - currentY) > 0.18) {
-        pointerFrame = requestAnimationFrame(animatePointer);
-      } else {
-        pointerFrame = 0;
+  if (finePointer && !reducedMotion && snowflakes.length) {
+    let pointerQueued = false;
+    let lastPointerX = window.innerWidth / 2;
+    const applyPointerBreeze = () => {
+      pointerQueued = false;
+      for (const flake of snowflakes) {
+        const leftPercent = Number.parseFloat(flake.style.getPropertyValue("--snow-left")) || 50;
+        const flakeX = (leftPercent / 100) * window.innerWidth;
+        const distance = flakeX - lastPointerX;
+        const influence = Math.max(0, 1 - Math.abs(distance) / 220);
+        const push = Math.sign(distance || 1) * influence * 10;
+        flake.style.setProperty("--breeze-x", `${push.toFixed(1)}px`);
       }
     };
-
     window.addEventListener("pointermove", (event) => {
-      pointerClientX = event.clientX;
-      pointerClientY = event.clientY;
-      targetX = ((event.clientX / Math.max(1, window.innerWidth)) - 0.5) * 52;
-      targetY = ((event.clientY / Math.max(1, window.innerHeight)) - 0.5) * 36;
-      cursor?.classList.add("is-visible");
-      if (!pointerFrame) pointerFrame = requestAnimationFrame(animatePointer);
+      lastPointerX = event.clientX;
+      if (!pointerQueued) {
+        pointerQueued = true;
+        requestAnimationFrame(applyPointerBreeze);
+      }
     }, { passive: true });
-
-    document.addEventListener("pointerleave", () => {
-      targetX = 0;
-      targetY = 0;
-      cursor?.classList.remove("is-visible");
-      if (!pointerFrame) pointerFrame = requestAnimationFrame(animatePointer);
-    });
+    window.addEventListener("pointerleave", () => {
+      lastPointerX = -1000;
+      if (!pointerQueued) {
+        pointerQueued = true;
+        requestAnimationFrame(applyPointerBreeze);
+      }
+    }, { passive: true });
   }
 })();
-
 /* Local district clock — uses the visitor's own browser time zone. */
 function updateDistrictClock() {
   const now = new Date();
