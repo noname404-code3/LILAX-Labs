@@ -7,6 +7,7 @@ A static GitHub Pages site for LILAX products and browser-based network tools.
 - **IP & Privacy:** public IP, approximate geolocation, ISP, organization, ASN, timezone, IP version, browser-visible characteristics, and a WebRTC candidate check.
 - **Speed Test:** ping, jitter, download and upload measurements using Cloudflare's public speed-test endpoints, with a live SVG gauge that animates during the test.
 - **Windows & Office:** current Windows 10/11 ISO rows and Office Click-to-Run installer links are fetched from the public `massgravel/massgrave.dev` documentation repository at page load. The page also refreshes this feed every 30 minutes while open.
+- **Unknown Finder:** locally validates one international-format number, copies it on request, and opens Truecaller’s official reverse-lookup page. It does not scrape or query Truecaller directly.
 - **LILAX products:** existing LILAX VPN product and download links.
 
 ## Interface
@@ -41,3 +42,8 @@ The site does not store IP data or browser fingerprint information on a LILAX se
 ## Firmware directories
 
 The Tools section includes external firmware directories for Apple devices (IPSW Beta) and Xiaomi / Redmi / POCO devices (MiFirm). Firmware files remain hosted and served by those upstream sites; LILAX only provides navigation links. Always verify the exact device model, product codename, ROM region, and release type before downloading or installing.
+
+
+## Unknown Finder and supplied TruecallerJS archive
+
+The supplied `truecallerjs` 2.2.0 archive was reviewed. It is an unofficial Node.js client that uses OTP onboarding and undocumented Truecaller endpoints. It is not embedded in the static website because that would expose bearer credentials and would not meet Truecaller's current requirements for approved API/application use. The website instead provides a privacy-first, single-number validation and handoff to the official [Truecaller reverse phone lookup](https://www.truecaller.com/reverse-phone-number-lookup). See [`docs/TRUECALLERJS-REVIEW.md`](docs/TRUECALLERJS-REVIEW.md) for the code review notes.

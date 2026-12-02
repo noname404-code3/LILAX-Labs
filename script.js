@@ -64,6 +64,105 @@ $$(".tool-tab").forEach((tab) => {
   });
 });
 
+/* Unknown Finder — local format check + official provider handoff.
+   No phone number is sent to LILAX or queried against an unofficial endpoint. */
+const unknownNumberInput = $("#unknownNumber");
+const unknownStatus = $("#unknownStatus");
+const validateUnknownButton = $("#validateUnknown");
+const copyUnknownButton = $("#copyUnknown");
+const openTruecallerLink = $("#openTruecaller");
+let normalizedUnknownNumber = "";
+
+function setUnknownStatus(message, state = "info") {
+  if (!unknownStatus) return;
+  unknownStatus.textContent = message;
+  unknownStatus.dataset.state = state;
+}
+
+function parseInternationalPhoneNumber(value) {
+  const input = String(value || "").trim();
+  if (!input) return { ok: false, message: "Enter a phone number first." };
+  if (!input.startsWith("+")) {
+    return { ok: false, message: "Add the international +country code first, for example +94 77 123 4567." };
+  }
+  if (!/^\+[0-9\s().-]+$/.test(input)) {
+    return { ok: false, message: "Use digits, spaces, brackets, dots, or hyphens only." };
+  }
+  const digits = input.replace(/\D/g, "");
+  if (!/^[1-9][0-9]{6,14}$/.test(digits)) {
+    return { ok: false, message: "The number must contain 7–15 digits after + and cannot start with zero." };
+  }
+  return { ok: true, number: `+${digits}` };
+}
+
+function resetUnknownFinder() {
+  normalizedUnknownNumber = "";
+  unknownNumberInput?.removeAttribute("aria-invalid");
+  if (copyUnknownButton) copyUnknownButton.disabled = true;
+  if (openTruecallerLink) {
+    openTruecallerLink.classList.add("is-disabled");
+    openTruecallerLink.setAttribute("aria-disabled", "true");
+    openTruecallerLink.setAttribute("tabindex", "-1");
+  }
+  setUnknownStatus("Number changed. Check the format again before continuing.");
+}
+
+if (unknownNumberInput && validateUnknownButton && copyUnknownButton && openTruecallerLink) {
+  unknownNumberInput.addEventListener("input", resetUnknownFinder);
+
+  validateUnknownButton.addEventListener("click", () => {
+    const result = parseInternationalPhoneNumber(unknownNumberInput.value);
+    if (!result.ok) {
+      normalizedUnknownNumber = "";
+      copyUnknownButton.disabled = true;
+      openTruecallerLink.classList.add("is-disabled");
+      openTruecallerLink.setAttribute("aria-disabled", "true");
+      openTruecallerLink.setAttribute("tabindex", "-1");
+      setUnknownStatus(result.message, "error");
+      unknownNumberInput.setAttribute("aria-invalid", "true");
+      return;
+    }
+
+    normalizedUnknownNumber = result.number;
+    unknownNumberInput.value = result.number;
+    unknownNumberInput.setAttribute("aria-invalid", "false");
+    copyUnknownButton.disabled = false;
+    openTruecallerLink.classList.remove("is-disabled");
+    openTruecallerLink.setAttribute("aria-disabled", "false");
+    openTruecallerLink.removeAttribute("tabindex");
+    setUnknownStatus(`Format looks valid: ${result.number}. This checks formatting only; Truecaller will perform the actual lookup.`, "success");
+  });
+
+  copyUnknownButton.addEventListener("click", async () => {
+    if (!normalizedUnknownNumber) return;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+      await navigator.clipboard.writeText(normalizedUnknownNumber);
+      setUnknownStatus(`Copied ${normalizedUnknownNumber}. Paste it into Truecaller's search box.`, "success");
+    } catch {
+      setUnknownStatus("Clipboard access was blocked. Select the normalized number in the field and copy it manually.", "error");
+      unknownNumberInput.focus();
+      unknownNumberInput.select();
+    }
+  });
+
+  openTruecallerLink.addEventListener("click", async (event) => {
+    if (!normalizedUnknownNumber) {
+      event.preventDefault();
+      setUnknownStatus("Check the number format before opening Truecaller.", "error");
+      return;
+    }
+    // The anchor opens the official page synchronously; clipboard copy is a convenience only.
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+      await navigator.clipboard.writeText(normalizedUnknownNumber);
+      setUnknownStatus("Truecaller opened in a new tab. Your number was copied; paste it into the official search box.", "success");
+    } catch {
+      setUnknownStatus("Truecaller opened in a new tab. Copy the number above and paste it into the official search box.", "info");
+    }
+  });
+}
+
 /* IP information + browser-visible privacy diagnostics */
 let ipLoaded = false;
 let currentPublicIp = "";

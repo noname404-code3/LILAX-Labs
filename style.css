@@ -426,3 +426,47 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .firmware-safety-note{padding:13px}
   .firmware-source-row{align-items:flex-start;flex-direction:column}.firmware-source-actions{gap:12px}
 }
+
+
+/* Unknown Finder — privacy-first Truecaller handoff */
+.unknown-finder-card{display:grid;grid-template-columns:74px minmax(0,1fr);gap:22px;align-items:start;padding:25px;border:1px solid #e2d8f2;border-radius:20px;background:linear-gradient(115deg,#f6f1ff 0%,#fff 80%);box-shadow:0 12px 32px rgba(85,62,139,.055)}
+.unknown-finder-symbol{width:68px;height:68px;display:grid;place-items:center;border-radius:19px;background:#e9e0fa;color:#7157ad;font-size:38px;font-weight:800}
+.unknown-finder-form{min-width:0;display:grid;gap:10px}
+.unknown-finder-form label{font:800 11px Manrope,system-ui,sans-serif;letter-spacing:.09em;color:#665584}
+.unknown-finder-form input{width:100%;min-height:54px;padding:14px 16px;border:1px solid #d9cfed;border-radius:12px;background:#fff;color:#302449;font:750 19px Manrope,system-ui,sans-serif;letter-spacing:.02em;outline:none;transition:border-color .18s,box-shadow .18s}
+.unknown-finder-form input:focus{border-color:#9a7ed3;box-shadow:0 0 0 4px rgba(135,101,208,.13)}
+.unknown-finder-form input[aria-invalid="true"]{border-color:#cc7184;box-shadow:0 0 0 3px rgba(204,113,132,.10)}
+.unknown-help{font-size:12px;color:#796e8d;line-height:1.55}
+.unknown-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:5px}
+.unknown-action-primary,.unknown-action-secondary,.unknown-action-link{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:11px 15px;border:1px solid #dcd1ef;border-radius:11px;background:#fff;color:#604a8b;font:800 13px Manrope,system-ui,sans-serif;cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+.unknown-action-primary{background:linear-gradient(135deg,#8765d0,#6d4bb5);border-color:#7657bd;color:#fff;box-shadow:0 7px 16px rgba(105,78,170,.16)}
+.unknown-action-primary:hover,.unknown-action-secondary:hover,.unknown-action-link:hover{transform:translateY(-1px);border-color:#bca8e7;background:#f3edff}
+.unknown-action-primary:hover{background:#6948ae}
+.unknown-action-secondary:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.unknown-action-link{background:#f7f3ff;color:#654e99}
+.unknown-action-link.is-disabled{opacity:.45;pointer-events:none;cursor:not-allowed}
+.unknown-status{margin:2px 0 0;padding:11px 13px;border:1px solid #e4ddf1;border-radius:10px;background:#fbfaff;color:#706584;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.unknown-status[data-state="success"]{border-color:#cfe6d6;background:#f3fbf5;color:#356b49}
+.unknown-status[data-state="error"]{border-color:#efd1d8;background:#fff7f8;color:#91465b}
+.unknown-result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:16px}
+.unknown-info-card{display:grid;align-content:start;gap:8px;padding:16px;border:1px solid #e8e1f2;border-radius:14px;background:#fff;min-width:0}
+.unknown-info-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#eee8fb;color:#7659b5;font-size:18px;font-weight:850}
+.unknown-info-card b{font-size:14px;color:#403557}
+.unknown-info-card p{margin:0;color:#756a8b;font-size:12px;line-height:1.65}
+.unknown-safety-note{display:grid;gap:6px;margin-top:16px;padding:15px 17px;border:1px solid #eadfc6;border-radius:13px;background:#fffaf0}
+.unknown-safety-note b{font-size:13px;color:#775b2a}
+.unknown-safety-note span{font-size:12px;line-height:1.65;color:#77694e}
+.unknown-source-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:15px;margin-top:13px;border-top:1px solid #ebe5f3;color:#7c718e;font-size:12px}
+.unknown-source-row a{color:#7155b0;font-size:12px;font-weight:800}
+@media(max-width:700px){
+  .unknown-finder-card{grid-template-columns:1fr;padding:17px;gap:14px}
+  .unknown-finder-symbol{width:52px;height:52px;border-radius:15px;font-size:29px}
+  .unknown-finder-form input{min-height:50px;font-size:17px}
+  .unknown-actions{display:grid;grid-template-columns:1fr 1fr}
+  .unknown-action-primary{grid-column:1/-1}
+  .unknown-action-link{grid-column:1/-1}
+  .unknown-result-grid{grid-template-columns:1fr}
+  .unknown-info-card{grid-template-columns:34px minmax(0,1fr);column-gap:10px}
+  .unknown-info-card p{grid-column:2}
+  .unknown-source-row{align-items:flex-start;flex-direction:column}
+}

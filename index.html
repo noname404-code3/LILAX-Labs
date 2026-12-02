@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f2ff">
-  <meta name="description" content="LILAX Labs — network diagnostics, internet speed tests, Windows and Office resources, and focused software.">
+  <meta name="description" content="LILAX Labs — network diagnostics, internet speed tests, firmware resources, and Unknown Finder caller identification links.">
   <title>LILAX Labs — Tools for your digital world</title>
   <link rel="icon" href="assets/lilax-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +43,7 @@
           <a class="btn btn-ghost" href="#products">Discover LILAX <span>→</span></a>
         </div>
         <div class="hero-stats">
-          <div><b>05</b><span>Tool categories</span></div>
+          <div><b>06</b><span>Tool categories</span></div>
           <div><b>LIVE</b><span>Upstream resources</span></div>
           <div><b>FREE</b><span>Browser-based tools</span></div>
         </div>
@@ -67,8 +67,8 @@
 
     <div class="ticker" aria-label="LILAX features">
       <div class="ticker-track">
-        <div class="ticker-set"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>XIAOMI FIRMWARE</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
-        <div class="ticker-set" aria-hidden="true"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>XIAOMI FIRMWARE</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
+        <div class="ticker-set"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>XIAOMI FIRMWARE</span><b>✳</b><span>UNKNOWN CALLER LOOKUP</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
+        <div class="ticker-set" aria-hidden="true"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>XIAOMI FIRMWARE</span><b>✳</b><span>UNKNOWN CALLER LOOKUP</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
       </div>
     </div>
 
@@ -99,7 +99,7 @@
     <section id="tools" class="section tools-section">
       <div class="section-heading reveal">
         <div><span class="kicker">THE LILAX TOOLKIT</span><h2>Everything you need.<br><em>One workspace.</em></h2></div>
-        <p>Check your connection, measure performance, and browse live Windows, Apple, and Xiaomi firmware resources in one place.</p>
+        <p>Check your connection, measure performance, browse firmware resources, and identify suspicious callers through a trusted official lookup.</p>
       </div>
 
       <div class="tools-shell reveal">
@@ -110,6 +110,7 @@
           <button class="tool-tab" id="tab-downloads" role="tab" aria-selected="false" aria-controls="panel-downloads" data-tool="downloads"><span class="tool-tab-icon">↓</span><span><b>Windows &amp; Office</b><small>Live download resources</small></span><span class="tab-arrow">↗</span></button>
           <button class="tool-tab" id="tab-ios" role="tab" aria-selected="false" aria-controls="panel-ios" data-tool="ios"><span class="tool-tab-icon">A</span><span><b>Apple Firmware</b><small>iOS · iPadOS · macOS</small></span><span class="tab-arrow">↗</span></button>
           <button class="tool-tab" id="tab-xiaomi" role="tab" aria-selected="false" aria-controls="panel-xiaomi" data-tool="xiaomi"><span class="tool-tab-icon">◈</span><span><b>Xiaomi Firmware</b><small>MIUI / HyperOS ROMs</small></span><span class="tab-arrow">↗</span></button>
+          <button class="tool-tab" id="tab-unknown" role="tab" aria-selected="false" aria-controls="panel-unknown" data-tool="unknown"><span class="tool-tab-icon">⌕</span><span><b>Unknown Finder</b><small>Caller ID &amp; spam check</small></span><span class="tab-arrow">↗</span></button>
           <div class="sidebar-note"><span class="pulse"></span><span>TOOLS &amp; LIVE SOURCE DIRECTORIES</span></div>
         </div>
 
@@ -283,6 +284,37 @@
             </div>
             <div class="firmware-safety-note warning"><b>Important: match your exact device</b><span>MiFirm notes that firmware must match the device model. Check the exact model name, product codename, and ROM region (such as Global, EEA, India, or China) before downloading. MiFirm lists both official and unofficial ROMs; read each entry carefully. Installing an incorrect package can make a device unusable. LILAX does not host or verify these files.</span></div>
             <div class="firmware-source-row"><span>Device list, ROM categories, and current files</span><a href="https://mifirm.net/" target="_blank" rel="noopener noreferrer">Open MiFirm ↗</a></div>
+          </section>
+
+          <section class="tool-panel" id="panel-unknown" role="tabpanel" aria-labelledby="tab-unknown" hidden>
+            <div class="panel-heading">
+              <div><span class="kicker">CALLER ID &amp; SPAM AWARENESS</span><h3>Unknown Finder</h3><p>Check a single phone number's international format, then continue to Truecaller's official lookup to view any available caller name or community spam reports.</p></div>
+              <span class="live-indicator"><i></i> PRIVACY-FIRST</span>
+            </div>
+
+            <div class="unknown-finder-card">
+              <div class="unknown-finder-symbol" aria-hidden="true">⌕</div>
+              <div class="unknown-finder-form">
+                <label for="unknownNumber">PHONE NUMBER · INCLUDE COUNTRY CODE</label>
+                <input id="unknownNumber" name="unknownNumber" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+94 77 123 4567" aria-describedby="unknownHelp unknownStatus">
+                <small class="unknown-help" id="unknownHelp">Use international format, for example +94 77 123 4567. Spaces, brackets, and hyphens are okay.</small>
+                <div class="unknown-actions">
+                  <button class="unknown-action-primary" id="validateUnknown" type="button">Check number format</button>
+                  <button class="unknown-action-secondary" id="copyUnknown" type="button" disabled>Copy number</button>
+                  <a class="unknown-action-link is-disabled" id="openTruecaller" href="https://www.truecaller.com/reverse-phone-number-lookup" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Open Truecaller ↗</a>
+                </div>
+                <p class="unknown-status" id="unknownStatus" role="status" aria-live="polite">Enter one number to begin. Your number stays in this browser until you choose to copy it or open Truecaller.</p>
+              </div>
+            </div>
+
+            <div class="unknown-result-grid">
+              <div class="unknown-info-card"><span class="unknown-info-icon">✓</span><b>Format check</b><p>Checks that a single number is written in a basic international E.164-style format. This does not confirm that the number is active or assigned.</p></div>
+              <div class="unknown-info-card"><span class="unknown-info-icon">↗</span><b>Official caller lookup</b><p>Truecaller handles the actual search, account sign-in, availability limits, caller ID and community spam information on its own website.</p></div>
+              <div class="unknown-info-card"><span class="unknown-info-icon">⌑</span><b>No LILAX number database</b><p>LILAX does not collect, store, bulk-scan, or return private subscriber records. The lookup is a user-initiated handoff to the provider.</p></div>
+            </div>
+
+            <div class="unknown-safety-note"><b>Use responsibly</b><span>Only look up numbers for legitimate caller-identification and safety purposes. Do not use results to harass, threaten, stalk, or publish someone's personal information. Truecaller may require sign-in and limits the number of website searches available.</span></div>
+            <div class="unknown-source-row"><span>Official service · Not affiliated with LILAX</span><a href="https://www.truecaller.com/reverse-phone-number-lookup" target="_blank" rel="noopener noreferrer">Truecaller reverse phone lookup ↗</a></div>
           </section>
         </div>
       </div>
