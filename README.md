@@ -7,7 +7,7 @@ A static GitHub Pages site for LILAX products and browser-based network tools.
 - **IP & Privacy:** public IP, approximate geolocation, ISP, organization, ASN, timezone, IP version, browser-visible characteristics, and a WebRTC candidate check.
 - **Speed Test:** ping, jitter, download and upload measurements using Cloudflare's public speed-test endpoints, with a live SVG gauge that animates during the test.
 - **Windows & Office:** current Windows 10/11 ISO rows and Office Click-to-Run installer links are fetched from the public `massgravel/massgrave.dev` documentation repository at page load. The page also refreshes this feed every 30 minutes while open.
-- **Unknown Finder:** locally validates one international-format number, copies it on request, and opens Truecaller’s official reverse-lookup page. It does not scrape or query Truecaller directly.
+- **Unknown Finder:** performs real global numbering-plan parsing/validation using libphonenumber-js max metadata, showing country/flag, calling code, E.164 and national formatting, and number type when available. An optional Cloudflare Worker connects Twilio Lookup v2 Basic for a live external validity check. Truecaller is only a user-initiated official handoff; there is no private subscriber-name database.
 - **LILAX products:** existing LILAX VPN product and download links.
 
 ## Interface
@@ -47,3 +47,8 @@ The Tools section includes external firmware directories for Apple devices (IPSW
 ## Unknown Finder and supplied TruecallerJS archive
 
 The supplied `truecallerjs` 2.2.0 archive was reviewed. It is an unofficial Node.js client that uses OTP onboarding and undocumented Truecaller endpoints. It is not embedded in the static website because that would expose bearer credentials and would not meet Truecaller's current requirements for approved API/application use. The website instead provides a privacy-first, single-number validation and handoff to the official [Truecaller reverse phone lookup](https://www.truecaller.com/reverse-phone-number-lookup). See [`docs/TRUECALLERJS-REVIEW.md`](docs/TRUECALLERJS-REVIEW.md) for the code review notes.
+
+
+## Unknown Finder V5
+
+The Unknown Finder now has browser-side international phone metadata analysis that works without API credentials. It validates number-plan structure and formats numbers, but does not confirm active service or identify a subscriber. The optional `backend/worker.js` Cloudflare Worker provides a secure proxy to Twilio Lookup v2 Basic. Deploy it and set the URL in `config.js` to enable the **Online verification** button. Setup details are in [`docs/UNKNOWN-FINDER-SETUP.md`](docs/UNKNOWN-FINDER-SETUP.md). Never place Twilio credentials in `config.js` or browser JavaScript.

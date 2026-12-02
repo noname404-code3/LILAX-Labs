@@ -1,0 +1,17 @@
+name = "lilax-unknown-finder"
+main = "worker.js"
+compatibility_date = "2026-12-02"
+
+[vars]
+ALLOWED_ORIGIN = "https://noname404-code3.github.io"
+
+[[ratelimits]]
+name = "LOOKUP_LIMITER"
+namespace_id = "90017"
+
+[ratelimits.simple]
+limit = 10
+period = 60
+
+[observability]
+enabled = true

@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f2ff">
-  <meta name="description" content="LILAX Labs — network diagnostics, internet speed tests, firmware resources, and Unknown Finder caller identification links.">
+  <meta name="description" content="LILAX Labs — network diagnostics, internet speed tests, firmware resources, and international phone-number analysis.">
   <title>LILAX Labs — Tools for your digital world</title>
   <link rel="icon" href="assets/lilax-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.17/bundle/libphonenumber-max.js" crossorigin="anonymous"></script>
+  <script defer src="config.js"></script>
 </head>
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
@@ -67,8 +69,8 @@
 
     <div class="ticker" aria-label="LILAX features">
       <div class="ticker-track">
-        <div class="ticker-set"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>XIAOMI FIRMWARE</span><b>✳</b><span>UNKNOWN CALLER LOOKUP</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
-        <div class="ticker-set" aria-hidden="true"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>XIAOMI FIRMWARE</span><b>✳</b><span>UNKNOWN CALLER LOOKUP</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
+        <div class="ticker-set"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>XIAOMI FIRMWARE</span><b>✳</b><span>PHONE NUMBER INTELLIGENCE</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
+        <div class="ticker-set" aria-hidden="true"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>XIAOMI FIRMWARE</span><b>✳</b><span>PHONE NUMBER INTELLIGENCE</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
       </div>
     </div>
 
@@ -99,7 +101,7 @@
     <section id="tools" class="section tools-section">
       <div class="section-heading reveal">
         <div><span class="kicker">THE LILAX TOOLKIT</span><h2>Everything you need.<br><em>One workspace.</em></h2></div>
-        <p>Check your connection, measure performance, browse firmware resources, and identify suspicious callers through a trusted official lookup.</p>
+        <p>Check your connection, measure performance, browse firmware resources, and analyze international phone numbers.</p>
       </div>
 
       <div class="tools-shell reveal">
@@ -110,7 +112,7 @@
           <button class="tool-tab" id="tab-downloads" role="tab" aria-selected="false" aria-controls="panel-downloads" data-tool="downloads"><span class="tool-tab-icon">↓</span><span><b>Windows &amp; Office</b><small>Live download resources</small></span><span class="tab-arrow">↗</span></button>
           <button class="tool-tab" id="tab-ios" role="tab" aria-selected="false" aria-controls="panel-ios" data-tool="ios"><span class="tool-tab-icon">A</span><span><b>Apple Firmware</b><small>iOS · iPadOS · macOS</small></span><span class="tab-arrow">↗</span></button>
           <button class="tool-tab" id="tab-xiaomi" role="tab" aria-selected="false" aria-controls="panel-xiaomi" data-tool="xiaomi"><span class="tool-tab-icon">◈</span><span><b>Xiaomi Firmware</b><small>MIUI / HyperOS ROMs</small></span><span class="tab-arrow">↗</span></button>
-          <button class="tool-tab" id="tab-unknown" role="tab" aria-selected="false" aria-controls="panel-unknown" data-tool="unknown"><span class="tool-tab-icon">⌕</span><span><b>Unknown Finder</b><small>Caller ID &amp; spam check</small></span><span class="tab-arrow">↗</span></button>
+          <button class="tool-tab" id="tab-unknown" role="tab" aria-selected="false" aria-controls="panel-unknown" data-tool="unknown"><span class="tool-tab-icon">⌕</span><span><b>Unknown Finder</b><small>Number validation &amp; details</small></span><span class="tab-arrow">↗</span></button>
           <div class="sidebar-note"><span class="pulse"></span><span>TOOLS &amp; LIVE SOURCE DIRECTORIES</span></div>
         </div>
 
@@ -288,33 +290,60 @@
 
           <section class="tool-panel" id="panel-unknown" role="tabpanel" aria-labelledby="tab-unknown" hidden>
             <div class="panel-heading">
-              <div><span class="kicker">CALLER ID &amp; SPAM AWARENESS</span><h3>Unknown Finder</h3><p>Check a single phone number's international format, then continue to Truecaller's official lookup to view any available caller name or community spam reports.</p></div>
-              <span class="live-indicator"><i></i> PRIVACY-FIRST</span>
+              <div><span class="kicker">PHONE NUMBER INTELLIGENCE</span><h3>Unknown Finder</h3><p>Analyze one phone number against current international numbering-plan metadata. An optional secure network lookup can verify the number format through Twilio. Caller identity and spam reputation require a separately authorized provider.</p></div>
+              <span class="live-indicator"><i></i> NUMBER ANALYSIS</span>
             </div>
 
             <div class="unknown-finder-card">
               <div class="unknown-finder-symbol" aria-hidden="true">⌕</div>
               <div class="unknown-finder-form">
-                <label for="unknownNumber">PHONE NUMBER · INCLUDE COUNTRY CODE</label>
-                <input id="unknownNumber" name="unknownNumber" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+94 77 123 4567" aria-describedby="unknownHelp unknownStatus">
-                <small class="unknown-help" id="unknownHelp">Use international format, for example +94 77 123 4567. Spaces, brackets, and hyphens are okay.</small>
+                <label for="unknownNumber">PHONE NUMBER</label>
+                <input id="unknownNumber" name="unknownNumber" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" placeholder="+94 77 123 4567" aria-describedby="unknownHelp unknownStatus">
+                <div class="unknown-default-row">
+                  <label for="unknownDefaultCountry">DEFAULT COUNTRY FOR NATIONAL NUMBERS</label>
+                  <select id="unknownDefaultCountry" aria-label="Default country for numbers without a country code">
+                    <option value="LK" selected>Sri Lanka (+94)</option>
+                    <option value="US">United States (+1)</option>
+                    <option value="GB">United Kingdom (+44)</option>
+                    <option value="CA">Canada (+1)</option>
+                    <option value="AU">Australia (+61)</option>
+                    <option value="IN">India (+91)</option>
+                    <option value="PK">Pakistan (+92)</option>
+                    <option value="BD">Bangladesh (+880)</option>
+                  </select>
+                </div>
+                <small class="unknown-help" id="unknownHelp">Use +country code for international numbers. If you enter a national number without +, the selected default country is used. Your number is processed in this browser unless you explicitly run the optional online check.</small>
                 <div class="unknown-actions">
-                  <button class="unknown-action-primary" id="validateUnknown" type="button">Check number format</button>
-                  <button class="unknown-action-secondary" id="copyUnknown" type="button" disabled>Copy number</button>
+                  <button class="unknown-action-primary" id="validateUnknown" type="button">Analyze number</button>
+                  <button class="unknown-action-secondary" id="copyUnknown" type="button" disabled>Copy E.164</button>
+                  <button class="unknown-action-secondary" id="remoteLookup" type="button" disabled>Online verification</button>
                   <a class="unknown-action-link is-disabled" id="openTruecaller" href="https://www.truecaller.com/reverse-phone-number-lookup" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Open Truecaller ↗</a>
                 </div>
-                <p class="unknown-status" id="unknownStatus" role="status" aria-live="polite">Enter one number to begin. Your number stays in this browser until you choose to copy it or open Truecaller.</p>
+                <small class="unknown-help">Online verification stays disabled until the secure backend is deployed. See the Backend setup guide below.</small>
+                <p class="unknown-status" id="unknownStatus" role="status" aria-live="polite">Enter one phone number and select Analyze number. No caller identity is guessed or invented.</p>
               </div>
             </div>
 
+            <section class="unknown-analysis" id="unknownAnalysis" aria-live="polite" hidden>
+              <div class="unknown-analysis-head"><div><span class="resource-kicker">NUMBERING-PLAN RESULT</span><h4 id="unknownAnalysisTitle">Number details</h4></div><span class="unknown-validity" id="unknownValidity">—</span></div>
+              <div class="unknown-country-banner"><span class="unknown-country-flag" id="unknownCountryFlag" aria-hidden="true">🌍</span><div><small>COUNTRY / REGION</small><strong id="unknownCountryName">—</strong></div><div class="unknown-country-code"><small>CALLING CODE</small><strong id="unknownCallingCode">—</strong></div></div>
+              <div class="unknown-detail-grid">
+                <div class="unknown-detail"><small>INTERNATIONAL FORMAT</small><b id="unknownInternational">—</b></div>
+                <div class="unknown-detail"><small>NATIONAL FORMAT</small><b id="unknownNational">—</b></div>
+                <div class="unknown-detail"><small>LINE TYPE (NUMBER PLAN)</small><b id="unknownLineType">—</b></div>
+                <div class="unknown-detail"><small>ONLINE VALIDATION</small><b id="unknownRemoteResult">Not connected</b></div>
+              </div>
+              <p class="unknown-result-footnote" id="unknownResultFootnote">Number-plan metadata can identify a valid numbering pattern. It cannot prove that a SIM is active, identify its current owner, or establish spam status.</p>
+            </section>
+
             <div class="unknown-result-grid">
-              <div class="unknown-info-card"><span class="unknown-info-icon">✓</span><b>Format check</b><p>Checks that a single number is written in a basic international E.164-style format. This does not confirm that the number is active or assigned.</p></div>
-              <div class="unknown-info-card"><span class="unknown-info-icon">↗</span><b>Official caller lookup</b><p>Truecaller handles the actual search, account sign-in, availability limits, caller ID and community spam information on its own website.</p></div>
-              <div class="unknown-info-card"><span class="unknown-info-icon">⌑</span><b>No LILAX number database</b><p>LILAX does not collect, store, bulk-scan, or return private subscriber records. The lookup is a user-initiated handoff to the provider.</p></div>
+              <div class="unknown-info-card"><span class="unknown-info-icon">✓</span><b>Real numbering-plan analysis</b><p>Uses libphonenumber metadata derived from Google's phone-number rules to parse, format, and validate global numbering plans. It does not call the number or test whether a SIM is active.</p></div>
+              <div class="unknown-info-card"><span class="unknown-info-icon">⇄</span><b>Optional live network check</b><p>Connect the included Cloudflare Worker to Twilio Lookup v2. Its Basic Lookup can return a remote validity and formatting response. Caller name and advanced line intelligence are separate provider packages.</p></div>
+              <div class="unknown-info-card"><span class="unknown-info-icon">⌑</span><b>Identity is not inferred</b><p>LILAX does not scrape Truecaller or expose account credentials. Use the official Truecaller handoff for any caller-name or community spam information it makes available.</p></div>
             </div>
 
-            <div class="unknown-safety-note"><b>Use responsibly</b><span>Only look up numbers for legitimate caller-identification and safety purposes. Do not use results to harass, threaten, stalk, or publish someone's personal information. Truecaller may require sign-in and limits the number of website searches available.</span></div>
-            <div class="unknown-source-row"><span>Official service · Not affiliated with LILAX</span><a href="https://www.truecaller.com/reverse-phone-number-lookup" target="_blank" rel="noopener noreferrer">Truecaller reverse phone lookup ↗</a></div>
+            <div class="unknown-safety-note"><b>Accuracy and privacy</b><span>A valid number format does not prove a number is currently assigned or active. Mobile-number portability can also make prefix-based carrier guesses inaccurate. The optional network lookup sends the number to Twilio only when you press Online verification. Do not use lookup results to harass, stalk, threaten, or publish personal information.</span></div>
+            <div class="unknown-source-row"><span>Number metadata · libphonenumber-js · Optional Twilio Lookup v2</span><span class="unknown-source-actions"><a href="docs/UNKNOWN-FINDER-SETUP.md" target="_blank" rel="noopener noreferrer">Backend setup guide ↗</a><a href="https://www.truecaller.com/reverse-phone-number-lookup" target="_blank" rel="noopener noreferrer">Truecaller official lookup ↗</a></span></div>
           </section>
         </div>
       </div>
@@ -338,6 +367,6 @@
     <div class="footer-main"><a class="brand" href="#home"><img src="assets/lilax-mark.svg" alt="" class="brand-mark"><span><strong>LILAX</strong><small>LABS</small></span></a><p>DEV BY OSAxERROR.</p><a class="github" href="https://github.com/noname404-code3/LILAX-Labs" target="_blank" rel="noopener">GitHub ↗</a></div>
     <div class="footer-bottom"><span>© 2026 LILAX Labs</span><span class="toronto-clock"><i></i> TORONTO, CANADA <b id="torontoTime">--:--:--</b> <small id="torontoDate">---</small></span><span>BUILT FOR THE WEB</span></div>
   </footer>
-  <script src="script.js" defer></script>
+  <script defer src="script.js"></script>
 </body>
 </html>

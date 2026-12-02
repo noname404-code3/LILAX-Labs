@@ -64,14 +64,18 @@ $$(".tool-tab").forEach((tab) => {
   });
 });
 
-/* Unknown Finder — local format check + official provider handoff.
-   No phone number is sent to LILAX or queried against an unofficial endpoint. */
+/* Unknown Finder — real numbering-plan analysis + optional secure online validation.
+   The browser parser does not identify subscribers. Online validation is opt-in. */
 const unknownNumberInput = $("#unknownNumber");
 const unknownStatus = $("#unknownStatus");
 const validateUnknownButton = $("#validateUnknown");
 const copyUnknownButton = $("#copyUnknown");
+const remoteLookupButton = $("#remoteLookup");
 const openTruecallerLink = $("#openTruecaller");
+const unknownDefaultCountry = $("#unknownDefaultCountry");
+const unknownAnalysis = $("#unknownAnalysis");
 let normalizedUnknownNumber = "";
+let lastUnknownAnalysis = null;
 
 function setUnknownStatus(message, state = "info") {
   if (!unknownStatus) return;
@@ -79,58 +83,219 @@ function setUnknownStatus(message, state = "info") {
   unknownStatus.dataset.state = state;
 }
 
-function parseInternationalPhoneNumber(value) {
-  const input = String(value || "").trim();
-  if (!input) return { ok: false, message: "Enter a phone number first." };
-  if (!input.startsWith("+")) {
-    return { ok: false, message: "Add the international +country code first, for example +94 77 123 4567." };
+function countryNameFromCode(code) {
+  if (!code) return "Non-geographic / shared numbering plan";
+  try {
+    return new Intl.DisplayNames(["en"], { type: "region" }).of(code) || code;
+  } catch {
+    return code;
   }
-  if (!/^\+[0-9\s().-]+$/.test(input)) {
-    return { ok: false, message: "Use digits, spaces, brackets, dots, or hyphens only." };
+}
+
+function flagFromCountryCode(code) {
+  if (!/^[A-Z]{2}$/.test(String(code || ""))) return "🌐";
+  return [...code].map((letter) => String.fromCodePoint(127397 + letter.charCodeAt(0))).join("");
+}
+
+const PHONE_TYPE_LABELS = {
+  MOBILE: "Mobile",
+  FIXED_LINE: "Fixed line",
+  FIXED_LINE_OR_MOBILE: "Fixed line or mobile",
+  TOLL_FREE: "Toll-free",
+  PREMIUM_RATE: "Premium-rate",
+  SHARED_COST: "Shared-cost",
+  VOIP: "VoIP",
+  PERSONAL_NUMBER: "Personal number",
+  PAGER: "Pager",
+  UAN: "Universal access number",
+  VOICEMAIL: "Voicemail",
+  UNKNOWN: "Not classified"
+};
+
+function parseWithNumberingMetadata(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return { ok: false, message: "Enter a phone number first." };
+  if (!/^[+\d\s().\-/]+$/.test(raw)) {
+    return { ok: false, message: "Use digits and normal phone-number separators only." };
   }
-  const digits = input.replace(/\D/g, "");
-  if (!/^[1-9][0-9]{6,14}$/.test(digits)) {
-    return { ok: false, message: "The number must contain 7–15 digits after + and cannot start with zero." };
+
+  const phoneLib = window.libphonenumber;
+  if (!phoneLib || typeof phoneLib.parsePhoneNumberFromString !== "function") {
+    return { ok: false, message: "The phone-number metadata library did not load. Check your internet connection, refresh the page, and try again." };
   }
-  return { ok: true, number: `+${digits}` };
+
+  let parsed;
+  try {
+    const defaultCountry = raw.startsWith("+") ? undefined : (unknownDefaultCountry?.value || "LK");
+    parsed = phoneLib.parsePhoneNumberFromString(raw, defaultCountry);
+  } catch {
+    parsed = undefined;
+  }
+
+  if (!parsed) {
+    return { ok: false, message: "This number could not be parsed. Include the international +country code or select the correct default country." };
+  }
+
+  const possible = parsed.isPossible();
+  const valid = parsed.isValid();
+  if (!possible) {
+    return { ok: false, message: "This number length is not possible for the selected numbering plan. Check the digits and country code." };
+  }
+
+  let type = "UNKNOWN";
+  try { type = parsed.getType?.() || "UNKNOWN"; } catch { /* optional metadata classification */ }
+  const countryCode = parsed.country || "";
+  const countryName = countryNameFromCode(countryCode);
+  const callingCode = parsed.countryCallingCode ? `+${parsed.countryCallingCode}` : "—";
+
+  return {
+    ok: true,
+    number: parsed.number,
+    countryCode,
+    countryName,
+    flag: flagFromCountryCode(countryCode),
+    callingCode,
+    international: parsed.formatInternational(),
+    national: parsed.formatNational(),
+    type: PHONE_TYPE_LABELS[type] || "Not classified",
+    possible,
+    valid,
+    validityLabel: valid ? "Valid numbering pattern" : "Possible length · prefix not confirmed",
+    validityState: valid ? "valid" : "possible"
+  };
+}
+
+function updateUnknownResult(result) {
+  const setText = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value || "—";
+  };
+  if (!unknownAnalysis) return;
+  unknownAnalysis.hidden = false;
+  setText("unknownAnalysisTitle", result.valid ? "Number pattern validated" : "Number may be possible");
+  setText("unknownCountryName", result.countryName);
+  setText("unknownCallingCode", result.callingCode);
+  setText("unknownInternational", result.international);
+  setText("unknownNational", result.national);
+  setText("unknownLineType", result.type);
+  setText("unknownRemoteResult", "Not connected");
+  const flag = document.getElementById("unknownCountryFlag");
+  if (flag) flag.textContent = result.flag;
+  const validity = document.getElementById("unknownValidity");
+  if (validity) {
+    validity.textContent = result.validityLabel;
+    validity.dataset.state = result.validityState;
+  }
+  const footnote = document.getElementById("unknownResultFootnote");
+  if (footnote) {
+    footnote.textContent = result.valid
+      ? "The number matches the current numbering-plan rules. This does not prove the number is active, assigned, reachable, or owned by a particular person."
+      : "The number has a possible length but its digits do not match a currently valid numbering prefix in the selected metadata. Confirm the number before relying on it.";
+  }
 }
 
 function resetUnknownFinder() {
   normalizedUnknownNumber = "";
+  lastUnknownAnalysis = null;
   unknownNumberInput?.removeAttribute("aria-invalid");
   if (copyUnknownButton) copyUnknownButton.disabled = true;
+  if (remoteLookupButton) remoteLookupButton.disabled = true;
   if (openTruecallerLink) {
     openTruecallerLink.classList.add("is-disabled");
     openTruecallerLink.setAttribute("aria-disabled", "true");
     openTruecallerLink.setAttribute("tabindex", "-1");
   }
-  setUnknownStatus("Number changed. Check the format again before continuing.");
+  if (unknownAnalysis) unknownAnalysis.hidden = true;
+  setUnknownStatus("Number changed. Analyze it again before continuing.");
+}
+
+function getPhoneLookupEndpoint() {
+  const endpoint = window.LILAX_CONFIG?.phoneLookupEndpoint;
+  if (!endpoint) return "";
+  try {
+    const parsed = new URL(endpoint);
+    return parsed.protocol === "https:" ? parsed.toString().replace(/\/$/, "") : "";
+  } catch {
+    return "";
+  }
+}
+
+async function performOnlinePhoneLookup() {
+  if (!lastUnknownAnalysis?.number) {
+    setUnknownStatus("Analyze a valid phone number before running online verification.", "error");
+    return;
+  }
+  const endpoint = getPhoneLookupEndpoint();
+  if (!endpoint) {
+    setUnknownStatus("Online verification is not configured yet. Deploy the included Cloudflare Worker, add its URL to config.js, and publish the site again. Local numbering-plan analysis is working.", "info");
+    return;
+  }
+
+  remoteLookupButton.disabled = true;
+  remoteLookupButton.textContent = "Checking…";
+  const remoteResult = document.getElementById("unknownRemoteResult");
+  if (remoteResult) remoteResult.textContent = "Checking with provider…";
+  setUnknownStatus("Sending this number to the configured lookup provider for a live basic validation. This is an external request.", "info");
+
+  try {
+    const response = await fetch(`${endpoint}/lookup`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phoneNumber: lastUnknownAnalysis.number }),
+      signal: AbortSignal.timeout(15000)
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error(body.error || `Lookup service returned HTTP ${response.status}.`);
+    }
+    const remoteValid = body.valid === true ? "Provider confirms valid" : body.valid === false ? "Provider says invalid" : "No validation result";
+    if (remoteResult) remoteResult.textContent = remoteValid;
+    setUnknownStatus(`Online verification completed through ${body.provider || "the configured provider"}. ${remoteValid}. This does not identify the subscriber.`, body.valid === true ? "success" : "info");
+  } catch (error) {
+    if (remoteResult) remoteResult.textContent = "Unavailable";
+    setUnknownStatus(error?.name === "TimeoutError" ? "The online lookup timed out. Try again later." : `Online lookup failed: ${error.message || "network or server error"}`, "error");
+  } finally {
+    remoteLookupButton.disabled = !lastUnknownAnalysis;
+    remoteLookupButton.textContent = "Online verification";
+  }
 }
 
 if (unknownNumberInput && validateUnknownButton && copyUnknownButton && openTruecallerLink) {
   unknownNumberInput.addEventListener("input", resetUnknownFinder);
+  unknownDefaultCountry?.addEventListener("change", resetUnknownFinder);
 
   validateUnknownButton.addEventListener("click", () => {
-    const result = parseInternationalPhoneNumber(unknownNumberInput.value);
+    const result = parseWithNumberingMetadata(unknownNumberInput.value);
     if (!result.ok) {
       normalizedUnknownNumber = "";
+      lastUnknownAnalysis = null;
       copyUnknownButton.disabled = true;
+      if (remoteLookupButton) remoteLookupButton.disabled = true;
       openTruecallerLink.classList.add("is-disabled");
       openTruecallerLink.setAttribute("aria-disabled", "true");
       openTruecallerLink.setAttribute("tabindex", "-1");
+      unknownAnalysis.hidden = true;
       setUnknownStatus(result.message, "error");
       unknownNumberInput.setAttribute("aria-invalid", "true");
       return;
     }
 
+    lastUnknownAnalysis = result;
     normalizedUnknownNumber = result.number;
-    unknownNumberInput.value = result.number;
+    unknownNumberInput.value = result.international;
     unknownNumberInput.setAttribute("aria-invalid", "false");
     copyUnknownButton.disabled = false;
+    if (remoteLookupButton) remoteLookupButton.disabled = !getPhoneLookupEndpoint();
     openTruecallerLink.classList.remove("is-disabled");
     openTruecallerLink.setAttribute("aria-disabled", "false");
     openTruecallerLink.removeAttribute("tabindex");
-    setUnknownStatus(`Format looks valid: ${result.number}. This checks formatting only; Truecaller will perform the actual lookup.`, "success");
+    updateUnknownResult(result);
+    setUnknownStatus(
+      result.valid
+        ? `Numbering-plan analysis passed for ${result.number}. Online subscriber identity is not included.`
+        : `The number has a possible length but did not pass strict numbering-plan validation: ${result.number}.`,
+      result.valid ? "success" : "info"
+    );
   });
 
   copyUnknownButton.addEventListener("click", async () => {
@@ -138,7 +303,7 @@ if (unknownNumberInput && validateUnknownButton && copyUnknownButton && openTrue
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
       await navigator.clipboard.writeText(normalizedUnknownNumber);
-      setUnknownStatus(`Copied ${normalizedUnknownNumber}. Paste it into Truecaller's search box.`, "success");
+      setUnknownStatus(`Copied ${normalizedUnknownNumber} in international E.164 format.`, "success");
     } catch {
       setUnknownStatus("Clipboard access was blocked. Select the normalized number in the field and copy it manually.", "error");
       unknownNumberInput.focus();
@@ -146,19 +311,21 @@ if (unknownNumberInput && validateUnknownButton && copyUnknownButton && openTrue
     }
   });
 
+  remoteLookupButton?.addEventListener("click", performOnlinePhoneLookup);
+
   openTruecallerLink.addEventListener("click", async (event) => {
     if (!normalizedUnknownNumber) {
       event.preventDefault();
-      setUnknownStatus("Check the number format before opening Truecaller.", "error");
+      setUnknownStatus("Analyze the number before opening Truecaller.", "error");
       return;
     }
-    // The anchor opens the official page synchronously; clipboard copy is a convenience only.
+    // The official lookup opens synchronously; copying is a convenience only.
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
       await navigator.clipboard.writeText(normalizedUnknownNumber);
-      setUnknownStatus("Truecaller opened in a new tab. Your number was copied; paste it into the official search box.", "success");
+      setUnknownStatus("Truecaller opened. Your number was copied; paste it into the official lookup field.", "success");
     } catch {
-      setUnknownStatus("Truecaller opened in a new tab. Copy the number above and paste it into the official search box.", "info");
+      setUnknownStatus("Truecaller opened. Copy the international number above and paste it into the official lookup field.", "info");
     }
   });
 }
