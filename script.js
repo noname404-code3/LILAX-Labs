@@ -3,7 +3,7 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-/* LILAX V7 is intentionally dark-only. The theme is fixed in HTML to prevent a light flash. */
+/* LILAX Labs is intentionally dark-only. The theme is fixed in HTML to prevent a light flash. */
 document.documentElement.dataset.theme = "dark";
 const themeColor = document.querySelector('meta[name="theme-color"]');
 if (themeColor) themeColor.content = "#090713";
@@ -1102,8 +1102,9 @@ function createFirmwareDownloadCard(entry, familyLabel, isSigned = null) {
     link.href = directUrl;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = `Download ${familyLabel} ↓`;
+    link.textContent = `Direct download ${familyLabel} ↓`;
     card.append(link);
+    card.append(downloadManagerButton("Track with LILAX Download Manager ↓", directUrl, `${familyLabel.replace(/[^a-z0-9]+/gi, "-")}-${entry.version || "firmware"}.ipsw`));
   } else {
     const unavailable = document.createElement("span"); unavailable.className = "firmware-no-link"; unavailable.textContent = "No verified Apple CDN URL supplied"; card.append(unavailable);
   }
@@ -1219,6 +1220,15 @@ function safeExternalLink(label, url, className = "resource-download") {
   return anchor;
 }
 
+function downloadManagerButton(label, url, filename = "") {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "resource-manager-button";
+  button.textContent = label;
+  button.addEventListener("click", () => window.LILAXDownloadManager?.queue(url, filename));
+  return button;
+}
+
 function fillLanguageSelect(os) {
   const editions = $(os === "win11" ? "#win11Edition" : "#win10Edition");
   const languages = $(os === "win11" ? "#win11Language" : "#win10Language");
@@ -1265,7 +1275,8 @@ function renderWindowsResource(os) {
   }
   heading.textContent = `${os === "win11" ? "Windows 11" : "Windows 10"} ${chosen.editionLabel}`;
   description.textContent = `${chosen.build} · ${chosen.language} · ${chosen.architecture.toUpperCase()} · ${chosen.filename}`;
-  actions.append(safeExternalLink("Download ISO ↗", chosen.url));
+  actions.append(safeExternalLink("Direct ISO link ↗", chosen.url));
+  actions.append(downloadManagerButton("Use LILAX Download Manager ↓", chosen.url, chosen.filename));
   actions.append(safeExternalLink("Open upstream guide ↗", os === "win11" ? "https://massgrave.dev/windows_11_links" : "https://massgrave.dev/windows_10_links", "resource-secondary"));
   card.append(heading, description, actions);
 }
@@ -1290,6 +1301,7 @@ function renderOfficeResources() {
       const label = index === 0 ? "Online x64" : index === 1 ? "Online x86" : "Offline image";
       buttons.append(safeExternalLink(label, link.url, ""));
     });
+    if (product.links[0]) buttons.append(downloadManagerButton("LILAX Download Manager ↓", product.links[0].url, `${product.productId}-setup.exe`));
     row.append(info, buttons); container.append(row);
   });
 }
@@ -1369,3 +1381,293 @@ $$(".resource-tab").forEach((tab) => {
 loadIpDetails();
 // Refresh the upstream pages while the tab remains open, without storing a local copy.
 setInterval(() => { if (downloadsLoaded && document.visibilityState === "visible") syncDownloadFeeds(); }, 30 * 60 * 1000);
+
+
+/* LILAX Download Manager — browser-streamed downloads with truthful progress.
+   Cross-origin transfer requires CORS; large files use the File System Access API when available. */
+(() => {
+  const urlInput = $("#downloadUrl");
+  const filenameInput = $("#downloadFilename");
+  const startButton = $("#startFileDownload");
+  const stopButton = $("#stopFileDownload");
+  const fallbackLink = $("#directDownloadFallback");
+  const progress = $("#downloadManagerProgress");
+  const progressFill = $("#downloadManagerProgressFill");
+  if (!urlInput || !startButton || !progress || !progressFill) return;
+
+  const MAX_MEMORY_FALLBACK = 150 * 1024 * 1024;
+  let activeController = null;
+  let activeWriter = null;
+  let active = false;
+  let sessionBytes = 0;
+  let fallbackUrl = "";
+
+  const byId = (id) => document.getElementById(id);
+  const setValue = (id, value) => { const el = byId(id); if (el) el.textContent = value; };
+  const formatBytes = (bytes) => {
+    if (!Number.isFinite(bytes) || bytes < 0) return "—";
+    if (bytes === 0) return "0 B";
+    const units = ["B", "KB", "MB", "GB", "TB"];
+    const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+    const amount = bytes / (1024 ** index);
+    return `${amount.toFixed(index === 0 ? 0 : 2)} ${units[index]}`;
+  };
+  const formatTime = (seconds) => {
+    if (!Number.isFinite(seconds) || seconds < 0) return "—";
+    if (seconds < 60) return `${Math.ceil(seconds)} sec`;
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.ceil(seconds % 60);
+    if (mins < 60) return `${mins} min ${secs} sec`;
+    const hrs = Math.floor(mins / 60);
+    return `${hrs} hr ${mins % 60} min`;
+  };
+  const guessedFilename = (url) => {
+    try {
+      const part = decodeURIComponent(new URL(url).pathname.split("/").filter(Boolean).pop() || "download.bin");
+      return part.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").slice(0, 180) || "download.bin";
+    } catch { return "download.bin"; }
+  };
+  const setStatus = (message) => setValue("downloadManagerStatus", message);
+  const setIndeterminate = (enabled) => progress.classList.toggle("is-indeterminate", enabled);
+  const resetTransfer = () => {
+    progressFill.style.width = "0%";
+    progress.setAttribute("aria-valuenow", "0");
+    setIndeterminate(false);
+    setValue("downloadManagerPercent", "0%");
+    setValue("downloadedSize", "0 B");
+    setValue("downloadTotalSize", "Unknown");
+    setValue("downloadRemainingSize", "Unknown");
+    setValue("downloadLiveSpeed", "0 B/s");
+    setValue("downloadEta", "—");
+    setValue("downloadSessionUsage", formatBytes(sessionBytes));
+  };
+  const renderTransfer = ({ received, total, elapsed, finished = false }) => {
+    const speed = elapsed > 0 ? received / elapsed : 0;
+    const determinate = Number.isFinite(total) && total > 0;
+    const percent = determinate ? Math.min(100, (received / total) * 100) : null;
+    setValue("downloadedSize", formatBytes(received));
+    setValue("downloadTotalSize", determinate ? formatBytes(total) : "Unknown");
+    setValue("downloadRemainingSize", determinate ? formatBytes(Math.max(0, total - received)) : "Unknown");
+    setValue("downloadLiveSpeed", `${formatBytes(speed)}/s`);
+    setValue("downloadEta", finished ? "Complete" : (determinate && speed > 0 ? formatTime((total - received) / speed) : "—"));
+    setValue("downloadSessionUsage", formatBytes(sessionBytes));
+    setValue("downloadManagerPercent", percent === null ? "—" : `${percent.toFixed(1)}%`);
+    if (percent === null) {
+      setIndeterminate(true);
+      progress.removeAttribute("aria-valuenow");
+    } else {
+      setIndeterminate(false);
+      progressFill.style.width = `${percent}%`;
+      progress.setAttribute("aria-valuenow", String(Math.round(percent)));
+    }
+  };
+  const showFallback = (url) => {
+    fallbackUrl = url;
+    if (fallbackLink) {
+      fallbackLink.href = url;
+      fallbackLink.hidden = false;
+    }
+  };
+  const clearFallback = () => {
+    fallbackUrl = "";
+    if (fallbackLink) { fallbackLink.hidden = true; fallbackLink.removeAttribute("href"); }
+  };
+  const setBusy = (busy) => {
+    active = busy;
+    startButton.disabled = busy;
+    stopButton.disabled = !busy;
+    urlInput.disabled = busy;
+    filenameInput.disabled = busy;
+    startButton.innerHTML = busy ? "<span>…</span> Downloading" : "<span>↓</span> Start download";
+  };
+  const openDirectFallback = (url) => {
+    showFallback(url);
+    setStatus("Browser streaming is blocked by the file host or unavailable here. Use the direct link to let your browser handle the transfer.");
+    setValue("downloadTransferMode", "Native browser download fallback");
+  };
+  const startDownload = async () => {
+    if (active) return;
+    let url;
+    try {
+      url = new URL(urlInput.value.trim());
+      if (url.protocol !== "https:" || url.username || url.password) throw new Error("Enter a direct HTTPS file URL without embedded credentials.");
+    } catch (error) {
+      setStatus(error.message || "Enter a valid HTTPS file URL.");
+      urlInput.focus();
+      return;
+    }
+
+    const filename = (filenameInput.value.trim() || guessedFilename(url.href)).replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").slice(0, 180) || "download.bin";
+    clearFallback();
+    resetTransfer();
+    setBusy(true);
+    activeController = new AbortController();
+    const startedAt = performance.now();
+    let fileHandle = null;
+    let chunks = [];
+    let writer = null;
+    let received = 0;
+    let total = NaN;
+    let completed = false;
+    let stallTimer = null;
+    let stallError = null;
+    const armStallTimer = () => {
+      if (stallTimer) clearTimeout(stallTimer);
+      stallTimer = setTimeout(() => {
+        stallError = new Error("No file data arrived for 90 seconds. The transfer was stopped safely; retry or use the direct link.");
+        activeController?.abort();
+      }, 90_000);
+    };
+
+    try {
+      /* showSaveFilePicker must be invoked from the user's click gesture. */
+      if ("showSaveFilePicker" in window && window.isSecureContext) {
+        try {
+          fileHandle = await window.showSaveFilePicker({ suggestedName: filename });
+          writer = await fileHandle.createWritable();
+          activeWriter = writer;
+          setValue("downloadTransferMode", "Streaming directly to selected file");
+        } catch (error) {
+          if (error?.name === "AbortError") throw new Error("Save cancelled before the download started.");
+          if (error?.name !== "NotAllowedError") throw error;
+          setValue("downloadTransferMode", "Memory fallback · 150 MiB limit");
+        }
+      } else {
+        setValue("downloadTransferMode", "Memory fallback · 150 MiB limit");
+      }
+
+      setStatus("Connecting to file host…");
+      const response = await fetch(url.href, {
+        method: "GET",
+        mode: "cors",
+        credentials: "omit",
+        cache: "no-store",
+        redirect: "follow",
+        signal: activeController.signal
+      });
+      if (!response.ok) throw new Error(`File server returned HTTP ${response.status}.`);
+      if (!response.body || !response.body.getReader) throw new Error("This browser cannot stream the response. Use the direct-link fallback.");
+      const contentLength = Number(response.headers.get("content-length"));
+      total = Number.isFinite(contentLength) && contentLength > 0 ? contentLength : NaN;
+      setValue("downloadTotalSize", Number.isFinite(total) ? formatBytes(total) : "Unknown · not exposed by host");
+      if (!writer && Number.isFinite(total) && total > MAX_MEMORY_FALLBACK) {
+        await response.body.cancel().catch(() => {});
+        openDirectFallback(url.href);
+        return;
+      }
+
+      setStatus("Downloading…");
+      const reader = response.body.getReader();
+      armStallTimer();
+      let lastPaint = 0;
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (!value || value.byteLength === 0) { armStallTimer(); continue; }
+          armStallTimer();
+          received += value.byteLength;
+          sessionBytes += value.byteLength;
+          if (writer) {
+            await writer.write(value);
+          } else {
+            if (received > MAX_MEMORY_FALLBACK) {
+              await reader.cancel().catch(() => {});
+              throw new Error("This file is larger than the 150 MiB browser-memory fallback limit. Use a Chromium browser with Save File streaming, or open the direct download link.");
+            }
+            chunks.push(value);
+          }
+          const now = performance.now();
+          if (now - lastPaint >= 120) {
+            renderTransfer({ received, total, elapsed: Math.max((now - startedAt) / 1000, .01) });
+            lastPaint = now;
+          }
+        }
+      } finally {
+        try { reader.releaseLock(); } catch {}
+      }
+
+      if (writer) {
+        await writer.close();
+        activeWriter = null;
+      } else {
+        const blob = new Blob(chunks, { type: response.headers.get("content-type") || "application/octet-stream" });
+        const objectUrl = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.href = objectUrl;
+        anchor.download = filename;
+        anchor.style.display = "none";
+        document.body.append(anchor);
+        anchor.click();
+        anchor.remove();
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
+        chunks = [];
+      }
+      completed = true;
+      const elapsed = Math.max((performance.now() - startedAt) / 1000, .01);
+      renderTransfer({ received, total: Number.isFinite(total) ? total : received, elapsed, finished: true });
+      setValue("downloadManagerPercent", "100%");
+      progressFill.style.width = "100%";
+      progress.setAttribute("aria-valuenow", "100");
+      setStatus(`Download complete · ${filename}`);
+      setValue("downloadTransferMode", writer ? "Saved to selected file" : "Saved through browser memory fallback");
+    } catch (error) {
+      if (writer && !completed) {
+        try { await writer.abort(); } catch {}
+        activeWriter = null;
+      }
+      const wasCancelled = !stallError && (error?.name === "AbortError" || activeController?.signal.aborted);
+      const reportedError = stallError || error;
+      const fallbackRecommended = !wasCancelled && /Failed to fetch|CORS|NetworkError|Load failed|HTTP \d{3}|150 MiB|direct link/i.test(reportedError?.message || "");
+      if (fallbackRecommended) showFallback(url.href);
+      const message = stallError ? stallError.message : (wasCancelled ? "Download cancelled." : (reportedError?.message || "Download failed."));
+      setStatus(fallbackRecommended ? `Browser streaming unavailable: ${message}. Use the direct link below.` : message);
+      if (received > 0) renderTransfer({ received, total, elapsed: Math.max((performance.now() - startedAt) / 1000, .01) });
+      setValue("downloadTransferMode", wasCancelled ? "Transfer cancelled" : "Transfer stopped · see status");
+    } finally {
+      if (stallTimer) clearTimeout(stallTimer);
+      activeController = null;
+      activeWriter = null;
+      setBusy(false);
+      setValue("downloadSessionUsage", formatBytes(sessionBytes));
+    }
+  };
+
+  window.LILAXDownloadManager = Object.freeze({
+    queue(url, filename = "") {
+      try {
+        const parsed = new URL(url);
+        if (parsed.protocol !== "https:") throw new Error("Only HTTPS file URLs can be added.");
+        urlInput.value = parsed.href;
+        filenameInput.value = filename || guessedFilename(parsed.href);
+        clearFallback();
+        resetTransfer();
+        setStatus("File link added. Press Start download to begin the transfer.");
+        setValue("downloadTransferMode", "Ready · waiting for your confirmation");
+        activateTool("downloader");
+        $("#tool-workspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (error) {
+        setStatus(error.message || "Could not add this download link.");
+        activateTool("downloader");
+      }
+    }
+  });
+
+  startButton.addEventListener("click", startDownload);
+  stopButton.addEventListener("click", () => {
+    if (activeController && active) {
+      activeController.abort();
+      setStatus("Stopping transfer…");
+    }
+  });
+  fallbackLink?.addEventListener("click", (event) => {
+    if (!fallbackUrl) event.preventDefault();
+  });
+  urlInput.addEventListener("keydown", (event) => { if (event.key === "Enter") startDownload(); });
+  resetTransfer();
+  if (!("showSaveFilePicker" in window && window.isSecureContext)) {
+    setValue("downloadTransferMode", "Browser memory fallback available · 150 MiB max");
+  } else {
+    setValue("downloadTransferMode", "Save File streaming supported");
+  }
+})();

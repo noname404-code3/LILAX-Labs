@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080811">
-  <meta name="description" content="LILAX Labs — a digital district for network intelligence, internet performance, Windows resources, Apple firmware, and phone-number analysis.">
+  <meta name="description" content="LILAX Labs — network intelligence, internet performance, browser downloads, Windows resources, Apple firmware, and phone-number analysis.">
   <title>LILAX Labs — Tools & Software</title>
   <link rel="icon" href="assets/lilax-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +15,8 @@
   <script defer src="config.js"></script>
 </head>
 <body>
+  <div class="site-backdrop" aria-hidden="true"></div>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
   <div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="Loading LILAX Labs">
     <div class="loader-grid" aria-hidden="true"></div>
     <div class="loader-orbit orbit-one" aria-hidden="true"></div><div class="loader-orbit orbit-two" aria-hidden="true"></div>
@@ -35,7 +37,7 @@
       <div class="nav-links">
         <a href="#home">00 / Arrival</a>
         <a href="#products">01 / Products</a>
-        <a href="#tools" class="nav-tool-link">02 / Toolkit <span class="nav-new">05</span></a>
+        <a href="#tools" class="nav-tool-link">02 / Toolkit <span class="nav-new">06</span></a>
         <a href="#downloads">03 / Downloads</a>
         <a href="#about">04 / About</a>
       </div>
@@ -89,23 +91,24 @@
 <div class="download-row"><span class="download-count"><b>v4.6.7</b> current release</span><a class="small-btn" href="https://github.com/noname404-code3/LiLaX_VPN/releases/download/lilax-final/LILAX_v4.6.7_Setup.exe" rel="noopener" target="_blank">Download <span>↓</span></a></div>
 </article>
 <article class="software-card reveal">
-<div class="card-top"><span class="availability soon">IN DEVELOPMENT</span><span class="version">v1.x</span></div>
+<div class="card-top"><span class="availability live"><i></i> IN BROWSER</span><span class="version">TOOL 01</span></div>
 <div class="software-icon muted">↓</div><h3>LILAX Downloader</h3>
-<p>A high-speed download manager with a clean interface built for Windows.</p>
-<div class="card-meta"><span>WINDOWS</span><span>FAST</span></div>
-<div class="download-row"><span class="download-count"><b>COMING SOON</b></span><span class="small-btn disabled">In development</span></div>
+<p>Download files in your browser with live transfer speed, progress, ETA and session data usage.</p>
+<div class="card-meta"><span>BROWSER</span><span>STREAMING</span><span>LIVE METER</span></div>
+<div class="download-row"><span class="download-count"><b>AVAILABLE</b> in LILAX Labs</span><a class="small-btn" href="#tool-workspace" data-launch-tool="downloader">Open tool <span>↗</span></a></div>
 </article>
 </div>
     </section>
 
     <section id="tools" class="section toolkit-section">
-      <div class="story-heading reveal"><div class="section-index">02 <span>—</span> THE CONTROL ROOM</div><div class="section-heading-grid"><h2>Five instruments.<br><em>One signal.</em></h2><p>Choose a tool to open its workspace. Each instrument has a clear purpose, live status and a focused control surface.</p></div></div>
+      <div class="story-heading reveal"><div class="section-index">02 <span>—</span> THE CONTROL ROOM</div><div class="section-heading-grid"><h2>Six instruments.<br><em>One signal.</em></h2><p>Choose a tool to open its workspace. Each instrument has a clear purpose, live status and a focused control surface.</p></div></div>
       <div class="tool-directory">
         <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="ip"><span class="directory-top"><b>01 / NETWORK IDENTITY</b><i>↗</i></span><span class="directory-visual visual-ip">◎</span><strong>IP &amp; Privacy</strong><small>Public IP, country, ISP, browser and privacy signals.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
         <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="speed"><span class="directory-top"><b>02 / PERFORMANCE</b><i>↗</i></span><span class="directory-visual visual-speed">⌁</span><strong>Speed Test</strong><small>Live download, upload, ping and jitter measurement.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
-        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="downloads"><span class="directory-top"><b>03 / SOFTWARE SOURCES</b><i>↗</i></span><span class="directory-visual visual-windows">▣</span><strong>Windows &amp; Office</strong><small>Current Windows ISO and Microsoft Office resources.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
-        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="ios"><span class="directory-top"><b>04 / APPLE FIRMWARE</b><i>↗</i></span><span class="directory-visual visual-apple">A</span><strong>Apple Firmware</strong><small>Search Apple devices, builds, signing status and downloads.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
-        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="unknown"><span class="directory-top"><b>05 / NUMBER ANALYSIS</b><i>↗</i></span><span class="directory-visual visual-unknown">⌕</span><strong>Unknown Finder</strong><small>International number validation and available network details.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
+        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="downloader"><span class="directory-top"><b>03 / DOWNLOAD MANAGER</b><i>↗</i></span><span class="directory-visual visual-speed">↓</span><strong>Download Manager</strong><small>Stream files with live speed, progress, ETA and data usage.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
+        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="downloads"><span class="directory-top"><b>04 / SOFTWARE SOURCES</b><i>↗</i></span><span class="directory-visual visual-windows">▣</span><strong>Windows &amp; Office</strong><small>Current Windows ISO and Microsoft Office resources.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
+        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="ios"><span class="directory-top"><b>05 / APPLE FIRMWARE</b><i>↗</i></span><span class="directory-visual visual-apple">A</span><strong>Apple Firmware</strong><small>Search Apple devices, builds, signing status and downloads.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
+        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="unknown"><span class="directory-top"><b>06 / NUMBER ANALYSIS</b><i>↗</i></span><span class="directory-visual visual-unknown">⌕</span><strong>Unknown Finder</strong><small>International number validation and available network details.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
       </div>
     </section>
 
@@ -114,13 +117,14 @@
         <div class="workspace-head reveal"><div><div class="section-index">02.1 <span>—</span> LIVE WORKSPACE</div><h2>Inside the <em>district.</em></h2></div><p>Select an instrument from the directory or use the station list to switch tools. The workspace stays in this page.</p></div>
         <div class="tools-shell reveal">
           <aside class="tools-sidebar" role="tablist" aria-label="Choose a tool">
-            <div class="sidebar-heading"><span class="sidebar-label">DISTRICT DIRECTORY</span><span class="sidebar-count">05 / 05</span></div>
+            <div class="sidebar-heading"><span class="sidebar-label">DISTRICT DIRECTORY</span><span class="sidebar-count">06 / 06</span></div>
             <button class="tool-tab active" id="tab-ip" role="tab" aria-selected="true" aria-controls="panel-ip" data-tool="ip"><span class="tool-tab-index">01</span><span class="tool-tab-icon">◎</span><span class="tool-tab-copy"><b>IP &amp; Privacy</b><small>Connection identity</small></span><span class="tab-arrow">↗</span></button>
             <button class="tool-tab" id="tab-speed" role="tab" aria-selected="false" aria-controls="panel-speed" data-tool="speed"><span class="tool-tab-index">02</span><span class="tool-tab-icon">⌁</span><span class="tool-tab-copy"><b>Speed Test</b><small>Ping · jitter · throughput</small></span><span class="tab-arrow">↗</span></button>
-            <button class="tool-tab" id="tab-downloads" role="tab" aria-selected="false" aria-controls="panel-downloads" data-tool="downloads"><span class="tool-tab-index">03</span><span class="tool-tab-icon">↓</span><span class="tool-tab-copy"><b>Windows &amp; Office</b><small>Live download resources</small></span><span class="tab-arrow">↗</span></button>
-            <button class="tool-tab" id="tab-ios" role="tab" aria-selected="false" aria-controls="panel-ios" data-tool="ios"><span class="tool-tab-index">04</span><span class="tool-tab-icon">A</span><span class="tool-tab-copy"><b>Apple Firmware</b><small>iOS · iPadOS · macOS</small></span><span class="tab-arrow">↗</span></button>
-            <button class="tool-tab" id="tab-unknown" role="tab" aria-selected="false" aria-controls="panel-unknown" data-tool="unknown"><span class="tool-tab-index">05</span><span class="tool-tab-icon">⌕</span><span class="tool-tab-copy"><b>Unknown Finder</b><small>Number validation</small></span><span class="tab-arrow">↗</span></button>
-            <div class="sidebar-note"><span class="pulse"></span><span>FIVE SYSTEMS / READY</span></div>
+            <button class="tool-tab" id="tab-downloader" role="tab" aria-selected="false" aria-controls="panel-downloader" data-tool="downloader"><span class="tool-tab-index">03</span><span class="tool-tab-icon">↓</span><span class="tool-tab-copy"><b>Download Manager</b><small>Live file transfers</small></span><span class="tab-arrow">↗</span></button>
+            <button class="tool-tab" id="tab-downloads" role="tab" aria-selected="false" aria-controls="panel-downloads" data-tool="downloads"><span class="tool-tab-index">04</span><span class="tool-tab-icon">▣</span><span class="tool-tab-copy"><b>Windows &amp; Office</b><small>Live download resources</small></span><span class="tab-arrow">↗</span></button>
+            <button class="tool-tab" id="tab-ios" role="tab" aria-selected="false" aria-controls="panel-ios" data-tool="ios"><span class="tool-tab-index">05</span><span class="tool-tab-icon">A</span><span class="tool-tab-copy"><b>Apple Firmware</b><small>iOS · iPadOS · macOS</small></span><span class="tab-arrow">↗</span></button>
+            <button class="tool-tab" id="tab-unknown" role="tab" aria-selected="false" aria-controls="panel-unknown" data-tool="unknown"><span class="tool-tab-index">06</span><span class="tool-tab-icon">⌕</span><span class="tool-tab-copy"><b>Unknown Finder</b><small>Number validation</small></span><span class="tab-arrow">↗</span></button>
+            <div class="sidebar-note"><span class="pulse"></span><span>SIX SYSTEMS / READY</span></div>
           </aside>
           <div class="tools-content">
             <section aria-labelledby="tab-ip" class="tool-panel active" id="panel-ip" role="tabpanel">
@@ -198,6 +202,43 @@
 </div>
 <div class="speed-note"><b>About this test</b><span>Speed is measured between your browser and Cloudflare's nearest test infrastructure. Ping is browser HTTP round-trip time, not an ICMP ping. Results depend on device load, Wi-Fi, routing, and test-server conditions. Each run transfers about 12 MiB down and 5 MiB up.</span></div>
 </section>
+<section aria-labelledby="tab-downloader" class="tool-panel" hidden id="panel-downloader" role="tabpanel">
+  <div class="panel-heading">
+    <div><span class="kicker">BROWSER DOWNLOAD ENGINE</span><h3>Download Manager</h3><p>Download a file from a direct HTTPS URL with a live transfer meter. On supported browsers, data streams straight to a file on your device instead of being kept in memory.</p></div>
+    <span class="live-indicator"><i></i> STREAM READY</span>
+  </div>
+  <div class="download-manager-card">
+    <div class="download-manager-form">
+      <label for="downloadUrl">DIRECT FILE URL</label>
+      <input id="downloadUrl" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com/file.zip" aria-describedby="downloadManagerHelp downloadManagerStatus">
+      <div class="download-manager-name-row">
+        <label for="downloadFilename">SAVE AS <span>(optional)</span></label>
+        <input id="downloadFilename" type="text" maxlength="180" placeholder="filename.zip" autocomplete="off">
+      </div>
+      <div class="download-manager-actions">
+        <button class="download-manager-start" id="startFileDownload" type="button"> <span>↓</span> Start download</button>
+        <button class="download-manager-stop" id="stopFileDownload" type="button" disabled>Cancel</button>
+        <a class="download-manager-fallback" id="directDownloadFallback" href="#" target="_blank" rel="noopener noreferrer" hidden>Open direct link ↗</a>
+      </div>
+      <small id="downloadManagerHelp" class="download-manager-help">Use a direct HTTPS file URL, not a webpage URL. Cross-origin streaming requires the file host to allow browser CORS requests. If it does not, use the direct-link fallback.</small>
+    </div>
+    <div class="download-transfer-card">
+      <div class="download-transfer-top"><div><span class="resource-kicker">CURRENT TRANSFER</span><strong id="downloadManagerStatus" role="status" aria-live="polite">Waiting for a file URL</strong></div><span id="downloadManagerPercent" class="download-manager-percent">0%</span></div>
+      <div class="download-manager-progress" id="downloadManagerProgress" role="progressbar" aria-label="Download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="downloadManagerProgressFill"></span></div>
+      <div class="download-manager-stats">
+        <div><small>DOWNLOADED</small><b id="downloadedSize">0 B</b></div>
+        <div><small>TOTAL SIZE</small><b id="downloadTotalSize">Unknown</b></div>
+        <div><small>REMAINING</small><b id="downloadRemainingSize">Unknown</b></div>
+        <div><small>DOWNLOAD SPEED</small><b id="downloadLiveSpeed">0 B/s</b></div>
+        <div><small>TIME LEFT (ETA)</small><b id="downloadEta">—</b></div>
+        <div><small>SESSION DATA USAGE</small><b id="downloadSessionUsage">0 B</b></div>
+      </div>
+      <div class="download-manager-foot"><span><i class="download-engine-dot"></i> STREAMING TRANSFER</span><span id="downloadTransferMode">Waiting for browser support check</span></div>
+    </div>
+  </div>
+  <div class="download-manager-note"><b>Compatibility &amp; privacy</b><span>For live progress, the file host must allow CORS and expose its Content-Length header. Chromium-based browsers on HTTPS can stream large files directly to a Save File destination. Other browsers use a bounded in-memory fallback for files up to 150 MiB; larger files use the host's normal direct download. LILAX does not proxy, store, or inspect downloaded files. The meter reports bytes delivered to this browser session, not other browser/app traffic.</span></div>
+</section>
+
 <section aria-labelledby="tab-downloads" class="tool-panel" hidden="" id="panel-downloads" role="tabpanel">
 <div class="panel-heading">
 <div><span class="kicker">UPSTREAM DOWNLOAD CENTER</span><h3>Windows &amp; Office</h3><p>Browse current ISO and installer links sourced from the Massgrave documentation repository.</p></div>
