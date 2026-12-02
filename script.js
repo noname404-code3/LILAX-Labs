@@ -3,35 +3,10 @@
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-/* Theme switcher and seasonal winter layer. Countdown dates use Sri Lanka time (Asia/Colombo). */
-function setSiteTheme(theme) {
-  const selected = theme === "dark" ? "dark" : "light";
-  document.documentElement.dataset.theme = selected;
-  const button = document.getElementById("themeToggle");
-  if (button) {
-    const dark = selected === "dark";
-    button.setAttribute("aria-pressed", String(dark));
-    button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    const icon = button.querySelector(".theme-toggle-icon");
-    const label = button.querySelector(".theme-toggle-label");
-    if (icon) icon.textContent = dark ? "☀" : "☾";
-    if (label) label.textContent = dark ? "Light" : "Dark";
-  }
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (themeColor) themeColor.content = selected === "dark" ? "#100c1e" : "#f6f2ff";
-}
-
-let savedTheme = "light";
-try {
-  const storedTheme = localStorage.getItem("lilax-theme");
-  savedTheme = storedTheme === "dark" || storedTheme === "light" ? storedTheme : (window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-} catch {}
-setSiteTheme(savedTheme);
-$("#themeToggle")?.addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  setSiteTheme(next);
-  try { localStorage.setItem("lilax-theme", next); } catch {}
-});
+/* LILAX V7 is intentionally dark-only. The theme is fixed in HTML to prevent a light flash. */
+document.documentElement.dataset.theme = "dark";
+const themeColor = document.querySelector('meta[name="theme-color"]');
+if (themeColor) themeColor.content = "#090713";
 
 const CHRISTMAS_AT = new Date("2026-12-25T00:00:00+05:30").getTime();
 const NEW_YEAR_AT = new Date("2027-01-01T00:00:00+05:30").getTime();
@@ -72,20 +47,100 @@ function createWinterSnow() {
 }
 createWinterSnow();
 
-/* Scroll reveals */
-if ("IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
+/* Cinematic arrival sequence: loader, scroll reveals, page transitions and subtle parallax. */
+(function initLILAXMotion() {
+  const loader = $("#siteLoader");
+  const progressText = $("#loaderProgress");
+  const progressBar = $("#loaderProgressBar");
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+  if (loader) {
+    let progress = 0;
+    const paintProgress = (value) => {
+      progress = Math.max(progress, Math.min(100, Math.round(value)));
+      if (progressText) progressText.textContent = `${progress}%`;
+      if (progressBar) progressBar.style.transform = `scaleX(${progress / 100})`;
+    };
+    paintProgress(0);
+    const began = performance.now();
+    let rafId = 0;
+    const animateProgress = (now) => {
+      const elapsed = now - began;
+      paintProgress(Math.min(92, (elapsed / 1050) * 92));
+      if (elapsed < 1050) rafId = requestAnimationFrame(animateProgress);
+    };
+    if (!reducedMotion) rafId = requestAnimationFrame(animateProgress);
+    const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+    const safety = new Promise((resolve) => setTimeout(resolve, 1450));
+    Promise.race([loaded, safety]).then(() => {
+      if (rafId) cancelAnimationFrame(rafId);
+      paintProgress(100);
+      document.body.classList.add("site-ready");
+      setTimeout(() => { loader.classList.add("is-done"); loader.setAttribute("aria-hidden", "true"); }, reducedMotion ? 0 : 260);
+      setTimeout(() => loader.remove(), reducedMotion ? 100 : 1050);
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
       }
-    }
-  }, { threshold: 0.08, rootMargin: "0px 0px -25px 0px" });
-  $$(".reveal").forEach((el) => revealObserver.observe(el));
-} else {
-  $$(".reveal").forEach((el) => el.classList.add("visible"));
-}
+    }, { threshold: 0.01, rootMargin: "0px 0px 180px 0px" });
+    $$(".reveal").forEach((el, index) => {
+      el.style.setProperty("--reveal-delay", `${Math.min(index % 5, 4) * 75}ms`);
+      revealObserver.observe(el);
+    });
+  } else {
+    $$(".reveal").forEach((el) => el.classList.add("visible"));
+  }
+
+  const scrollProgress = $("#scrollProgress");
+  let scrollQueued = false;
+  const updateScroll = () => {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    if (scrollProgress) scrollProgress.style.transform = `scaleX(${ratio})`;
+    document.documentElement.style.setProperty("--page-scroll", ratio.toFixed(4));
+    document.documentElement.style.setProperty("--page-parallax", `${Math.min(150, Math.max(0, window.scrollY * 0.11))}px`);
+    scrollQueued = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(updateScroll); }
+  }, { passive: true });
+  updateScroll();
+
+  const curtain = $("#pageTransitionCurtain");
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = document.querySelector(link.getAttribute("href"));
+    if (!target) return;
+    event.preventDefault();
+    curtain?.classList.add("active");
+    setTimeout(() => {
+      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      if (history.replaceState) history.replaceState(null, "", link.getAttribute("href"));
+      setTimeout(() => curtain?.classList.remove("active"), reducedMotion ? 0 : 360);
+    }, reducedMotion ? 0 : 120);
+  });
+
+  const cursor = $("#cursorAura");
+  if (cursor && matchMedia("(pointer:fine)").matches && !reducedMotion) {
+    let cursorFrame = 0;
+    window.addEventListener("pointermove", (event) => {
+      if (cursorFrame) cancelAnimationFrame(cursorFrame);
+      cursorFrame = requestAnimationFrame(() => {
+        cursor.style.transform = `translate3d(${event.clientX - 110}px, ${event.clientY - 110}px, 0)`;
+        cursor.classList.add("is-visible");
+      });
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"));
+  }
+})();
 
 /* Toronto footer clock retained from the original site */
 function updateTorontoClock() {
@@ -103,8 +158,10 @@ function updateTorontoClock() {
 updateTorontoClock();
 setInterval(updateTorontoClock, 1000);
 
-/* Tool navigation */
+/* Tool navigation with short blur / vertical reveal transitions. */
 function activateTool(name) {
+  const targetPanel = $(`#panel-${name}`);
+  if (!targetPanel) return;
   $$(".tool-tab").forEach((tab) => {
     const selected = tab.dataset.tool === name;
     tab.classList.toggle("active", selected);
@@ -112,14 +169,26 @@ function activateTool(name) {
     tab.tabIndex = selected ? 0 : -1;
   });
   $$(".tool-panel").forEach((panel) => {
-    const selected = panel.id === `panel-${name}`;
-    panel.classList.toggle("active", selected);
-    panel.hidden = !selected;
+    if (panel === targetPanel) {
+      panel.hidden = false;
+      panel.classList.remove("is-leaving");
+      requestAnimationFrame(() => panel.classList.add("active"));
+    } else if (panel.classList.contains("active")) {
+      panel.classList.remove("active");
+      panel.classList.add("is-leaving");
+      const finish = () => {
+        if (!panel.classList.contains("active")) { panel.hidden = true; panel.classList.remove("is-leaving"); }
+      };
+      panel.addEventListener("transitionend", finish, { once: true });
+      setTimeout(finish, 320);
+    } else {
+      panel.hidden = true;
+      panel.classList.remove("is-leaving");
+    }
   });
   if (name === "ip" && !ipLoaded) loadIpDetails();
   if (name === "downloads" && !downloadsLoaded) syncDownloadFeeds();
   if (name === "ios" && !appleFirmwareInitialized) initAppleFirmware();
-  if (name === "xiaomi" && !xiaomiFirmwareInitialized) initXiaomiFirmware();
 }
 
 $$(".tool-tab").forEach((tab) => {
@@ -1043,151 +1112,6 @@ function renderSelectedAppleFirmwares() {
     .sort((a, b) => String(b.releasedate || b.uploaddate || "").localeCompare(String(a.releasedate || a.uploaddate || "")));
   renderAppleFirmwaresInto("#appleIpswList", "#appleIpswCount", applyFilter(firmwares), "IPSW");
   renderAppleFirmwaresInto("#appleOtaList", "#appleOtaCount", applyFilter(otas), "OTA");
-}
-
-/* Xiaomi firmware browser: secure Worker metadata proxy, direct vendor CDN downloads. */
-let xiaomiFirmwareInitialized = false;
-let selectedXiaomiDevice = null;
-let xiaomiDevicesCache = null;
-let xiaomiFastbootCache = null;
-
-function getFirmwareApiBase() {
-  const configured = String(window.LILAX_CONFIG?.firmwareApiBase || "").trim();
-  if (configured) return configured.replace(/\/+$/, "");
-  const phoneEndpoint = String(window.LILAX_CONFIG?.phoneLookupEndpoint || "").trim();
-  return phoneEndpoint ? phoneEndpoint.replace(/\/lookup\/?$/, "").replace(/\/+$/, "") : "";
-}
-
-async function xiaomiApi(path) {
-  const base = getFirmwareApiBase();
-  if (!base) throw new Error("The Cloudflare Worker URL is not configured yet. Set firmwareApiBase in config.js and deploy backend/worker.js. See docs/FIRMWARE-DOWNLOAD-SETUP.md.");
-  return fetchJsonWithTimeout(`${base}${path}`, 25000);
-}
-
-function initXiaomiFirmware() {
-  xiaomiFirmwareInitialized = true;
-  $("#xiaomiSearchButton")?.addEventListener("click", searchXiaomiFirmware);
-  $("#xiaomiDeviceQuery")?.addEventListener("keydown", (event) => { if (event.key === "Enter") searchXiaomiFirmware(); });
-  $("#xiaomiClearSelection")?.addEventListener("click", () => {
-    selectedXiaomiDevice = null;
-    $("#xiaomiSelectedDevice").hidden = true;
-    $("#xiaomiDeviceQuery").focus();
-    searchXiaomiFirmware();
-  });
-  setFirmwareStatus("xiaomiFirmwareStatus", "Enter a device name or codename. Deploy the included Worker to enable Xiaomi's live catalogue.");
-}
-
-function normalizeSearchKey(value) { return String(value || "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
-
-async function searchXiaomiFirmware() {
-  const query = ($("#xiaomiDeviceQuery")?.value || "").trim();
-  const type = $("#xiaomiPackageType")?.value || "recovery";
-  const button = $("#xiaomiSearchButton");
-  if (query.length < 2) {
-    setFirmwareStatus("xiaomiFirmwareStatus", "Enter at least two characters, such as Redmi 12 5G or sky.", "warning");
-    $("#xiaomiDeviceResults")?.replaceChildren();
-    return;
-  }
-  if (button) { button.disabled = true; button.textContent = "Searching…"; }
-  $("#xiaomiDeviceResults")?.replaceChildren();
-  $("#xiaomiSelectedDevice").hidden = true;
-  try {
-    if (type === "fastboot") {
-      setFirmwareStatus("xiaomiFirmwareStatus", "Searching the official Xiaomi Fastboot package catalogue…");
-      if (!xiaomiFastbootCache) xiaomiFastbootCache = await xiaomiApi("/firmware/xiaomi/fastboot");
-      const all = Array.isArray(xiaomiFastbootCache.packages) ? xiaomiFastbootCache.packages : [];
-      const q = normalizeSearchKey(query);
-      const matches = all.filter((item) => normalizeSearchKey(`${item.device} ${item.codename} ${item.region} ${item.package_name}`).includes(q)).slice(0, 40);
-      renderXiaomiPackageCards(matches, "Fastboot");
-      setFirmwareStatus("xiaomiFirmwareStatus", matches.length ? `${matches.length} matching Fastboot package${matches.length === 1 ? "" : "s"}. Download links point directly to Xiaomi's file servers.` : "No Fastboot packages matched. Try the device codename or a shorter model name.", matches.length ? "success" : "warning");
-    } else {
-      setFirmwareStatus("xiaomiFirmwareStatus", "Searching the official Xiaomi Community device catalogue…");
-      if (!xiaomiDevicesCache) xiaomiDevicesCache = await xiaomiApi("/firmware/xiaomi/devices");
-      const devices = Array.isArray(xiaomiDevicesCache.devices) ? xiaomiDevicesCache.devices : [];
-      const q = normalizeSearchKey(query);
-      const matches = devices.filter((item) => normalizeSearchKey(item.name).includes(q) || normalizeSearchKey(item.id).includes(q)).slice(0, 30);
-      renderXiaomiDeviceResults(matches);
-      setFirmwareStatus("xiaomiFirmwareStatus", matches.length ? `${matches.length} matching Xiaomi devices. Select the exact device to load available ROM ZIPs.` : "No Recovery ROM catalogue match. Try the official device name; for codenames, choose Fastboot ROM search.", matches.length ? "success" : "warning");
-    }
-  } catch (error) {
-    setFirmwareStatus("xiaomiFirmwareStatus", `Xiaomi catalogue unavailable: ${error.message}`, "error");
-  } finally {
-    if (button) { button.disabled = false; button.innerHTML = 'Search ROMs <span>⌕</span>'; }
-  }
-}
-
-function renderXiaomiDeviceResults(devices) {
-  const container = $("#xiaomiDeviceResults");
-  if (!container) return;
-  container.replaceChildren();
-  devices.forEach((device) => {
-    if (!device.id) return;
-    const button = document.createElement("button"); button.type = "button"; button.className = "firmware-device-option";
-    const main = document.createElement("span"); main.className = "firmware-device-option-main";
-    const title = document.createElement("b"); title.textContent = device.name || "Xiaomi device";
-    const meta = document.createElement("small"); meta.textContent = `Xiaomi Community device ID: ${device.id}`;
-    main.append(title, meta);
-    const arrow = document.createElement("span"); arrow.className = "firmware-device-arrow"; arrow.textContent = "→";
-    button.append(main, arrow);
-    button.addEventListener("click", () => loadXiaomiDevice(device));
-    container.append(button);
-  });
-}
-
-async function loadXiaomiDevice(device) {
-  selectedXiaomiDevice = device;
-  setFirmwareStatus("xiaomiFirmwareStatus", `Loading ROM packages for ${device.name}…`);
-  $("#xiaomiDeviceResults")?.replaceChildren();
-  try {
-    const data = await xiaomiApi(`/firmware/xiaomi/roms/${encodeURIComponent(device.id)}`);
-    const roms = Array.isArray(data.roms) ? data.roms : [];
-    $("#xiaomiSelectedName").textContent = device.name || "Xiaomi device";
-    $("#xiaomiSelectedMeta").textContent = `Recovery / ROM ZIP packages · Xiaomi Community ID ${device.id}`;
-    $("#xiaomiSelectedDevice").hidden = false;
-    renderXiaomiPackageCards(roms, "Recovery / ROM ZIP");
-    setFirmwareStatus("xiaomiFirmwareStatus", roms.length ? `${roms.length} official Recovery / ROM ZIP package${roms.length === 1 ? "" : "s"} found.` : "Xiaomi did not return a ROM ZIP for this device at the moment.", roms.length ? "success" : "warning");
-  } catch (error) {
-    setFirmwareStatus("xiaomiFirmwareStatus", `Could not load this device: ${error.message}`, "error");
-  }
-}
-
-function renderXiaomiPackageCards(packages, label) {
-  const container = label === "Fastboot" ? $("#xiaomiDeviceResults") : $("#xiaomiRomList");
-  if (!container) return;
-  container.replaceChildren();
-  if (!packages.length) {
-    const empty = document.createElement("p"); empty.className = "firmware-empty-state"; empty.textContent = "No direct firmware packages were returned for this search."; container.append(empty); return;
-  }
-  packages.forEach((item) => {
-    const card = document.createElement("article"); card.className = "firmware-download-card";
-    const top = document.createElement("div"); top.className = "firmware-download-top";
-    const title = document.createElement("b"); title.textContent = item.version || item.package_name || item.filename || `${label} package`;
-    const badge = document.createElement("span"); badge.className = "firmware-state-badge signed"; badge.textContent = item.region || item.branch || label.toUpperCase();
-    top.append(title, badge);
-    const meta = document.createElement("p");
-    const metaParts = [item.device, item.codename ? `Codename: ${item.codename}` : "", item.method || "", item.region, item.branch, item.android ? `Android ${item.android}` : "", formatFileSize(item.size)];
-    meta.textContent = metaParts.filter(Boolean).join(" · ");
-    card.append(top, meta);
-    if (item.filename) {
-      const filename = document.createElement("small"); filename.className = "firmware-hash"; filename.textContent = item.filename; card.append(filename);
-    }
-    const url = safeXiaomiDownloadUrl(item.url || item.package_url || item.link || "");
-    if (url) {
-      const link = document.createElement("a"); link.className = "firmware-download-button"; link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = `Download ${label} ↓`; card.append(link);
-    } else {
-      const noLink = document.createElement("span"); noLink.className = "firmware-no-link"; noLink.textContent = "No verified Xiaomi CDN URL supplied"; card.append(noLink);
-    }
-    container.append(card);
-  });
-}
-
-function safeXiaomiDownloadUrl(raw) {
-  try {
-    const url = new URL(raw);
-    const host = url.hostname.toLowerCase();
-    const trusted = host === "mi.com" || host.endsWith(".mi.com") || host === "miui.com" || host.endsWith(".miui.com") || host === "xiaomi.com" || host.endsWith(".xiaomi.com");
-    return url.protocol === "https:" && trusted ? url.href : "";
-  } catch { return ""; }
 }
 
 /* Live Massgrave documentation feed — read-only links, no local copy of URLs */

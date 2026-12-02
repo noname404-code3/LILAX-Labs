@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f2ff">
-  <meta name="description" content="LILAX Labs — network diagnostics, internet speed tests, firmware resources, and international phone-number analysis.">
-  <title>LILAX Labs — Tools for your digital world</title>
+  <meta name="theme-color" content="#090713">
+  <meta name="description" content="LILAX Labs — network diagnostics, internet speed tests, Apple firmware resources, and international phone-number analysis.">
+  <title>LILAX Labs — Midnight Motion</title>
   <link rel="icon" href="assets/lilax-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +15,16 @@
   <script defer src="config.js"></script>
 </head>
 <body>
+  <div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="Loading LILAX Labs">
+    <div class="loader-orbit orbit-one" aria-hidden="true"></div><div class="loader-orbit orbit-two" aria-hidden="true"></div>
+    <div class="loader-core"><img src="assets/lilax-mark.svg" alt=""><span class="loader-wordmark">LILAX</span><small>LABS / DIGITAL SYSTEM</small></div>
+    <div class="loader-status"><span>INITIALISING</span><b id="loaderProgress">0%</b></div>
+    <div class="loader-rail"><i id="loaderProgressBar"></i></div>
+    <p>SCROLL TO ENTER <span>↓</span></p>
+  </div>
+  <div class="page-transition-curtain" id="pageTransitionCurtain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
   <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
@@ -31,7 +41,7 @@
         <a href="#downloads">Downloads</a>
         <a href="#about">About</a>
       </div>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark</span></button>
+      <span class="dark-system-status"><i></i> DARK SYSTEM</span>
       <a class="nav-cta" href="#tools">Open tools <span>↗</span></a>
     </nav>
   </header>
@@ -47,15 +57,16 @@
   <main id="home">
     <section class="hero section">
       <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="pulse"></span> LILAX LABS <span class="eyebrow-divider">/</span> DIGITAL TOOLKIT</div>
-        <h1>Your digital world.<br><em>Under control.</em></h1>
-        <p class="hero-text">A cleaner place for network insights, real-world speed tests, and Windows, Apple, and Xiaomi firmware resources. Built with the LILAX attention to detail.</p>
+        <div class="eyebrow"><span class="pulse"></span> 00 — ARRIVAL <span class="eyebrow-divider">/</span> LILAX LABS</div>
+        <h1><span class="hero-title-line">Your digital world.</span><br><em>Under control.</em></h1>
+        <p class="hero-text">A digital workspace for network intelligence, real-world speed tests, Windows resources, Apple firmware, and phone-number analysis. Built with the LILAX attention to detail.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#tools">Explore tools <span>↓</span></a>
           <a class="btn btn-ghost" href="#products">Discover LILAX <span>→</span></a>
         </div>
+        <div class="hero-scroll-cue"><span class="scroll-cue-line"></span><span>SCROLL TO EXPLORE THE LABS</span></div>
         <div class="hero-stats">
-          <div><b>06</b><span>Tool categories</span></div>
+          <div><b>05</b><span>Tool categories</span></div>
           <div><b>LIVE</b><span>Upstream resources</span></div>
           <div><b>FREE</b><span>Browser-based tools</span></div>
         </div>
@@ -79,8 +90,8 @@
 
     <div class="ticker" aria-label="LILAX features">
       <div class="ticker-track">
-        <div class="ticker-set"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>XIAOMI FIRMWARE</span><b>✳</b><span>PHONE NUMBER INTELLIGENCE</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
-        <div class="ticker-set" aria-hidden="true"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>XIAOMI FIRMWARE</span><b>✳</b><span>PHONE NUMBER INTELLIGENCE</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
+        <div class="ticker-set"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>PHONE NUMBER INTELLIGENCE</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
+        <div class="ticker-set" aria-hidden="true"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>PHONE NUMBER INTELLIGENCE</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
       </div>
     </div>
 
@@ -111,7 +122,7 @@
     <section id="tools" class="section tools-section">
       <div class="section-heading reveal">
         <div><span class="kicker">THE LILAX TOOLKIT</span><h2>Everything you need.<br><em>One workspace.</em></h2></div>
-        <p>Check your connection, measure performance, browse firmware resources, and analyze international phone numbers.</p>
+        <p>Check your connection, measure performance, browse Windows and Apple resources, and analyze international phone numbers.</p>
       </div>
 
       <div class="tools-shell reveal">
@@ -121,9 +132,8 @@
           <button class="tool-tab" id="tab-speed" role="tab" aria-selected="false" aria-controls="panel-speed" data-tool="speed"><span class="tool-tab-icon">⌁</span><span><b>Speed Test</b><small>Ping · jitter · throughput</small></span><span class="tab-arrow">↗</span></button>
           <button class="tool-tab" id="tab-downloads" role="tab" aria-selected="false" aria-controls="panel-downloads" data-tool="downloads"><span class="tool-tab-icon">↓</span><span><b>Windows &amp; Office</b><small>Live download resources</small></span><span class="tab-arrow">↗</span></button>
           <button class="tool-tab" id="tab-ios" role="tab" aria-selected="false" aria-controls="panel-ios" data-tool="ios"><span class="tool-tab-icon">A</span><span><b>Apple Firmware</b><small>iOS · iPadOS · macOS</small></span><span class="tab-arrow">↗</span></button>
-          <button class="tool-tab" id="tab-xiaomi" role="tab" aria-selected="false" aria-controls="panel-xiaomi" data-tool="xiaomi"><span class="tool-tab-icon">◈</span><span><b>Xiaomi Firmware</b><small>MIUI / HyperOS ROMs</small></span><span class="tab-arrow">↗</span></button>
           <button class="tool-tab" id="tab-unknown" role="tab" aria-selected="false" aria-controls="panel-unknown" data-tool="unknown"><span class="tool-tab-icon">⌕</span><span><b>Unknown Finder</b><small>Number validation &amp; details</small></span><span class="tab-arrow">↗</span></button>
-          <div class="sidebar-note"><span class="pulse"></span><span>TOOLS &amp; LIVE SOURCE DIRECTORIES</span></div>
+          <div class="sidebar-note"><span class="pulse"></span><span>FIVE TOOLS / LIVE SOURCES</span></div>
         </div>
 
         <div class="tools-content">
@@ -273,30 +283,6 @@
             </div>
             <div class="firmware-safety-note"><b>Download information</b><span>Downloads are direct links to the original Apple CDN file servers. LILAX does not mirror, repackage, or store IPSW files. A signed build is generally required for a normal restore; always verify your exact model and back up your data first.</span></div>
             <div class="firmware-source-row"><span>Live metadata sources</span><span class="firmware-source-actions"><a href="https://ipsw.me/" target="_blank" rel="noopener noreferrer">IPSW.me ↗</a><a href="https://ipswbeta.dev/" target="_blank" rel="noopener noreferrer">IPSW Beta ↗</a><a href="https://ipsw.info/api/docs" target="_blank" rel="noopener noreferrer">API details ↗</a></span></div>
-          </section>
-
-          <section class="tool-panel" id="panel-xiaomi" role="tabpanel" aria-labelledby="tab-xiaomi" hidden>
-            <div class="panel-heading">
-              <div><span class="kicker">XIAOMI FIRMWARE DOWNLOAD CENTER</span><h3>Xiaomi / Redmi / POCO</h3><p>Search the official Xiaomi Community ROM catalogue for Recovery packages and Fastboot packages. Firmware files are downloaded from Xiaomi's file servers directly.</p></div>
-              <span class="live-indicator"><i></i> LIVE XIAOMI CATALOG</span>
-            </div>
-            <div class="firmware-source-badges xiaomi-source-badges"><span>Official Xiaomi Community</span><span>XM Firmware Updater reference</span><span>MiFirmware reference</span></div>
-            <div class="firmware-search-card xiaomi-search-card">
-              <div class="firmware-search-title"><div class="firmware-search-icon xiaomi-mark">◈</div><div><b>Find Xiaomi firmware</b><small>Search by device name, model or codename</small></div></div>
-              <div class="firmware-search-controls xiaomi-search-controls">
-                <label class="firmware-field firmware-query-field"><span>DEVICE NAME / CODENAME</span><input id="xiaomiDeviceQuery" type="search" autocomplete="off" placeholder="e.g. Redmi 12 5G, POCO, sky"></label>
-                <label class="firmware-field"><span>PACKAGE TYPE</span><select id="xiaomiPackageType"><option value="recovery">Recovery / ROM ZIP</option><option value="fastboot">Fastboot ROM</option></select></label>
-                <button class="firmware-search-button xiaomi-search-button" id="xiaomiSearchButton" type="button">Search ROMs <span>⌕</span></button>
-              </div>
-              <div class="firmware-inline-status" id="xiaomiFirmwareStatus" role="status" aria-live="polite">Search by a Xiaomi, Redmi or POCO device name or codename. Xiaomi catalogue backend setup is required.</div>
-              <div class="firmware-device-results" id="xiaomiDeviceResults" aria-live="polite"></div>
-            </div>
-            <div class="firmware-selected-device" id="xiaomiSelectedDevice" hidden>
-              <div class="selected-device-heading"><div><span class="resource-kicker">AVAILABLE PACKAGES</span><h4 id="xiaomiSelectedName">—</h4><p id="xiaomiSelectedMeta">—</p></div><button class="outline-btn" id="xiaomiClearSelection" type="button">New search</button></div>
-              <div class="firmware-download-list" id="xiaomiRomList"></div>
-            </div>
-            <div class="firmware-safety-note warning"><b>Important: match your exact device</b><span>Confirm the device model, codename and ROM region (Global, EEA, India, China, etc.) before downloading or flashing. Recovery ZIP and Fastboot TGZ packages are not interchangeable. Unlocking and flashing can erase data or make a device unusable. LILAX does not host or modify firmware files.</span></div>
-            <div class="firmware-source-row"><span>Reference sources and official catalogue</span><span class="firmware-source-actions"><a href="https://c.mi.com/global/miuidownload/index" target="_blank" rel="noopener noreferrer">Xiaomi Community ↗</a><a href="https://xmfirmwareupdater.com/" target="_blank" rel="noopener noreferrer">XM Firmware Updater ↗</a><a href="https://mifirmware.com/" target="_blank" rel="noopener noreferrer">MiFirmware ↗</a></span></div>
           </section>
 
           <section class="tool-panel" id="panel-unknown" role="tabpanel" aria-labelledby="tab-unknown" hidden>
