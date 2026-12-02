@@ -3,22 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090713">
-  <meta name="description" content="LILAX Labs — network diagnostics, internet speed tests, Apple firmware resources, and international phone-number analysis.">
-  <title>LILAX Labs — Midnight Motion</title>
+  <meta name="theme-color" content="#080811">
+  <meta name="description" content="LILAX Labs — a digital district for network intelligence, internet performance, Windows resources, Apple firmware, and phone-number analysis.">
+  <title>LILAX Labs — Digital District 01</title>
   <link rel="icon" href="assets/lilax-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.17/bundle/libphonenumber-max.js" crossorigin="anonymous"></script>
   <script defer src="config.js"></script>
 </head>
 <body>
   <div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="Loading LILAX Labs">
+    <div class="loader-grid" aria-hidden="true"></div>
     <div class="loader-orbit orbit-one" aria-hidden="true"></div><div class="loader-orbit orbit-two" aria-hidden="true"></div>
-    <div class="loader-core"><img src="assets/lilax-mark.svg" alt=""><span class="loader-wordmark">LILAX</span><small>LABS / DIGITAL SYSTEM</small></div>
-    <div class="loader-status"><span>INITIALISING</span><b id="loaderProgress">0%</b></div>
+    <div class="loader-core"><img src="assets/lilax-mark.svg" alt=""><span class="loader-wordmark">LILAX</span><small>DIGITAL DISTRICT / 01</small></div>
+    <div class="loader-status"><span>INITIALISING DISTRICT</span><b id="loaderProgress">0%</b></div>
     <div class="loader-rail"><i id="loaderProgressBar"></i></div>
     <p>SCROLL TO ENTER <span>↓</span></p>
   </div>
@@ -33,336 +34,344 @@
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="LILAX Labs home">
         <img src="assets/lilax-mark.svg" alt="" class="brand-mark">
-        <span><strong>LILAX</strong><small>LABS</small></span>
+        <span><strong>LILAX</strong><small>回路 / LABS</small></span>
       </a>
       <div class="nav-links">
-        <a href="#products">Products</a>
-        <a href="#tools" class="nav-tool-link">Tools <span class="nav-new">NEW</span></a>
-        <a href="#downloads">Downloads</a>
-        <a href="#about">About</a>
+        <a href="#home">00 / Arrival</a>
+        <a href="#products">01 / Products</a>
+        <a href="#tools" class="nav-tool-link">02 / Toolkit <span class="nav-new">05</span></a>
+        <a href="#downloads">03 / Downloads</a>
+        <a href="#about">04 / About</a>
       </div>
-      <span class="dark-system-status"><i></i> DARK SYSTEM</span>
-      <a class="nav-cta" href="#tools">Open tools <span>↗</span></a>
+      <div class="nav-system"><i></i><span>ALL SYSTEMS ONLINE</span></div>
+      <a class="nav-cta" href="#tools">Enter district <span>↗</span></a>
     </nav>
   </header>
 
   <section class="season-strip" id="seasonStrip" aria-label="Holiday countdowns">
-    <div class="season-intro"><span class="season-sparkle">✦</span><span>WINTER FESTIVE SEASON</span></div>
+    <div class="season-intro"><span class="season-sparkle">✦</span><span>WINTER TRANSMISSION / 2026</span></div>
     <div class="season-countdown">
-      <div class="countdown-card christmas-countdown"><span class="countdown-emoji">🎄</span><div><small>CHRISTMAS COUNTDOWN</small><strong id="christmasCount">Loading…</strong></div></div>
-      <div class="countdown-card newyear-countdown"><span class="countdown-emoji">✨</span><div><small>WELCOME 2027 IN</small><strong id="newYearCount">Loading…</strong></div></div>
+      <div class="countdown-card christmas-countdown"><span class="countdown-emoji">✳</span><div><small>CHRISTMAS IN</small><strong id="christmasCount">Loading…</strong></div></div>
+      <div class="countdown-card newyear-countdown"><span class="countdown-emoji">↗</span><div><small>2027 ARRIVES IN</small><strong id="newYearCount">Loading…</strong></div></div>
     </div>
   </section>
 
-  <main id="home">
-    <section class="hero section">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="pulse"></span> 00 — ARRIVAL <span class="eyebrow-divider">/</span> LILAX LABS</div>
-        <h1><span class="hero-title-line">Your digital world.</span><br><em>Under control.</em></h1>
-        <p class="hero-text">A digital workspace for network intelligence, real-world speed tests, Windows resources, Apple firmware, and phone-number analysis. Built with the LILAX attention to detail.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#tools">Explore tools <span>↓</span></a>
-          <a class="btn btn-ghost" href="#products">Discover LILAX <span>→</span></a>
-        </div>
-        <div class="hero-scroll-cue"><span class="scroll-cue-line"></span><span>SCROLL TO EXPLORE THE LABS</span></div>
-        <div class="hero-stats">
-          <div><b>05</b><span>Tool categories</span></div>
-          <div><b>LIVE</b><span>Upstream resources</span></div>
-          <div><b>FREE</b><span>Browser-based tools</span></div>
-        </div>
-      </div>
-
-      <div class="hero-visual reveal delay">
-        <div class="visual-topline"><span>LAB CONSOLE</span><span><i></i> SYSTEM ONLINE</span></div>
-        <div class="console-card">
-          <div class="console-head"><span class="console-icon">⌁</span><div><b>NETWORK OVERVIEW</b><small>YOUR CONNECTION, AT A GLANCE</small></div><span class="console-menu">···</span></div>
-          <div class="console-ip"><span>PUBLIC IP ADDRESS</span><strong>•••.•••.•••.•••</strong><small>Private preview · reveal in IP &amp; Privacy</small></div>
-          <div class="console-metrics">
-            <div><small>DOWNLOAD</small><b>— <em>Mbps</em></b><span>Run speed test</span></div>
-            <div><small>LATENCY</small><b>— <em>ms</em></b><span>Measure ping</span></div>
-            <div><small>PRIVACY</small><b>READY</b><span>Browser checks</span></div>
+  <main>
+    <section id="home" class="arrival-screen" aria-labelledby="arrivalTitle">
+      <div class="arrival-background" aria-hidden="true"><div class="city-grid"></div><div class="city-haze haze-a"></div><div class="city-haze haze-b"></div><div class="city-tower tower-a"></div><div class="city-tower tower-b"></div><div class="city-tower tower-c"></div><div class="city-tower tower-d"></div><div class="city-orbit"></div></div>
+      <div class="arrival-inner">
+        <div class="arrival-topline"><span>00 — ARRIVAL <b>/</b> DIGITAL DISTRICT</span><span><i></i> LIVE SYSTEMS <b class="topline-divider">·</b> <strong id="districtClock">--:--:--</strong></span></div>
+        <div class="arrival-layout">
+          <div class="arrival-copy reveal">
+            <div class="eyebrow"><span class="pulse"></span> A DIGITAL WORKSPACE / LILAX LABS</div>
+            <h1 id="arrivalTitle">A signal that<br><em>never sleeps.</em></h1>
+            <p class="hero-text">Network intelligence, internet performance, Windows resources, Apple firmware and number analysis — connected in one carefully built digital district.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#tools">Enter the toolkit <span>↓</span></a>
+              <a class="btn btn-ghost" href="#products">Explore products <span>↗</span></a>
+            </div>
+            <div class="arrival-scroll"><span class="scroll-cue-line"></span><span>SCROLL TO ENTER</span><b>↓</b></div>
           </div>
-          <a href="#tools" class="console-link">OPEN TOOLKIT <span>↗</span></a>
+          <div class="arrival-side reveal delay">
+            <div class="district-clock-card"><div class="district-card-label"><span>LOCAL SYSTEM TIME</span><i></i></div><strong id="districtClockLarge">--:--</strong><span class="district-weather">AFTER DARK <b>·</b> SIGNAL CLEAR</span><div class="clock-card-line"></div><div class="clock-card-bottom"><span>DISTRICT 01</span><span>LATENCY / READY</span></div></div>
+            <div class="arrival-console">
+              <div class="console-topline"><span>NETWORK OVERVIEW</span><span><i></i> ONLINE</span></div>
+              <div class="console-head"><span class="console-icon">⌁</span><div><b>CONNECTION STATUS</b><small>YOUR NETWORK / LIVE VIEW</small></div><span class="console-menu">···</span></div>
+              <div class="console-ip"><span>PUBLIC IP ADDRESS</span><strong>•••.•••.•••.•••</strong><small>Private preview · open IP &amp; Privacy</small></div>
+              <div class="console-metrics">
+                <div><small>TOOLS</small><b>05</b><span>available</span></div>
+                <div><small>SOURCES</small><b>LIVE</b><span>upstream</span></div>
+                <div><small>MODE</small><b>WEB</b><span>browser</span></div>
+              </div>
+              <a href="#tools" class="console-link">OPEN CONTROL ROOM <span>↗</span></a>
+            </div>
+          </div>
         </div>
-        <div class="visual-foot"><span>BUILT FOR EVERY CONNECTION</span><span>01 / 03</span></div>
+        <div class="arrival-footer"><span>BUILT FOR EVERY CONNECTION</span><span>COORDINATES / DIGITAL</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
       </div>
     </section>
 
-    <div class="ticker" aria-label="LILAX features">
-      <div class="ticker-track">
-        <div class="ticker-set"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>PHONE NUMBER INTELLIGENCE</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
-        <div class="ticker-set" aria-hidden="true"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>PHONE NUMBER INTELLIGENCE</span><b>✳</b><span>LILAX LABS</span><b>✳</b></div>
-      </div>
-    </div>
+    <div class="ticker" aria-label="LILAX capabilities"><div class="ticker-track">
+      <div class="ticker-set"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>PHONE NUMBER ANALYSIS</span><b>✳</b></div>
+      <div class="ticker-set" aria-hidden="true"><span>NETWORK INTELLIGENCE</span><b>✳</b><span>INTERNET PERFORMANCE</span><b>✳</b><span>WINDOWS RESOURCES</span><b>✳</b><span>APPLE FIRMWARE</span><b>✳</b><span>PHONE NUMBER ANALYSIS</span><b>✳</b></div>
+    </div></div>
 
     <section id="products" class="section products-section">
-      <div class="section-heading reveal">
-        <div><span class="kicker">THE PRODUCT LINEUP</span><h2>Useful software.<br><em>No extra noise.</em></h2></div>
-        <p>Focused Windows software and experiments from the LILAX Labs workspace.</p>
-      </div>
+      <div class="story-heading reveal"><div class="section-index">01 <span>—</span> PRODUCT ARCHIVE</div><div class="section-heading-grid"><h2>Built for the<br><em>next connection.</em></h2><p>Focused software and experiments from the LILAX Labs workspace. Each release is designed to do one thing well, without getting in your way.</p></div></div>
       <div class="product-grid">
-        <article class="software-card featured reveal">
-          <div class="card-top"><span class="availability live"><i></i> AVAILABLE</span><span class="version">v4.6.7</span></div>
-          <div class="software-icon"><img src="assets/lilax-mark.svg" alt=""></div>
-          <h3>LILAX VPN</h3>
-          <p>Native Windows network software with a focused, modern experience.</p>
-          <div class="card-meta"><span>WINDOWS</span><span>SECURE</span><span>NATIVE</span></div>
-          <div class="download-row"><span class="download-count"><b>v4.6.7</b> current release</span><a class="small-btn" href="https://github.com/noname404-code3/LiLaX_VPN/releases/download/lilax-final/LILAX_v4.6.7_Setup.exe" target="_blank" rel="noopener">Download <span>↓</span></a></div>
-        </article>
-        <article class="software-card reveal">
-          <div class="card-top"><span class="availability soon">IN DEVELOPMENT</span><span class="version">v1.x</span></div>
-          <div class="software-icon muted">↓</div><h3>LILAX Downloader</h3>
-          <p>A high-speed download manager with a clean interface built for Windows.</p>
-          <div class="card-meta"><span>WINDOWS</span><span>FAST</span></div>
-          <div class="download-row"><span class="download-count"><b>COMING SOON</b></span><span class="small-btn disabled">In development</span></div>
-        </article>
+<article class="software-card featured reveal">
+<div class="card-top"><span class="availability live"><i></i> AVAILABLE</span><span class="version">v4.6.7</span></div>
+<div class="software-icon"><img alt="" src="assets/lilax-mark.svg"/></div>
+<h3>LILAX VPN</h3>
+<p>Native Windows network software with a focused, modern experience.</p>
+<div class="card-meta"><span>WINDOWS</span><span>SECURE</span><span>NATIVE</span></div>
+<div class="download-row"><span class="download-count"><b>v4.6.7</b> current release</span><a class="small-btn" href="https://github.com/noname404-code3/LiLaX_VPN/releases/download/lilax-final/LILAX_v4.6.7_Setup.exe" rel="noopener" target="_blank">Download <span>↓</span></a></div>
+</article>
+<article class="software-card reveal">
+<div class="card-top"><span class="availability soon">IN DEVELOPMENT</span><span class="version">v1.x</span></div>
+<div class="software-icon muted">↓</div><h3>LILAX Downloader</h3>
+<p>A high-speed download manager with a clean interface built for Windows.</p>
+<div class="card-meta"><span>WINDOWS</span><span>FAST</span></div>
+<div class="download-row"><span class="download-count"><b>COMING SOON</b></span><span class="small-btn disabled">In development</span></div>
+</article>
+</div>
+    </section>
+
+    <section id="tools" class="section toolkit-section">
+      <div class="story-heading reveal"><div class="section-index">02 <span>—</span> THE CONTROL ROOM</div><div class="section-heading-grid"><h2>Five instruments.<br><em>One signal.</em></h2><p>Choose a tool to open its workspace. Each instrument has a clear purpose, live status and a focused control surface.</p></div></div>
+      <div class="tool-directory">
+        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="ip"><span class="directory-top"><b>01 / NETWORK IDENTITY</b><i>↗</i></span><span class="directory-visual visual-ip">◎</span><strong>IP &amp; Privacy</strong><small>Public IP, country, ISP, browser and privacy signals.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
+        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="speed"><span class="directory-top"><b>02 / PERFORMANCE</b><i>↗</i></span><span class="directory-visual visual-speed">⌁</span><strong>Speed Test</strong><small>Live download, upload, ping and jitter measurement.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
+        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="downloads"><span class="directory-top"><b>03 / SOFTWARE SOURCES</b><i>↗</i></span><span class="directory-visual visual-windows">▣</span><strong>Windows &amp; Office</strong><small>Current Windows ISO and Microsoft Office resources.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
+        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="ios"><span class="directory-top"><b>04 / APPLE FIRMWARE</b><i>↗</i></span><span class="directory-visual visual-apple">A</span><strong>Apple Firmware</strong><small>Search Apple devices, builds, signing status and downloads.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
+        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="unknown"><span class="directory-top"><b>05 / NUMBER ANALYSIS</b><i>↗</i></span><span class="directory-visual visual-unknown">⌕</span><strong>Unknown Finder</strong><small>International number validation and available network details.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
       </div>
     </section>
 
-    <section id="tools" class="section tools-section">
-      <div class="section-heading reveal">
-        <div><span class="kicker">THE LILAX TOOLKIT</span><h2>Everything you need.<br><em>One workspace.</em></h2></div>
-        <p>Check your connection, measure performance, browse Windows and Apple resources, and analyze international phone numbers.</p>
+    <section id="tool-workspace" class="workspace-section">
+      <div class="section workspace-inner">
+        <div class="workspace-head reveal"><div><div class="section-index">02.1 <span>—</span> LIVE WORKSPACE</div><h2>Inside the <em>district.</em></h2></div><p>Select an instrument from the directory or use the station list to switch tools. The workspace stays in this page.</p></div>
+        <div class="tools-shell reveal">
+          <aside class="tools-sidebar" role="tablist" aria-label="Choose a tool">
+            <div class="sidebar-heading"><span class="sidebar-label">DISTRICT DIRECTORY</span><span class="sidebar-count">05 / 05</span></div>
+            <button class="tool-tab active" id="tab-ip" role="tab" aria-selected="true" aria-controls="panel-ip" data-tool="ip"><span class="tool-tab-index">01</span><span class="tool-tab-icon">◎</span><span class="tool-tab-copy"><b>IP &amp; Privacy</b><small>Connection identity</small></span><span class="tab-arrow">↗</span></button>
+            <button class="tool-tab" id="tab-speed" role="tab" aria-selected="false" aria-controls="panel-speed" data-tool="speed"><span class="tool-tab-index">02</span><span class="tool-tab-icon">⌁</span><span class="tool-tab-copy"><b>Speed Test</b><small>Ping · jitter · throughput</small></span><span class="tab-arrow">↗</span></button>
+            <button class="tool-tab" id="tab-downloads" role="tab" aria-selected="false" aria-controls="panel-downloads" data-tool="downloads"><span class="tool-tab-index">03</span><span class="tool-tab-icon">↓</span><span class="tool-tab-copy"><b>Windows &amp; Office</b><small>Live download resources</small></span><span class="tab-arrow">↗</span></button>
+            <button class="tool-tab" id="tab-ios" role="tab" aria-selected="false" aria-controls="panel-ios" data-tool="ios"><span class="tool-tab-index">04</span><span class="tool-tab-icon">A</span><span class="tool-tab-copy"><b>Apple Firmware</b><small>iOS · iPadOS · macOS</small></span><span class="tab-arrow">↗</span></button>
+            <button class="tool-tab" id="tab-unknown" role="tab" aria-selected="false" aria-controls="panel-unknown" data-tool="unknown"><span class="tool-tab-index">05</span><span class="tool-tab-icon">⌕</span><span class="tool-tab-copy"><b>Unknown Finder</b><small>Number validation</small></span><span class="tab-arrow">↗</span></button>
+            <div class="sidebar-note"><span class="pulse"></span><span>FIVE SYSTEMS / READY</span></div>
+          </aside>
+          <div class="tools-content">
+            <section aria-labelledby="tab-ip" class="tool-panel active" id="panel-ip" role="tabpanel">
+<div class="panel-heading">
+<div><span class="kicker">NETWORK IDENTITY</span><h3>IP &amp; Privacy check</h3><p>See the public network information and browser signals visible to websites.</p></div>
+<button class="outline-btn" id="refreshIp" type="button"><span>↻</span> Refresh data</button>
+</div>
+<div class="ip-summary">
+<div class="ip-address-block"><span class="mini-label">YOUR PUBLIC IP ADDRESS</span><div class="ip-address-line"><strong id="publicIp">Loading…</strong><button aria-label="Copy public IP" class="copy-btn" id="copyIp" title="Copy IP" type="button">▢</button></div><div class="ip-location" id="ipLocation">Fetching network location…</div></div>
+<div aria-live="polite" class="ip-country" id="ipCountry">
+<span aria-hidden="true" class="ip-flag" id="ipFlag">🌍</span>
+<span class="ip-country-copy"><strong id="ipCountryName">Detecting country…</strong><small>DETECTED IP COUNTRY</small></span>
+</div>
+</div>
+<div class="data-grid">
+<div class="data-cell"><span>INTERNET PROVIDER</span><b id="ipIsp">—</b></div>
+<div class="data-cell"><span>ORGANIZATION</span><b id="ipOrg">—</b></div>
+<div class="data-cell"><span>ASN</span><b id="ipAsn">—</b></div>
+<div class="data-cell"><span>IP VERSION</span><b id="ipVersion">—</b></div>
+<div class="data-cell"><span>PUBLIC IPv4</span><b id="ipV4">—</b></div>
+<div class="data-cell"><span>PUBLIC IPv6</span><b id="ipV6">—</b></div>
+<div class="data-cell"><span>TIME ZONE</span><b id="ipTimezone">—</b></div>
+<div class="data-cell"><span>HOST / DOMAIN</span><b id="ipDomain">—</b></div>
+<div class="data-cell"><span>POSTAL / COORDINATES</span><b id="ipPostal">—</b></div>
+</div>
+<div class="ip-lookup">
+<div><b>Look up another IP</b><small>Check public IPv4 or IPv6 details from the same lookup provider.</small></div>
+<div class="ip-lookup-controls"><input autocomplete="off" id="ipLookupInput" inputmode="url" placeholder="Enter an IPv4 or IPv6 address" type="text"/><button id="ipLookupButton" type="button">Lookup ↗</button></div>
+<div class="lookup-result" hidden="" id="ipLookupResult"></div>
+</div>
+<div class="privacy-checks">
+<div class="subheading"><div><b>Browser privacy signals</b><small>Checks that can run safely on this page</small></div><span class="status-pill" id="browserCheckStatus">CHECKING</span></div>
+<div class="check-row"><span><i class="check-dot"></i> WebRTC address exposure</span><b id="webrtcStatus">Checking…</b></div>
+<div class="check-row"><span><i class="check-dot"></i> Time zone &amp; locale</span><b id="localeStatus">—</b></div>
+<div class="check-row"><span><i class="check-dot"></i> Browser fingerprint details</span><b id="fingerprintStatus">Available</b></div>
+<div class="fingerprint-grid" id="fingerprintGrid">
+<div><span>BROWSER / PLATFORM</span><b id="fpBrowser">—</b></div>
+<div><span>LANGUAGE</span><b id="fpLanguage">—</b></div>
+<div><span>SCREEN</span><b id="fpScreen">—</b></div>
+<div><span>TIME ZONE</span><b id="fpTimezone">—</b></div>
+<div><span>CPU THREADS</span><b id="fpCores">—</b></div>
+<div><span>COOKIES</span><b id="fpCookies">—</b></div>
+</div>
+<div class="privacy-footnote">This is not a complete VPN, DNS-leak, proxy-port, or blacklist audit. Those checks need dedicated server-side tests; browser restrictions prevent this static page from verifying them reliably.</div>
+<div class="external-checks"><a href="https://whoer.net/" rel="noopener" target="_blank">Advanced IP checks at Whoer ↗</a><a href="https://www.dnsleaktest.com/" rel="noopener" target="_blank">Run a DNS leak test ↗</a><a href="https://whoer.net/port-scanner" rel="noopener" target="_blank">Port scanner ↗</a></div>
+</div>
+<div class="api-note" id="ipApiNote">Network details are supplied by IPWho.is. Location is approximate. The free endpoint has a shared daily request limit and does not include VPN / proxy / Tor reputation data.</div>
+</section>
+<section aria-labelledby="tab-speed" class="tool-panel" hidden="" id="panel-speed" role="tabpanel">
+<div class="panel-heading">
+<div><span class="kicker">CONNECTION PERFORMANCE</span><h3>Internet speed test</h3><p>Measure latency, jitter, download and upload with a timeout-protected live meter powered by Cloudflare's test endpoints.</p></div>
+<span class="live-indicator"><i></i> READY TO TEST</span>
+</div>
+<div class="speed-stage">
+<div aria-label="Live internet speed meter" class="speed-dial" role="img">
+<svg aria-hidden="true" class="speed-gauge" viewbox="0 0 300 230">
+<defs><lineargradient id="gaugeGradient" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#9b82e8"></stop><stop offset="52%" stop-color="#8060d8"></stop><stop offset="100%" stop-color="#c5a8ff"></stop></lineargradient></defs>
+<circle class="gauge-track" cx="150" cy="150" r="105"></circle>
+<circle class="gauge-arc" cx="150" cy="150" id="speedGaugeArc" r="105"></circle>
+<line class="gauge-needle" id="speedNeedle" x1="150" x2="150" y1="150" y2="59"></line>
+<circle class="gauge-pivot" cx="150" cy="150" r="10"></circle>
+</svg>
+<div class="dial-readout"><span id="speedMainValue">—</span><small id="speedMainUnit">Mbps</small></div>
+<span class="dial-caption" id="speedPhase">PRESS START TO TEST</span>
+</div>
+<button class="speed-start" id="startSpeedTest" type="button"><span class="start-icon">▶</span><span>Start test</span></button>
+<div class="speed-progress"><span id="speedProgress"></span></div>
+<p class="speed-status" id="speedStatus">Ready. Close other downloads for a more accurate result.</p>
+</div>
+<div class="speed-results">
+<div class="speed-result"><span class="result-icon">◷</span><small>PING</small><b id="pingResult">— <em>ms</em></b><span>Idle latency</span></div>
+<div class="speed-result"><span class="result-icon">≈</span><small>JITTER</small><b id="jitterResult">— <em>ms</em></b><span>Latency variation</span></div>
+<div class="speed-result"><span class="result-icon">↓</span><small>DOWNLOAD</small><b id="downloadResult">— <em>Mbps</em></b><span>Downlink throughput</span></div>
+<div class="speed-result"><span class="result-icon">↑</span><small>UPLOAD</small><b id="uploadResult">— <em>Mbps</em></b><span>Uplink throughput</span></div>
+</div>
+<div class="speed-note"><b>About this test</b><span>Speed is measured between your browser and Cloudflare's nearest test infrastructure. Ping is browser HTTP round-trip time, not an ICMP ping. Results depend on device load, Wi-Fi, routing, and test-server conditions. Each run transfers about 12 MiB down and 5 MiB up.</span></div>
+</section>
+<section aria-labelledby="tab-downloads" class="tool-panel" hidden="" id="panel-downloads" role="tabpanel">
+<div class="panel-heading">
+<div><span class="kicker">UPSTREAM DOWNLOAD CENTER</span><h3>Windows &amp; Office</h3><p>Browse current ISO and installer links sourced from the Massgrave documentation repository.</p></div>
+<button class="outline-btn" id="refreshDownloads" type="button"><span>↻</span> Sync now</button>
+</div>
+<div class="feed-status"><span class="feed-dot" id="feedDot"></span><span id="feedStatus">Connecting to upstream documentation…</span><small id="feedUpdated">—</small></div>
+<div aria-label="Download type" class="resource-tabs" role="tablist">
+<button aria-pressed="true" class="resource-tab active" data-resource="win11" type="button">Windows 11</button>
+<button aria-pressed="false" class="resource-tab" data-resource="win10" type="button">Windows 10</button>
+<button aria-pressed="false" class="resource-tab" data-resource="office" type="button">Microsoft Office</button>
+</div>
+<div class="resource-panel active" id="resource-win11">
+<div class="resource-controls">
+<label>EDITION<select id="win11Edition"><option value="consumer">Consumer (Home / Pro)</option><option value="business">Business (Pro / Enterprise)</option><option value="iot">IoT Enterprise</option></select></label>
+<label>LANGUAGE<select id="win11Language"><option value="English">English</option></select></label>
+<label>ARCHITECTURE<select id="win11Arch"><option value="x64">x64</option><option value="x86">x86</option><option value="arm64">ARM64</option></select></label>
+</div>
+<div class="download-resource-card" id="win11ResourceCard"><span class="resource-kicker">LATEST SOURCE ENTRY</span><h4>Loading Windows 11 links…</h4><p>Reading the latest Windows 11 link table from upstream.</p></div>
+<a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_11_links.md" rel="noopener" target="_blank">View full Windows 11 source page ↗</a> <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_ltsc_links.md" rel="noopener" target="_blank">Windows / IoT LTSC resources ↗</a>
+</div>
+<div class="resource-panel" hidden="" id="resource-win10">
+<div class="resource-controls">
+<label>EDITION<select id="win10Edition"><option value="consumer">Consumer (Home / Pro)</option><option value="business">Business (Pro / Enterprise)</option><option value="iot">IoT Enterprise</option></select></label>
+<label>LANGUAGE<select id="win10Language"><option value="English">English</option></select></label>
+<label>ARCHITECTURE<select id="win10Arch"><option value="x64">x64</option><option value="x86">x86</option></select></label>
+</div>
+<div class="download-resource-card" id="win10ResourceCard"><span class="resource-kicker">ARCHIVED RELEASE</span><h4>Loading Windows 10 links…</h4><p>Reading the latest Windows 10 link table from upstream.</p></div>
+<div class="resource-warning">Windows 10 reached end of support on October 14, 2025. The upstream page marks the current ISO set as an archived release; check the ESU information before using Windows 10 online.</div>
+<a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_10_links.md" rel="noopener" target="_blank">View full Windows 10 source page ↗</a> <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_ltsc_links.md" rel="noopener" target="_blank">Windows / IoT LTSC resources ↗</a>
+</div>
+<div class="resource-panel" hidden="" id="resource-office">
+<div class="office-intro"><div class="office-badge">365</div><div><b>Microsoft 365 / Office C2R</b><p>Microsoft Click-to-Run installers. Online installers fetch the latest version; offline images may be several months behind.</p></div></div>
+<div class="office-links" id="officeLinks"><span class="muted-copy">Loading current Office installer links…</span></div>
+<div class="office-extra"><a href="https://officecdn.microsoft.com/pr/wsus/setup.exe" rel="noopener" target="_blank">Office Deployment Tool ↗</a><a href="https://config.office.com/deploymentsettings" rel="noopener" target="_blank">Office customization tool ↗</a></div>
+<a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/office_c2r_links.md" rel="noopener" target="_blank">View full Office source page ↗</a>
+</div>
+<div class="mas-card">
+<div><span class="resource-kicker">PROJECT DOCUMENTATION</span><h4>Microsoft Activation Scripts (MAS)</h4><p>Read the official open-source project documentation, release notes, and safety guidance. This panel links to the project; it does not execute scripts.</p><small id="masVersion">Checking latest project release…</small></div>
+<a class="small-btn" href="https://massgrave.dev/" rel="noopener" target="_blank">Open MAS docs ↗</a>
+</div>
+<div class="downloads-disclaimer">LILAX is an independent directory, not affiliated with Microsoft or Massgrave. Download links are retrieved from upstream documentation at page load. Always verify the source, edition, language, architecture, and file integrity before installing.</div>
+</section>
+<section aria-labelledby="tab-ios" class="tool-panel" hidden="" id="panel-ios" role="tabpanel">
+<div class="panel-heading">
+<div><span class="kicker">APPLE FIRMWARE DOWNLOAD CENTER</span><h3>Apple firmware</h3><p>Find your exact Apple device, choose a firmware build, check signing status and download the firmware directly from Apple's CDN without opening a firmware catalogue page.</p></div>
+<span class="live-indicator"><i></i> LIVE APPLE CATALOG</span>
+</div>
+<div class="firmware-source-badges"><span>Live metadata · IPSW.info</span><span>IPSW.me reference</span><span>IPSW Beta reference</span><span>Apple CDN files</span></div>
+<div class="firmware-search-card apple-search-card">
+<div class="firmware-search-title"><div class="firmware-search-icon apple-mark">A</div><div><b>Find Apple firmware</b><small>Search by device name, model or identifier</small></div></div>
+<div class="firmware-search-controls apple-search-controls">
+<label class="firmware-field"><span>APPLE DEVICE FAMILY</span><select id="appleFamily"><option value="">All device families</option><option value="iPhone">iPhone · iOS</option><option value="iPad">iPad · iPadOS</option><option value="Mac">Mac · macOS</option><option value="Watch">Apple Watch · watchOS</option><option value="AppleTV">Apple TV · tvOS</option><option value="AudioAccessory">HomePod</option><option value="iPod">iPod touch · iOS</option><option value="RealityDevice">Apple Vision · visionOS</option></select></label>
+<label class="firmware-field firmware-query-field"><span>DEVICE NAME / MODEL</span><input autocomplete="off" id="appleDeviceQuery" placeholder="e.g. iPhone 17 Pro or iPhone18,1" type="search"/></label>
+<button class="firmware-search-button" id="appleSearchButton" type="button">Find device <span>⌕</span></button>
+</div>
+<div aria-live="polite" class="firmware-inline-status" id="appleFirmwareStatus" role="status">Enter at least two characters, or choose a device family to browse its devices.</div>
+<div aria-live="polite" class="firmware-device-results" id="appleDeviceResults"></div>
+</div>
+<div class="firmware-selected-device" hidden="" id="appleSelectedDevice">
+<div class="selected-device-heading"><div><span class="resource-kicker">SELECTED DEVICE</span><h4 id="appleSelectedName">—</h4><p id="appleSelectedMeta">—</p></div><button class="outline-btn" id="appleClearSelection" type="button">Change device</button></div>
+<div class="firmware-filter-row"><label class="firmware-check"><input checked="" id="appleSignedOnly" type="checkbox"/><span>Show signed firmware only</span></label><span class="firmware-filter-hint">Unsigned builds may no longer restore on the device.</span></div>
+<div class="firmware-list-heading"><b>Full firmware (IPSW)</b><span id="appleIpswCount">—</span></div>
+<div class="firmware-download-list" id="appleIpswList"></div>
+<div class="firmware-list-heading ota-list-heading"><b>OTA update packages</b><span id="appleOtaCount">—</span></div>
+<div class="firmware-download-list" id="appleOtaList"></div>
+</div>
+<div class="firmware-safety-note"><b>Download information</b><span>Downloads are direct links to the original Apple CDN file servers. LILAX does not mirror, repackage, or store IPSW files. A signed build is generally required for a normal restore; always verify your exact model and back up your data first.</span></div>
+<div class="firmware-source-row"><span>Live metadata sources</span><span class="firmware-source-actions"><a href="https://ipsw.me/" rel="noopener noreferrer" target="_blank">IPSW.me ↗</a><a href="https://ipswbeta.dev/" rel="noopener noreferrer" target="_blank">IPSW Beta ↗</a><a href="https://ipsw.info/api/docs" rel="noopener noreferrer" target="_blank">API details ↗</a></span></div>
+</section>
+<section aria-labelledby="tab-unknown" class="tool-panel" hidden="" id="panel-unknown" role="tabpanel">
+<div class="panel-heading">
+<div><span class="kicker">PHONE NUMBER INTELLIGENCE</span><h3>Unknown Finder</h3><p>Analyze one phone number against current international numbering-plan metadata. An optional secure network lookup can verify the number format through Twilio. Caller identity and spam reputation require a separately authorized provider.</p></div>
+<span class="live-indicator"><i></i> NUMBER ANALYSIS</span>
+</div>
+<div class="unknown-finder-card">
+<div aria-hidden="true" class="unknown-finder-symbol">⌕</div>
+<div class="unknown-finder-form">
+<label for="unknownNumber">PHONE NUMBER</label>
+<input aria-describedby="unknownHelp unknownStatus" autocomplete="tel" id="unknownNumber" inputmode="tel" maxlength="32" name="unknownNumber" placeholder="+94 77 123 4567" type="tel"/>
+<div class="unknown-default-row">
+<label for="unknownDefaultCountry">DEFAULT COUNTRY FOR NATIONAL NUMBERS</label>
+<select aria-label="Default country for numbers without a country code" id="unknownDefaultCountry">
+<option selected="" value="LK">Sri Lanka (+94)</option>
+<option value="US">United States (+1)</option>
+<option value="GB">United Kingdom (+44)</option>
+<option value="CA">Canada (+1)</option>
+<option value="AU">Australia (+61)</option>
+<option value="IN">India (+91)</option>
+<option value="PK">Pakistan (+92)</option>
+<option value="BD">Bangladesh (+880)</option>
+</select>
+</div>
+<small class="unknown-help" id="unknownHelp">Use +country code for international numbers. If you enter a national number without +, the selected default country is used. Your number is processed in this browser unless you explicitly run the optional online check.</small>
+<div class="unknown-actions">
+<button class="unknown-action-primary" id="validateUnknown" type="button">Analyze number</button>
+<button class="unknown-action-secondary" disabled="" id="copyUnknown" type="button">Copy E.164</button>
+<button class="unknown-action-secondary" disabled="" id="remoteLookup" type="button">Online verification</button>
+<a aria-disabled="true" class="unknown-action-link is-disabled" href="https://www.truecaller.com/reverse-phone-number-lookup" id="openTruecaller" rel="noopener noreferrer" tabindex="-1" target="_blank">Open Truecaller ↗</a>
+</div>
+<small class="unknown-help">Online verification stays disabled until the secure backend is deployed. See the Backend setup guide below.</small>
+<p aria-live="polite" class="unknown-status" id="unknownStatus" role="status">Enter one phone number and select Analyze number. No caller identity is guessed or invented.</p>
+</div>
+</div>
+<section aria-live="polite" class="unknown-analysis" hidden="" id="unknownAnalysis">
+<div class="unknown-analysis-head"><div><span class="resource-kicker">NUMBERING-PLAN RESULT</span><h4 id="unknownAnalysisTitle">Number details</h4></div><span class="unknown-validity" id="unknownValidity">—</span></div>
+<div class="unknown-country-banner"><span aria-hidden="true" class="unknown-country-flag" id="unknownCountryFlag">🌍</span><div><small>COUNTRY / REGION</small><strong id="unknownCountryName">—</strong></div><div class="unknown-country-code"><small>CALLING CODE</small><strong id="unknownCallingCode">—</strong></div></div>
+<div class="unknown-detail-grid">
+<div class="unknown-detail"><small>INTERNATIONAL FORMAT</small><b id="unknownInternational">—</b></div>
+<div class="unknown-detail"><small>NATIONAL FORMAT</small><b id="unknownNational">—</b></div>
+<div class="unknown-detail"><small>LINE TYPE (NUMBER PLAN)</small><b id="unknownLineType">—</b></div>
+<div class="unknown-detail"><small>ONLINE VALIDATION</small><b id="unknownRemoteResult">Not connected</b></div>
+</div>
+<p class="unknown-result-footnote" id="unknownResultFootnote">Number-plan metadata can identify a valid numbering pattern. It cannot prove that a SIM is active, identify its current owner, or establish spam status.</p>
+</section>
+<div class="unknown-result-grid">
+<div class="unknown-info-card"><span class="unknown-info-icon">✓</span><b>Real numbering-plan analysis</b><p>Uses libphonenumber metadata derived from Google's phone-number rules to parse, format, and validate global numbering plans. It does not call the number or test whether a SIM is active.</p></div>
+<div class="unknown-info-card"><span class="unknown-info-icon">⇄</span><b>Optional live network check</b><p>Connect the included Cloudflare Worker to Twilio Lookup v2. Its Basic Lookup can return a remote validity and formatting response. Caller name and advanced line intelligence are separate provider packages.</p></div>
+<div class="unknown-info-card"><span class="unknown-info-icon">⌑</span><b>Identity is not inferred</b><p>LILAX does not scrape Truecaller or expose account credentials. Use the official Truecaller handoff for any caller-name or community spam information it makes available.</p></div>
+</div>
+<div class="unknown-safety-note"><b>Accuracy and privacy</b><span>A valid number format does not prove a number is currently assigned or active. Mobile-number portability can also make prefix-based carrier guesses inaccurate. The optional network lookup sends the number to Twilio only when you press Online verification. Do not use lookup results to harass, stalk, threaten, or publish personal information.</span></div>
+<div class="unknown-source-row"><span>Number metadata · libphonenumber-js · Optional Twilio Lookup v2</span><span class="unknown-source-actions"><a href="docs/UNKNOWN-FINDER-SETUP.md" rel="noopener noreferrer" target="_blank">Backend setup guide ↗</a><a href="https://www.truecaller.com/reverse-phone-number-lookup" rel="noopener noreferrer" target="_blank">Truecaller official lookup ↗</a></span></div>
+</section>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="tools-shell reveal">
-        <div class="tools-sidebar" role="tablist" aria-label="Choose a tool">
-          <div class="sidebar-label">TOOL CATEGORIES</div>
-          <button class="tool-tab active" id="tab-ip" role="tab" aria-selected="true" aria-controls="panel-ip" data-tool="ip"><span class="tool-tab-icon">◎</span><span><b>IP &amp; Privacy</b><small>Connection identity</small></span><span class="tab-arrow">↗</span></button>
-          <button class="tool-tab" id="tab-speed" role="tab" aria-selected="false" aria-controls="panel-speed" data-tool="speed"><span class="tool-tab-icon">⌁</span><span><b>Speed Test</b><small>Ping · jitter · throughput</small></span><span class="tab-arrow">↗</span></button>
-          <button class="tool-tab" id="tab-downloads" role="tab" aria-selected="false" aria-controls="panel-downloads" data-tool="downloads"><span class="tool-tab-icon">↓</span><span><b>Windows &amp; Office</b><small>Live download resources</small></span><span class="tab-arrow">↗</span></button>
-          <button class="tool-tab" id="tab-ios" role="tab" aria-selected="false" aria-controls="panel-ios" data-tool="ios"><span class="tool-tab-icon">A</span><span><b>Apple Firmware</b><small>iOS · iPadOS · macOS</small></span><span class="tab-arrow">↗</span></button>
-          <button class="tool-tab" id="tab-unknown" role="tab" aria-selected="false" aria-controls="panel-unknown" data-tool="unknown"><span class="tool-tab-icon">⌕</span><span><b>Unknown Finder</b><small>Number validation &amp; details</small></span><span class="tab-arrow">↗</span></button>
-          <div class="sidebar-note"><span class="pulse"></span><span>FIVE TOOLS / LIVE SOURCES</span></div>
-        </div>
-
-        <div class="tools-content">
-          <section class="tool-panel active" id="panel-ip" role="tabpanel" aria-labelledby="tab-ip">
-            <div class="panel-heading">
-              <div><span class="kicker">NETWORK IDENTITY</span><h3>IP &amp; Privacy check</h3><p>See the public network information and browser signals visible to websites.</p></div>
-              <button class="outline-btn" id="refreshIp" type="button"><span>↻</span> Refresh data</button>
-            </div>
-            <div class="ip-summary">
-              <div class="ip-address-block"><span class="mini-label">YOUR PUBLIC IP ADDRESS</span><div class="ip-address-line"><strong id="publicIp">Loading…</strong><button id="copyIp" class="copy-btn" type="button" aria-label="Copy public IP" title="Copy IP">▢</button></div><div class="ip-location" id="ipLocation">Fetching network location…</div></div>
-              <div class="ip-country" id="ipCountry" aria-live="polite">
-                <span class="ip-flag" id="ipFlag" aria-hidden="true">🌍</span>
-                <span class="ip-country-copy"><strong id="ipCountryName">Detecting country…</strong><small>DETECTED IP COUNTRY</small></span>
-              </div>
-            </div>
-            <div class="data-grid">
-              <div class="data-cell"><span>INTERNET PROVIDER</span><b id="ipIsp">—</b></div>
-              <div class="data-cell"><span>ORGANIZATION</span><b id="ipOrg">—</b></div>
-              <div class="data-cell"><span>ASN</span><b id="ipAsn">—</b></div>
-              <div class="data-cell"><span>IP VERSION</span><b id="ipVersion">—</b></div>
-              <div class="data-cell"><span>PUBLIC IPv4</span><b id="ipV4">—</b></div>
-              <div class="data-cell"><span>PUBLIC IPv6</span><b id="ipV6">—</b></div>
-              <div class="data-cell"><span>TIME ZONE</span><b id="ipTimezone">—</b></div>
-              <div class="data-cell"><span>HOST / DOMAIN</span><b id="ipDomain">—</b></div>
-              <div class="data-cell"><span>POSTAL / COORDINATES</span><b id="ipPostal">—</b></div>
-            </div>
-            <div class="ip-lookup">
-              <div><b>Look up another IP</b><small>Check public IPv4 or IPv6 details from the same lookup provider.</small></div>
-              <div class="ip-lookup-controls"><input id="ipLookupInput" type="text" inputmode="url" autocomplete="off" placeholder="Enter an IPv4 or IPv6 address"><button id="ipLookupButton" type="button">Lookup ↗</button></div>
-              <div id="ipLookupResult" class="lookup-result" hidden></div>
-            </div>
-            <div class="privacy-checks">
-              <div class="subheading"><div><b>Browser privacy signals</b><small>Checks that can run safely on this page</small></div><span id="browserCheckStatus" class="status-pill">CHECKING</span></div>
-              <div class="check-row"><span><i class="check-dot"></i> WebRTC address exposure</span><b id="webrtcStatus">Checking…</b></div>
-              <div class="check-row"><span><i class="check-dot"></i> Time zone &amp; locale</span><b id="localeStatus">—</b></div>
-              <div class="check-row"><span><i class="check-dot"></i> Browser fingerprint details</span><b id="fingerprintStatus">Available</b></div>
-              <div class="fingerprint-grid" id="fingerprintGrid">
-                <div><span>BROWSER / PLATFORM</span><b id="fpBrowser">—</b></div>
-                <div><span>LANGUAGE</span><b id="fpLanguage">—</b></div>
-                <div><span>SCREEN</span><b id="fpScreen">—</b></div>
-                <div><span>TIME ZONE</span><b id="fpTimezone">—</b></div>
-                <div><span>CPU THREADS</span><b id="fpCores">—</b></div>
-                <div><span>COOKIES</span><b id="fpCookies">—</b></div>
-              </div>
-              <div class="privacy-footnote">This is not a complete VPN, DNS-leak, proxy-port, or blacklist audit. Those checks need dedicated server-side tests; browser restrictions prevent this static page from verifying them reliably.</div>
-              <div class="external-checks"><a href="https://whoer.net/" target="_blank" rel="noopener">Advanced IP checks at Whoer ↗</a><a href="https://www.dnsleaktest.com/" target="_blank" rel="noopener">Run a DNS leak test ↗</a><a href="https://whoer.net/port-scanner" target="_blank" rel="noopener">Port scanner ↗</a></div>
-            </div>
-            <div class="api-note" id="ipApiNote">Network details are supplied by IPWho.is. Location is approximate. The free endpoint has a shared daily request limit and does not include VPN / proxy / Tor reputation data.</div>
-          </section>
-
-          <section class="tool-panel" id="panel-speed" role="tabpanel" aria-labelledby="tab-speed" hidden>
-            <div class="panel-heading">
-              <div><span class="kicker">CONNECTION PERFORMANCE</span><h3>Internet speed test</h3><p>Measure latency, jitter, download and upload with a timeout-protected live meter powered by Cloudflare's test endpoints.</p></div>
-              <span class="live-indicator"><i></i> READY TO TEST</span>
-            </div>
-            <div class="speed-stage">
-              <div class="speed-dial" role="img" aria-label="Live internet speed meter">
-                <svg class="speed-gauge" viewBox="0 0 300 230" aria-hidden="true">
-                  <defs><linearGradient id="gaugeGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9b82e8"/><stop offset="52%" stop-color="#8060d8"/><stop offset="100%" stop-color="#c5a8ff"/></linearGradient></defs>
-                  <circle class="gauge-track" cx="150" cy="150" r="105" />
-                  <circle class="gauge-arc" id="speedGaugeArc" cx="150" cy="150" r="105" />
-                  <line class="gauge-needle" id="speedNeedle" x1="150" y1="150" x2="150" y2="59" />
-                  <circle class="gauge-pivot" cx="150" cy="150" r="10" />
-                </svg>
-                <div class="dial-readout"><span id="speedMainValue">—</span><small id="speedMainUnit">Mbps</small></div>
-                <span class="dial-caption" id="speedPhase">PRESS START TO TEST</span>
-              </div>
-              <button class="speed-start" id="startSpeedTest" type="button"><span class="start-icon">▶</span><span>Start test</span></button>
-              <div class="speed-progress"><span id="speedProgress"></span></div>
-              <p class="speed-status" id="speedStatus">Ready. Close other downloads for a more accurate result.</p>
-            </div>
-            <div class="speed-results">
-              <div class="speed-result"><span class="result-icon">◷</span><small>PING</small><b id="pingResult">— <em>ms</em></b><span>Idle latency</span></div>
-              <div class="speed-result"><span class="result-icon">≈</span><small>JITTER</small><b id="jitterResult">— <em>ms</em></b><span>Latency variation</span></div>
-              <div class="speed-result"><span class="result-icon">↓</span><small>DOWNLOAD</small><b id="downloadResult">— <em>Mbps</em></b><span>Downlink throughput</span></div>
-              <div class="speed-result"><span class="result-icon">↑</span><small>UPLOAD</small><b id="uploadResult">— <em>Mbps</em></b><span>Uplink throughput</span></div>
-            </div>
-            <div class="speed-note"><b>About this test</b><span>Speed is measured between your browser and Cloudflare's nearest test infrastructure. Ping is browser HTTP round-trip time, not an ICMP ping. Results depend on device load, Wi-Fi, routing, and test-server conditions. Each run transfers about 12 MiB down and 5 MiB up.</span></div>
-          </section>
-
-          <section class="tool-panel" id="panel-downloads" role="tabpanel" aria-labelledby="tab-downloads" hidden>
-            <div class="panel-heading">
-              <div><span class="kicker">UPSTREAM DOWNLOAD CENTER</span><h3>Windows &amp; Office</h3><p>Browse current ISO and installer links sourced from the Massgrave documentation repository.</p></div>
-              <button class="outline-btn" id="refreshDownloads" type="button"><span>↻</span> Sync now</button>
-            </div>
-            <div class="feed-status"><span class="feed-dot" id="feedDot"></span><span id="feedStatus">Connecting to upstream documentation…</span><small id="feedUpdated">—</small></div>
-            <div class="resource-tabs" role="tablist" aria-label="Download type">
-              <button class="resource-tab active" data-resource="win11" type="button" aria-pressed="true">Windows 11</button>
-              <button class="resource-tab" data-resource="win10" type="button" aria-pressed="false">Windows 10</button>
-              <button class="resource-tab" data-resource="office" type="button" aria-pressed="false">Microsoft Office</button>
-            </div>
-            <div class="resource-panel active" id="resource-win11">
-              <div class="resource-controls">
-                <label>EDITION<select id="win11Edition"><option value="consumer">Consumer (Home / Pro)</option><option value="business">Business (Pro / Enterprise)</option><option value="iot">IoT Enterprise</option></select></label>
-                <label>LANGUAGE<select id="win11Language"><option value="English">English</option></select></label>
-                <label>ARCHITECTURE<select id="win11Arch"><option value="x64">x64</option><option value="x86">x86</option><option value="arm64">ARM64</option></select></label>
-              </div>
-              <div class="download-resource-card" id="win11ResourceCard"><span class="resource-kicker">LATEST SOURCE ENTRY</span><h4>Loading Windows 11 links…</h4><p>Reading the latest Windows 11 link table from upstream.</p></div>
-              <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_11_links.md" target="_blank" rel="noopener">View full Windows 11 source page ↗</a> <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_ltsc_links.md" target="_blank" rel="noopener">Windows / IoT LTSC resources ↗</a>
-            </div>
-            <div class="resource-panel" id="resource-win10" hidden>
-              <div class="resource-controls">
-                <label>EDITION<select id="win10Edition"><option value="consumer">Consumer (Home / Pro)</option><option value="business">Business (Pro / Enterprise)</option><option value="iot">IoT Enterprise</option></select></label>
-                <label>LANGUAGE<select id="win10Language"><option value="English">English</option></select></label>
-                <label>ARCHITECTURE<select id="win10Arch"><option value="x64">x64</option><option value="x86">x86</option></select></label>
-              </div>
-              <div class="download-resource-card" id="win10ResourceCard"><span class="resource-kicker">ARCHIVED RELEASE</span><h4>Loading Windows 10 links…</h4><p>Reading the latest Windows 10 link table from upstream.</p></div>
-              <div class="resource-warning">Windows 10 reached end of support on October 14, 2025. The upstream page marks the current ISO set as an archived release; check the ESU information before using Windows 10 online.</div>
-              <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_10_links.md" target="_blank" rel="noopener">View full Windows 10 source page ↗</a> <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_ltsc_links.md" target="_blank" rel="noopener">Windows / IoT LTSC resources ↗</a>
-            </div>
-            <div class="resource-panel" id="resource-office" hidden>
-              <div class="office-intro"><div class="office-badge">365</div><div><b>Microsoft 365 / Office C2R</b><p>Microsoft Click-to-Run installers. Online installers fetch the latest version; offline images may be several months behind.</p></div></div>
-              <div class="office-links" id="officeLinks"><span class="muted-copy">Loading current Office installer links…</span></div>
-              <div class="office-extra"><a href="https://officecdn.microsoft.com/pr/wsus/setup.exe" target="_blank" rel="noopener">Office Deployment Tool ↗</a><a href="https://config.office.com/deploymentsettings" target="_blank" rel="noopener">Office customization tool ↗</a></div>
-              <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/office_c2r_links.md" target="_blank" rel="noopener">View full Office source page ↗</a>
-            </div>
-            <div class="mas-card">
-              <div><span class="resource-kicker">PROJECT DOCUMENTATION</span><h4>Microsoft Activation Scripts (MAS)</h4><p>Read the official open-source project documentation, release notes, and safety guidance. This panel links to the project; it does not execute scripts.</p><small id="masVersion">Checking latest project release…</small></div>
-              <a class="small-btn" href="https://massgrave.dev/" target="_blank" rel="noopener">Open MAS docs ↗</a>
-            </div>
-            <div class="downloads-disclaimer">LILAX is an independent directory, not affiliated with Microsoft or Massgrave. Download links are retrieved from upstream documentation at page load. Always verify the source, edition, language, architecture, and file integrity before installing.</div>
-          </section>
-
-          <section class="tool-panel" id="panel-ios" role="tabpanel" aria-labelledby="tab-ios" hidden>
-            <div class="panel-heading">
-              <div><span class="kicker">APPLE FIRMWARE DOWNLOAD CENTER</span><h3>Apple firmware</h3><p>Find your exact Apple device, choose a firmware build, check signing status and download the firmware directly from Apple's CDN without opening a firmware catalogue page.</p></div>
-              <span class="live-indicator"><i></i> LIVE APPLE CATALOG</span>
-            </div>
-            <div class="firmware-source-badges"><span>Live metadata · IPSW.info</span><span>IPSW.me reference</span><span>IPSW Beta reference</span><span>Apple CDN files</span></div>
-            <div class="firmware-search-card apple-search-card">
-              <div class="firmware-search-title"><div class="firmware-search-icon apple-mark">A</div><div><b>Find Apple firmware</b><small>Search by device name, model or identifier</small></div></div>
-              <div class="firmware-search-controls apple-search-controls">
-                <label class="firmware-field"><span>APPLE DEVICE FAMILY</span><select id="appleFamily"><option value="">All device families</option><option value="iPhone">iPhone · iOS</option><option value="iPad">iPad · iPadOS</option><option value="Mac">Mac · macOS</option><option value="Watch">Apple Watch · watchOS</option><option value="AppleTV">Apple TV · tvOS</option><option value="AudioAccessory">HomePod</option><option value="iPod">iPod touch · iOS</option><option value="RealityDevice">Apple Vision · visionOS</option></select></label>
-                <label class="firmware-field firmware-query-field"><span>DEVICE NAME / MODEL</span><input id="appleDeviceQuery" type="search" autocomplete="off" placeholder="e.g. iPhone 17 Pro or iPhone18,1"></label>
-                <button class="firmware-search-button" id="appleSearchButton" type="button">Find device <span>⌕</span></button>
-              </div>
-              <div class="firmware-inline-status" id="appleFirmwareStatus" role="status" aria-live="polite">Enter at least two characters, or choose a device family to browse its devices.</div>
-              <div class="firmware-device-results" id="appleDeviceResults" aria-live="polite"></div>
-            </div>
-            <div class="firmware-selected-device" id="appleSelectedDevice" hidden>
-              <div class="selected-device-heading"><div><span class="resource-kicker">SELECTED DEVICE</span><h4 id="appleSelectedName">—</h4><p id="appleSelectedMeta">—</p></div><button class="outline-btn" id="appleClearSelection" type="button">Change device</button></div>
-              <div class="firmware-filter-row"><label class="firmware-check"><input id="appleSignedOnly" type="checkbox" checked><span>Show signed firmware only</span></label><span class="firmware-filter-hint">Unsigned builds may no longer restore on the device.</span></div>
-              <div class="firmware-list-heading"><b>Full firmware (IPSW)</b><span id="appleIpswCount">—</span></div>
-              <div class="firmware-download-list" id="appleIpswList"></div>
-              <div class="firmware-list-heading ota-list-heading"><b>OTA update packages</b><span id="appleOtaCount">—</span></div>
-              <div class="firmware-download-list" id="appleOtaList"></div>
-            </div>
-            <div class="firmware-safety-note"><b>Download information</b><span>Downloads are direct links to the original Apple CDN file servers. LILAX does not mirror, repackage, or store IPSW files. A signed build is generally required for a normal restore; always verify your exact model and back up your data first.</span></div>
-            <div class="firmware-source-row"><span>Live metadata sources</span><span class="firmware-source-actions"><a href="https://ipsw.me/" target="_blank" rel="noopener noreferrer">IPSW.me ↗</a><a href="https://ipswbeta.dev/" target="_blank" rel="noopener noreferrer">IPSW Beta ↗</a><a href="https://ipsw.info/api/docs" target="_blank" rel="noopener noreferrer">API details ↗</a></span></div>
-          </section>
-
-          <section class="tool-panel" id="panel-unknown" role="tabpanel" aria-labelledby="tab-unknown" hidden>
-            <div class="panel-heading">
-              <div><span class="kicker">PHONE NUMBER INTELLIGENCE</span><h3>Unknown Finder</h3><p>Analyze one phone number against current international numbering-plan metadata. An optional secure network lookup can verify the number format through Twilio. Caller identity and spam reputation require a separately authorized provider.</p></div>
-              <span class="live-indicator"><i></i> NUMBER ANALYSIS</span>
-            </div>
-
-            <div class="unknown-finder-card">
-              <div class="unknown-finder-symbol" aria-hidden="true">⌕</div>
-              <div class="unknown-finder-form">
-                <label for="unknownNumber">PHONE NUMBER</label>
-                <input id="unknownNumber" name="unknownNumber" type="tel" inputmode="tel" autocomplete="tel" maxlength="32" placeholder="+94 77 123 4567" aria-describedby="unknownHelp unknownStatus">
-                <div class="unknown-default-row">
-                  <label for="unknownDefaultCountry">DEFAULT COUNTRY FOR NATIONAL NUMBERS</label>
-                  <select id="unknownDefaultCountry" aria-label="Default country for numbers without a country code">
-                    <option value="LK" selected>Sri Lanka (+94)</option>
-                    <option value="US">United States (+1)</option>
-                    <option value="GB">United Kingdom (+44)</option>
-                    <option value="CA">Canada (+1)</option>
-                    <option value="AU">Australia (+61)</option>
-                    <option value="IN">India (+91)</option>
-                    <option value="PK">Pakistan (+92)</option>
-                    <option value="BD">Bangladesh (+880)</option>
-                  </select>
-                </div>
-                <small class="unknown-help" id="unknownHelp">Use +country code for international numbers. If you enter a national number without +, the selected default country is used. Your number is processed in this browser unless you explicitly run the optional online check.</small>
-                <div class="unknown-actions">
-                  <button class="unknown-action-primary" id="validateUnknown" type="button">Analyze number</button>
-                  <button class="unknown-action-secondary" id="copyUnknown" type="button" disabled>Copy E.164</button>
-                  <button class="unknown-action-secondary" id="remoteLookup" type="button" disabled>Online verification</button>
-                  <a class="unknown-action-link is-disabled" id="openTruecaller" href="https://www.truecaller.com/reverse-phone-number-lookup" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Open Truecaller ↗</a>
-                </div>
-                <small class="unknown-help">Online verification stays disabled until the secure backend is deployed. See the Backend setup guide below.</small>
-                <p class="unknown-status" id="unknownStatus" role="status" aria-live="polite">Enter one phone number and select Analyze number. No caller identity is guessed or invented.</p>
-              </div>
-            </div>
-
-            <section class="unknown-analysis" id="unknownAnalysis" aria-live="polite" hidden>
-              <div class="unknown-analysis-head"><div><span class="resource-kicker">NUMBERING-PLAN RESULT</span><h4 id="unknownAnalysisTitle">Number details</h4></div><span class="unknown-validity" id="unknownValidity">—</span></div>
-              <div class="unknown-country-banner"><span class="unknown-country-flag" id="unknownCountryFlag" aria-hidden="true">🌍</span><div><small>COUNTRY / REGION</small><strong id="unknownCountryName">—</strong></div><div class="unknown-country-code"><small>CALLING CODE</small><strong id="unknownCallingCode">—</strong></div></div>
-              <div class="unknown-detail-grid">
-                <div class="unknown-detail"><small>INTERNATIONAL FORMAT</small><b id="unknownInternational">—</b></div>
-                <div class="unknown-detail"><small>NATIONAL FORMAT</small><b id="unknownNational">—</b></div>
-                <div class="unknown-detail"><small>LINE TYPE (NUMBER PLAN)</small><b id="unknownLineType">—</b></div>
-                <div class="unknown-detail"><small>ONLINE VALIDATION</small><b id="unknownRemoteResult">Not connected</b></div>
-              </div>
-              <p class="unknown-result-footnote" id="unknownResultFootnote">Number-plan metadata can identify a valid numbering pattern. It cannot prove that a SIM is active, identify its current owner, or establish spam status.</p>
-            </section>
-
-            <div class="unknown-result-grid">
-              <div class="unknown-info-card"><span class="unknown-info-icon">✓</span><b>Real numbering-plan analysis</b><p>Uses libphonenumber metadata derived from Google's phone-number rules to parse, format, and validate global numbering plans. It does not call the number or test whether a SIM is active.</p></div>
-              <div class="unknown-info-card"><span class="unknown-info-icon">⇄</span><b>Optional live network check</b><p>Connect the included Cloudflare Worker to Twilio Lookup v2. Its Basic Lookup can return a remote validity and formatting response. Caller name and advanced line intelligence are separate provider packages.</p></div>
-              <div class="unknown-info-card"><span class="unknown-info-icon">⌑</span><b>Identity is not inferred</b><p>LILAX does not scrape Truecaller or expose account credentials. Use the official Truecaller handoff for any caller-name or community spam information it makes available.</p></div>
-            </div>
-
-            <div class="unknown-safety-note"><b>Accuracy and privacy</b><span>A valid number format does not prove a number is currently assigned or active. Mobile-number portability can also make prefix-based carrier guesses inaccurate. The optional network lookup sends the number to Twilio only when you press Online verification. Do not use lookup results to harass, stalk, threaten, or publish personal information.</span></div>
-            <div class="unknown-source-row"><span>Number metadata · libphonenumber-js · Optional Twilio Lookup v2</span><span class="unknown-source-actions"><a href="docs/UNKNOWN-FINDER-SETUP.md" target="_blank" rel="noopener noreferrer">Backend setup guide ↗</a><a href="https://www.truecaller.com/reverse-phone-number-lookup" target="_blank" rel="noopener noreferrer">Truecaller official lookup ↗</a></span></div>
-          </section>
-        </div>
+    <section class="broadcast-section section">
+      <div class="story-heading reveal"><div class="section-index">03 <span>—</span> STILL BROADCASTING</div><div class="section-heading-grid"><h2>Three things<br><em>still running.</em></h2><p>A small set of principles keeps the district useful: transparent sources, tools that explain their limits, and an interface that stays out of the way.</p></div></div>
+      <div class="broadcast-grid">
+        <article class="broadcast-card reveal"><span class="broadcast-symbol">◉</span><span class="broadcast-index">01 / LIVE SOURCES</span><h3>Always current.</h3><p>Windows and Office resources are fetched from their maintained public documentation sources instead of being frozen into the page.</p><a href="#tool-workspace" data-launch-tool="downloads">EXPLORE SOURCES ↗</a></article>
+        <article class="broadcast-card reveal"><span class="broadcast-symbol">⌁</span><span class="broadcast-index">02 / PERFORMANCE</span><h3>Measure, don't guess.</h3><p>Speed results come from real browser network transfers. The interface reports the test method and the limits of each measurement.</p><a href="#tool-workspace" data-launch-tool="speed">RUN A TEST ↗</a></article>
+        <article class="broadcast-card reveal"><span class="broadcast-symbol">▤</span><span class="broadcast-index">03 / TRANSPARENCY</span><h3>Know the source.</h3><p>Firmware and number analysis panels explain where their data comes from and which steps depend on an external provider.</p><a href="#tool-workspace" data-launch-tool="ios">VIEW FIRMWARE ↗</a></article>
       </div>
     </section>
 
     <section id="downloads" class="section download-section">
+      <div class="section-index reveal">04 <span>—</span> LILAX DOWNLOADS</div>
       <div class="download-panel reveal">
-        <div class="download-copy"><span class="kicker">LATEST LILAX RELEASE</span><h2>LILAX VPN <em>4.6.7</em></h2><p>Get the current Windows installer and jump into the LILAX experience.</p><div class="release-tags"><span>WINDOWS 10 / 11</span><span>STABLE</span><span>64-BIT</span></div></div>
-        <div class="download-action"><div class="download-big">v4.6.7 <small>STABLE</small></div><a class="btn btn-primary big" href="https://github.com/noname404-code3/LiLaX_VPN/releases/download/lilax-final/LILAX_v4.6.7_Setup.exe" target="_blank" rel="noopener">Download for Windows <span>↓</span></a><small class="release-note">Official LILAX GitHub release · LILAX_v4.6.7_Setup.exe</small></div>
-      </div>
+<div class="download-copy"><span class="kicker">LATEST LILAX RELEASE</span><h2>LILAX VPN <em>4.6.7</em></h2><p>Get the current Windows installer and jump into the LILAX experience.</p><div class="release-tags"><span>WINDOWS 10 / 11</span><span>STABLE</span><span>64-BIT</span></div></div>
+<div class="download-action"><div class="download-big">v4.6.7 <small>STABLE</small></div><a class="btn btn-primary big" href="https://github.com/noname404-code3/LiLaX_VPN/releases/download/lilax-final/LILAX_v4.6.7_Setup.exe" rel="noopener" target="_blank">Download for Windows <span>↓</span></a><small class="release-note">Official LILAX GitHub release · LILAX_v4.6.7_Setup.exe</small></div>
+</div>
     </section>
 
     <section id="about" class="section about-section">
-      <div class="about-mark reveal"><img src="assets/lilax-mark.svg" alt="LILAX"></div>
-      <div class="about-copy reveal"><span class="kicker">WHY LILAX</span><h2>Less noise.<br><em>More capability.</em></h2><p>LILAX Labs is a small software workspace for tools that solve real problems. We focus on clarity, performance, and an experience that feels intentional on every screen.</p></div>
+      <div class="section-index reveal">05 <span>—</span> ABOUT THE DISTRICT</div>
+      <div class="about-mark reveal"><img alt="LILAX" src="assets/lilax-mark.svg"/></div>
+      <div class="about-copy reveal"><span class="kicker">WHY LILAX</span><h2>Less noise.<br/><em>More capability.</em></h2><p>LILAX Labs is a small software workspace for tools that solve real problems. We focus on clarity, performance, and an experience that feels intentional on every screen.</p></div>
       <div class="principles reveal"><div><b>01</b><span>Useful by design</span></div><div><b>02</b><span>Performance first</span></div><div><b>03</b><span>Transparent sources</span></div></div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-main"><a class="brand" href="#home"><img src="assets/lilax-mark.svg" alt="" class="brand-mark"><span><strong>LILAX</strong><small>LABS</small></span></a><p>DEV BY OSAxERROR.</p><a class="github" href="https://github.com/noname404-code3/LILAX-Labs" target="_blank" rel="noopener">GitHub ↗</a></div>
-    <div class="footer-bottom"><span>© 2026 LILAX Labs</span><span class="toronto-clock"><i></i> TORONTO, CANADA <b id="torontoTime">--:--:--</b> <small id="torontoDate">---</small></span><span>BUILT FOR THE WEB</span></div>
+  <footer class="footer section">
+    <div class="footer-main"><a class="brand" href="#home"><img src="assets/lilax-mark.svg" alt="" class="brand-mark"><span><strong>LILAX</strong><small>回路 / LABS</small></span></a><p>DEV BY OSAxERROR.</p><a class="github" href="https://github.com/noname404-code3/LILAX-Labs" target="_blank" rel="noopener">GITHUB ↗</a></div>
+    <div class="footer-bottom"><span>© 2026 LILAX LABS / DISTRICT 01</span><span class="system-clock"><i></i> SYSTEM TIME <b id="systemTime">--:--:--</b> <small id="systemDate">---</small></span><span>BUILT FOR THE WEB</span></div>
   </footer>
   <script defer src="script.js"></script>
 </body>

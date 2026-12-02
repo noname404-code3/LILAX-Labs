@@ -142,21 +142,19 @@ createWinterSnow();
   }
 })();
 
-/* Toronto footer clock retained from the original site */
-function updateTorontoClock() {
-  const time = $("#torontoTime");
-  const date = $("#torontoDate");
-  if (!time || !date) return;
+/* Local district clock — uses the visitor's own browser time zone. */
+function updateDistrictClock() {
   const now = new Date();
-  time.textContent = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Toronto", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-  }).format(now);
-  date.textContent = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "America/Toronto", weekday: "short", year: "numeric", month: "2-digit", day: "2-digit"
-  }).format(now);
+  const time = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now);
+  const date = new Intl.DateTimeFormat(undefined, { weekday: "short", year: "numeric", month: "short", day: "2-digit" }).format(now);
+  ["#districtClock", "#districtClockLarge"].forEach((selector) => { const el = $(selector); if (el) el.textContent = time; });
+  const footerTime = $("#systemTime");
+  const footerDate = $("#systemDate");
+  if (footerTime) footerTime.textContent = time;
+  if (footerDate) footerDate.textContent = date;
 }
-updateTorontoClock();
-setInterval(updateTorontoClock, 1000);
+updateDistrictClock();
+setInterval(updateDistrictClock, 1000);
 
 /* Tool navigation with short blur / vertical reveal transitions. */
 function activateTool(name) {
@@ -203,6 +201,27 @@ $$(".tool-tab").forEach((tab) => {
     activateTool(tabs[next].dataset.tool);
   });
 });
+
+/* Directory cards and editorial feature links open the same in-page tool panels. */
+$$("[data-launch-tool]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const name = link.dataset.launchTool;
+    if (name) activateTool(name);
+  });
+});
+
+/* Keep the current district section lightly highlighted in the navigation. */
+if ("IntersectionObserver" in window) {
+  const navLinks = $$(".nav-links a[href^='#']");
+  const navTargets = navLinks.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((link) => link.classList.toggle("is-current", link.getAttribute("href") === `#${entry.target.id}`));
+    });
+  }, { rootMargin: "-28% 0px -58% 0px", threshold: 0 });
+  navTargets.forEach((target) => navObserver.observe(target));
+}
 
 /* Unknown Finder — real numbering-plan analysis + optional secure online validation.
    The browser parser does not identify subscribers. Online validation is opt-in. */
