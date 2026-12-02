@@ -1,4 +1,4 @@
-/* LILAX Labs V10 — Winter Download Manager / midnight interface */
+/* LILAX Labs V11 — Midnight winter interface */
 :root{
   color-scheme:dark;
   --bg:#080811;
@@ -85,7 +85,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .nav-tool-link{display:flex;align-items:center;gap:7px}
 .nav-new{padding:3px 6px;border:1px solid rgba(181,140,255,.25);border-radius:4px;color:var(--violet);font:9px "DM Mono",monospace}
 .nav-system{display:flex;align-items:center;gap:8px;color:#8d8aa5;font:9px "DM Mono",monospace;letter-spacing:.1em;white-space:nowrap}
-.nav-system i,.arrival-topline i,.console-topline i,.district-card-label i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 11px var(--green)}
+.nav-system i,.arrival-topline i,.district-card-label i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 11px var(--green)}
 .nav-cta,.btn,.small-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:1px solid rgba(181,140,255,.3);border-radius:9px;padding:11px 15px;background:rgba(181,140,255,.1);color:#f5efff;font-size:11px;font-weight:800;white-space:nowrap;transition:transform .22s,border-color .22s,background .22s,box-shadow .22s;cursor:pointer}
 .nav-cta:hover,.small-btn:hover,.outline-btn:hover{transform:translateY(-2px);border-color:rgba(181,140,255,.7);background:rgba(181,140,255,.18);box-shadow:0 8px 24px rgba(108,75,192,.16)}
 /* Holiday strip */
@@ -138,7 +138,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .scroll-cue-line{display:block;width:44px;height:1px;background:linear-gradient(90deg,var(--violet),transparent)}
 @keyframes scrollHint{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 .arrival-side{display:grid;gap:12px;max-width:470px;width:100%;justify-self:end}
-.district-clock-card,.arrival-console{border:1px solid rgba(214,199,255,.19);border-radius:15px;background:rgba(10,9,22,.68);backdrop-filter:blur(20px);box-shadow:0 20px 60px rgba(0,0,0,.32)}
+.district-clock-card{border:1px solid rgba(214,199,255,.19);border-radius:15px;background:rgba(10,9,22,.68);backdrop-filter:blur(20px);box-shadow:0 20px 60px rgba(0,0,0,.32)}
 .district-clock-card{padding:19px 21px 14px}
 .district-card-label{display:flex;align-items:center;justify-content:space-between;color:#8d86a7;font:9px "DM Mono",monospace;letter-spacing:.13em}
 .district-clock-card>strong{display:block;margin:7px 0 1px;font:500 clamp(37px,4vw,54px)/1 "Space Grotesk",sans-serif;letter-spacing:-.06em;color:#f3edff;text-shadow:0 0 25px rgba(181,140,255,.23)}
@@ -146,25 +146,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .district-weather b{color:var(--cyan);padding:0 4px}
 .clock-card-line{height:1px;margin:16px 0 11px;background:linear-gradient(90deg,rgba(181,140,255,.35),transparent)}
 .clock-card-bottom{display:flex;justify-content:space-between;color:#77728e;font:8px "DM Mono",monospace;letter-spacing:.12em}
-.arrival-console{padding:17px}
-.console-topline{display:flex;justify-content:space-between;margin-bottom:17px;color:#8982a1;font:8px "DM Mono",monospace;letter-spacing:.13em}
-.console-topline span:last-child{color:var(--green)}
-.console-head{display:flex;align-items:center;gap:11px}
-.console-icon{width:36px;height:36px;display:grid;place-items:center;border:1px solid rgba(181,140,255,.2);border-radius:10px;background:rgba(181,140,255,.1);color:var(--violet);font-size:22px}
-.console-head div{display:grid;gap:3px}
-.console-head b{font:10px "DM Mono",monospace;letter-spacing:.11em}
-.console-head small{color:#77728e;font:8px "DM Mono",monospace;letter-spacing:.08em}
-.console-menu{margin-left:auto;color:#77728e}
-.console-ip{margin-top:15px;padding:14px 15px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(100deg,rgba(181,140,255,.08),rgba(105,220,247,.03))}
-.console-ip>span{display:block;color:#9289ae;font:8px "DM Mono",monospace;letter-spacing:.12em}
-.console-ip strong{display:block;margin:6px 0 3px;font:600 clamp(19px,2vw,26px) "Space Grotesk",sans-serif;letter-spacing:.05em}
-.console-ip small{color:#77728e;font-size:10px}
-.console-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
-.console-metrics>div{padding:10px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.018)}
-.console-metrics small{display:block;color:#7f789a;font:8px "DM Mono",monospace;letter-spacing:.1em}
-.console-metrics b{display:block;margin:4px 0;font:600 17px "Space Grotesk",sans-serif;color:#e9e2f7}
-.console-metrics span{color:#77728e;font-size:9px}
-.console-link{display:flex;justify-content:space-between;margin-top:13px;padding-top:12px;border-top:1px solid var(--line);color:var(--violet);font:9px "DM Mono",monospace;letter-spacing:.12em}
 .arrival-footer{padding-top:18px;border-top:1px solid rgba(220,211,255,.11);color:#77728e;font-size:8px}
 .ticker{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:17px 0;color:#9990b5;font:9px "DM Mono",monospace;letter-spacing:.16em;background:rgba(12,11,23,.7)}
 .ticker-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
@@ -378,7 +359,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .firmware-source-badges span{padding:6px 8px;border:1px solid var(--line);border-radius:6px;color:#9c94ac;background:rgba(255,255,255,.02);font:8px "DM Mono",monospace}
 .firmware-search-card{padding:18px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}
 .firmware-search-title{display:flex;align-items:center;gap:11px;margin-bottom:15px}
-.firmware-search-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(181,140,255,.25);border-radius:11px;background:rgba(181,140,255,.12);color:#d5c1ff;font:700 23px "Space Grotesk",sans-serif}
+.firmware-search-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(181,140,255,.25);border-radius:11px;background:rgba(181,140,255,.12);color:#d5c1ff}.firmware-search-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .firmware-search-title>div:last-child{display:grid;gap:4px}
 .firmware-search-title b{color:#eee8f7;font:600 14px "Space Grotesk",sans-serif}
 .firmware-search-title small{color:#8f88a4;font-size:10px}
@@ -451,7 +432,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .unknown-result-footnote{margin:12px 0 0;color:#8f88a1;font-size:10px;line-height:1.6}
 .unknown-result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}
 .unknown-info-card{display:grid;align-content:start;gap:7px;padding:13px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);min-width:0}
-.unknown-info-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:rgba(181,140,255,.12);color:#d3baff;font-size:15px}
+.unknown-info-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:rgba(181,140,255,.12);color:#d3baff}.unknown-info-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .unknown-info-card b{color:#e9e2f4;font:600 11px "Space Grotesk",sans-serif}
 .unknown-info-card p{margin:0;color:#9790a6;font-size:9px;line-height:1.65}
 .unknown-safety-note{display:grid;gap:5px;margin-top:13px;padding:12px;border:1px solid rgba(241,201,141,.17);border-radius:8px;background:rgba(241,201,141,.04)}
@@ -560,13 +541,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .district-card-label{font-size:7px}
   .district-weather{font-size:7px}
   .clock-card-bottom{font-size:6px;gap:6px}
-  .arrival-console{padding:12px}
-  .console-topline{font-size:6px}
-  .console-head{gap:7px}.console-icon{width:28px;height:28px;font-size:18px}
-  .console-head b{font-size:8px}.console-head small{font-size:6px}
-  .console-ip{padding:9px;margin-top:11px}.console-ip>span{font-size:6px}.console-ip strong{font-size:16px}.console-ip small{font-size:7px}
-  .console-metrics{gap:4px}.console-metrics>div{padding:6px 5px}.console-metrics small{font-size:6px}.console-metrics b{font-size:12px}.console-metrics span{font-size:7px}
-  .console-link{font-size:7px}
   .city-orbit{width:145px;height:145px;right:-6%;top:12%}
   .city-grid{left:8%;height:22%}
   .city-tower{bottom:3%}.tower-a{width:16%;height:22%}.tower-b{width:12%;height:16%;right:23%}.tower-c{width:17%;height:20%;right:41%}.tower-d{width:12%;height:13%;right:60%}
@@ -705,9 +679,8 @@ body:after{display:none}
 .hero-actions{gap:10px;margin:26px 0 30px}.btn-primary{background:#9270e8;border-color:#a88bf1;color:white}.btn-primary:hover{background:#a184f0;box-shadow:0 8px 24px rgba(146,112,232,.2)}
 .btn-ghost{background:rgba(13,13,24,.5);border-color:var(--line);color:#e6e1f0}
 .arrival-scroll{font-size:10px;letter-spacing:.12em}.arrival-side{max-width:390px;gap:12px}
-.district-clock-card,.arrival-console{border:1px solid rgba(230,220,255,.16);border-radius:13px;background:rgba(12,11,22,.78);backdrop-filter:blur(12px);box-shadow:0 15px 40px rgba(0,0,0,.2)}
-.district-clock-card{padding:20px}.district-clock-card>strong{font-size:46px}.district-card-label,.console-topline,.console-head small,.console-ip>span,.console-metrics small,.console-link{font-size:9px}
-.arrival-console{padding:17px}.console-head b{font-size:11px}.console-ip{padding:12px;margin-top:12px}.console-ip strong{font-size:21px}.console-metrics>div{padding:10px}.console-metrics b{font-size:15px}.console-link{padding-top:13px}
+.district-clock-card{border:1px solid rgba(230,220,255,.16);border-radius:13px;background:rgba(12,11,22,.78);backdrop-filter:blur(12px);box-shadow:0 15px 40px rgba(0,0,0,.2)}
+.district-clock-card{padding:20px}.district-clock-card>strong{font-size:46px}.district-card-label{font-size:9px}
 .arrival-footer{padding-top:14px;font-size:9px}
 /* Editorial section rhythm */
 .products-section{padding:100px 0 78px}.toolkit-section{padding:45px 0 58px}.story-heading{margin-bottom:34px}
@@ -756,7 +729,7 @@ button{font-size:12px}.outline-btn,.resource-tab,.unknown-action-secondary{borde
 .footer{padding-bottom:22px}.footer-main{padding:20px 0}.footer-main p,.github,.footer-bottom{font-size:10px}
 /* Responsive */
 @media(max-width:1050px){.nav-system{display:none}.tool-directory{grid-template-columns:repeat(2,minmax(0,1fr))}.tools-shell{grid-template-columns:210px minmax(0,1fr)}.tools-content{padding:22px}}
-@media(max-width:760px){.section{width:calc(100% - 36px)}.nav-wrap{padding:8px 10px 0}.nav{min-height:58px;gap:8px;padding:7px 9px}.nav-links{gap:12px;overflow-x:auto;justify-content:flex-start;margin:0 4px;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.nav-links a{font-size:10px}.nav-cta{font-size:10px;padding:9px 10px}.arrival-screen{min-height:unset}.arrival-inner{width:calc(100% - 38px);min-height:unset;padding:24px 0 20px}.arrival-topline,.arrival-footer{font-size:8px}.arrival-layout{grid-template-columns:1fr;gap:26px;padding:64px 0 40px}.arrival-copy h1{font-size:clamp(48px,11vw,76px)}.hero-text{font-size:14px}.arrival-side{max-width:100%;grid-template-columns:1fr 1fr}.district-clock-card>strong{font-size:34px}.arrival-console{padding:13px}.console-ip strong{font-size:17px}.products-section{padding:72px 0 54px}.toolkit-section{padding:24px 0 40px}.section-heading-grid{grid-template-columns:1fr;gap:12px}.section-heading-grid h2{font-size:clamp(38px,9vw,52px)}.section-heading-grid p{font-size:13px}.tool-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.directory-card{min-height:205px;padding:15px}.directory-top{font-size:8px}.directory-visual{width:42px;height:42px;margin:18px 0 13px}.directory-card>strong{font-size:16px}.directory-card>small{font-size:11px}.directory-open{font-size:8px}.workspace-section{padding:34px 0 65px}.tools-shell{grid-template-columns:1fr}.tools-sidebar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 5px;border-right:0;border-bottom:1px solid var(--line)}.sidebar-heading,.sidebar-note{display:none}.tool-tab{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;min-height:76px;padding:6px 2px;text-align:center}.tool-tab-index{font-size:7px}.tool-tab-icon{width:27px;height:27px;font-size:14px}.tool-tab-copy{display:grid;gap:2px}.tool-tab b{font-size:9px;line-height:1.2}.tool-tab small,.tab-arrow{display:none}.tools-content{padding:18px 12px}.panel-heading{display:block}.panel-heading h3{font-size:23px}.panel-heading p{font-size:12px}.data-grid,.fingerprint-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.speed-results{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.firmware-search-controls{grid-template-columns:1fr}.unknown-actions{display:grid;grid-template-columns:1fr 1fr}.download-panel{grid-template-columns:1fr;padding:24px 18px}.about-section{grid-template-columns:1fr;gap:15px}.principles{border-left:0;border-top:1px solid var(--line)}.footer-bottom{align-items:flex-start;flex-direction:column;gap:8px}}
+@media(max-width:760px){.section{width:calc(100% - 36px)}.nav-wrap{padding:8px 10px 0}.nav{min-height:58px;gap:8px;padding:7px 9px}.nav-links{gap:12px;overflow-x:auto;justify-content:flex-start;margin:0 4px;scrollbar-width:none}.nav-links::-webkit-scrollbar{display:none}.nav-links a{font-size:10px}.nav-cta{font-size:10px;padding:9px 10px}.arrival-screen{min-height:unset}.arrival-inner{width:calc(100% - 38px);min-height:unset;padding:24px 0 20px}.arrival-topline,.arrival-footer{font-size:8px}.arrival-layout{grid-template-columns:1fr;gap:26px;padding:64px 0 40px}.arrival-copy h1{font-size:clamp(48px,11vw,76px)}.hero-text{font-size:14px}.arrival-side{max-width:100%;grid-template-columns:1fr 1fr}.district-clock-card>strong{font-size:34px}.products-section{padding:72px 0 54px}.toolkit-section{padding:24px 0 40px}.section-heading-grid{grid-template-columns:1fr;gap:12px}.section-heading-grid h2{font-size:clamp(38px,9vw,52px)}.section-heading-grid p{font-size:13px}.tool-directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.directory-card{min-height:205px;padding:15px}.directory-top{font-size:8px}.directory-visual{width:42px;height:42px;margin:18px 0 13px}.directory-card>strong{font-size:16px}.directory-card>small{font-size:11px}.directory-open{font-size:8px}.workspace-section{padding:34px 0 65px}.tools-shell{grid-template-columns:1fr}.tools-sidebar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:8px 5px;border-right:0;border-bottom:1px solid var(--line)}.sidebar-heading,.sidebar-note{display:none}.tool-tab{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;min-height:76px;padding:6px 2px;text-align:center}.tool-tab-index{font-size:7px}.tool-tab-icon{width:27px;height:27px;font-size:14px}.tool-tab-copy{display:grid;gap:2px}.tool-tab b{font-size:9px;line-height:1.2}.tool-tab small,.tab-arrow{display:none}.tools-content{padding:18px 12px}.panel-heading{display:block}.panel-heading h3{font-size:23px}.panel-heading p{font-size:12px}.data-grid,.fingerprint-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.speed-results{grid-template-columns:repeat(2,minmax(0,1fr))}.resource-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.firmware-search-controls{grid-template-columns:1fr}.unknown-actions{display:grid;grid-template-columns:1fr 1fr}.download-panel{grid-template-columns:1fr;padding:24px 18px}.about-section{grid-template-columns:1fr;gap:15px}.principles{border-left:0;border-top:1px solid var(--line)}.footer-bottom{align-items:flex-start;flex-direction:column;gap:8px}}
 @media(max-width:430px){.nav-links{gap:9px}.nav-links a{font-size:9px}.nav-cta{display:none}.arrival-topline span:last-child{font-size:7px}.arrival-side{grid-template-columns:1fr}.tool-directory{grid-template-columns:1fr}.directory-card{min-height:180px}.tools-content{padding:15px 9px}.tool-tab b{font-size:8px}.resource-controls{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none;filter:none}}
 
@@ -771,43 +744,161 @@ body>*:not(.site-backdrop):not(.snow-layer){position:relative;z-index:1}
 .snow-layer{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;contain:strict}
 .snowflake{position:absolute;top:-14px;left:var(--snow-left);width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:#fff;opacity:.58;box-shadow:0 0 8px rgba(208,224,255,.55);animation:snowFall var(--snow-duration) linear var(--snow-delay) infinite;transform:translate3d(0,0,0)}
 @keyframes snowFall{to{transform:translate3d(var(--snow-drift),110vh,0);opacity:.12}}
-/* Download Manager */
-.download-manager-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:15px;padding:17px;border:1px solid var(--line);border-radius:12px;background:rgba(13,13,24,.88);box-shadow:0 18px 50px rgba(0,0,0,.18);backdrop-filter:blur(12px)}
-.download-manager-form{min-width:0;padding:5px}
-.download-manager-form>label,.download-manager-name-row>label{display:block;margin:0 0 8px;color:#b9b0ca;font:600 10px "DM Mono",monospace;letter-spacing:.1em}
-.download-manager-form>input,.download-manager-name-row input{width:100%;min-width:0}
-.download-manager-name-row{display:grid;grid-template-columns:1fr;gap:0;margin-top:14px}
-.download-manager-name-row>label span{color:#817b91;font-weight:400;letter-spacing:0}
-.download-manager-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:17px}
-.download-manager-start,.download-manager-stop,.download-manager-fallback{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 14px;border:1px solid rgba(181,140,255,.32);border-radius:7px;background:linear-gradient(110deg,#8d6be4,#6749bd);color:#fff;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none}
-.download-manager-start:disabled,.download-manager-stop:disabled{opacity:.45;cursor:not-allowed}
-.download-manager-stop{background:#1b1929;border-color:var(--line-strong);color:#ddd5ed}
-.download-manager-fallback{background:#171626;border-color:var(--line-strong);color:#d8cafa}
-.download-manager-help{display:block;margin-top:13px;color:#958da6;font-size:11px;line-height:1.7}
-.download-transfer-card{min-width:0;padding:16px;border:1px solid rgba(181,140,255,.18);border-radius:10px;background:linear-gradient(145deg,rgba(26,22,42,.94),rgba(12,13,24,.96))}
-.download-transfer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.download-transfer-top>div{display:grid;gap:6px;min-width:0}
-.download-transfer-top strong{color:#f2ecff;font:600 15px "Space Grotesk",sans-serif;overflow-wrap:anywhere}
-.download-manager-percent{color:#c6aaff;font:600 23px "Space Grotesk",sans-serif;white-space:nowrap}
-.download-manager-progress{height:9px;margin:16px 0 14px;border:1px solid rgba(206,190,255,.12);border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
-.download-manager-progress>span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#8060db,#b88cff 62%,#69dcf7);box-shadow:0 0 14px rgba(181,140,255,.38);transition:width .12s linear}
-.download-manager-progress.is-indeterminate>span{width:35%;animation:downloadIndeterminate 1.3s ease-in-out infinite alternate}
-@keyframes downloadIndeterminate{from{transform:translateX(-10%)}to{transform:translateX(195%)}}
-.download-manager-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.download-manager-stats>div{min-width:0;padding:10px;border:1px solid rgba(220,211,255,.09);border-radius:7px;background:rgba(255,255,255,.025)}
-.download-manager-stats small{display:block;color:#8f88a2;font:8px "DM Mono",monospace;letter-spacing:.07em}
-.download-manager-stats b{display:block;margin-top:5px;color:#eee8fa;font:600 13px "Space Grotesk",sans-serif;overflow-wrap:anywhere}
-.download-manager-foot{display:flex;justify-content:space-between;gap:10px;margin-top:13px;padding-top:11px;border-top:1px solid rgba(220,211,255,.1);color:#918aa3;font:8px "DM Mono",monospace;letter-spacing:.06em}
-.download-manager-foot>span:first-child{display:flex;align-items:center;gap:6px}
-.download-engine-dot{width:6px;height:6px;border-radius:50%;background:#8e72e6;box-shadow:0 0 8px #8e72e6}
-.download-manager-note{display:flex;gap:12px;margin-top:13px;padding:13px 15px;border:1px solid var(--line);border-radius:9px;background:rgba(12,12,22,.8);color:#a8a0b8;font-size:11px;line-height:1.7}
-.download-manager-note b{color:#d6c6f8;white-space:nowrap}
-.directory-card[data-launch-tool="downloader"] .directory-visual{color:var(--cyan);background:rgba(105,220,247,.08);border-color:rgba(105,220,247,.2)}
-@media(max-width:850px){.tools-sidebar{grid-template-columns:repeat(6,minmax(0,1fr))}.download-manager-card{grid-template-columns:1fr}}
-@media(max-width:680px){.tools-sidebar{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.tool-tab{min-height:67px}.tool-tab-index{font-size:7px}.tool-tab-icon{width:25px;height:25px}.tool-tab b{font-size:9px}.download-manager-card{padding:11px}.download-transfer-card{padding:12px}.download-manager-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.download-manager-note{display:block}.download-manager-note b{display:block;margin-bottom:4px}.download-manager-foot{font-size:7px}}
-@media(max-width:380px){.download-manager-actions>*{width:100%}.download-manager-percent{font-size:20px}}
-@media(prefers-reduced-motion:reduce){.snow-layer{display:none!important}.download-manager-progress.is-indeterminate>span{animation:none!important;width:35%}}
 
-.resource-manager-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 11px;border:1px solid rgba(181,140,255,.32);border-radius:7px;background:rgba(142,106,226,.13);color:#e1d5fa;font-size:10px;font-weight:800;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
-.resource-manager-button:hover{background:rgba(142,106,226,.23);border-color:rgba(181,140,255,.55);transform:translateY(-1px)}
-.office-buttons .resource-manager-button{font-size:9px;padding:7px 9px}
+/* LILAX Labs V11 — Ottawa weather, background audio, and refined tool icons. */
+.product-grid{grid-template-columns:minmax(0,760px)}
+
+/* Crisp inline SVG icon system for all tool directory and workspace navigation icons. */
+.tool-glyph,.directory-visual svg,.tool-tab-icon svg,.result-icon svg,.copy-btn svg,.outline-btn svg,.start-icon-svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.directory-visual svg{width:28px;height:28px;stroke-width:1.65}
+.tool-tab-icon svg{width:18px;height:18px;stroke-width:1.8}
+.result-icon svg{width:20px;height:20px;stroke-width:1.8}
+.copy-btn svg{width:17px;height:17px;margin:auto;stroke-width:1.8}
+.outline-btn svg{width:14px;height:14px;display:inline-block;margin-right:6px;vertical-align:-3px}
+.start-icon-svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.firmware-search-button svg{width:15px;height:15px;margin-left:7px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.directory-visual{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.directory-card:hover .directory-visual{transform:translateY(-2px) scale(1.05);box-shadow:0 0 28px rgba(181,140,255,.18)}
+.tool-tab-icon{transition:transform .25s ease,background .25s ease,border-color .25s ease}
+.tool-tab:hover .tool-tab-icon,.tool-tab.active .tool-tab-icon{transform:translateY(-1px)}
+.speed-result .result-icon{width:32px;height:32px;display:grid;place-items:center;margin-bottom:7px;border:1px solid rgba(181,140,255,.18);border-radius:9px;background:rgba(181,140,255,.07)}
+
+/* Ottawa weather card. Weather data refreshes from the Open-Meteo forecast feed. */
+.arrival-side{max-width:580px;gap:11px}
+.weather-card{position:relative;overflow:hidden;padding:17px;border:1px solid rgba(207,190,255,.2);border-radius:16px;background:linear-gradient(150deg,rgba(17,16,34,.9),rgba(8,12,24,.88));backdrop-filter:blur(20px);box-shadow:0 22px 68px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.035)}
+.weather-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 88% 2%,rgba(99,190,224,.13),transparent 34%),radial-gradient(circle at 7% 36%,rgba(156,119,235,.1),transparent 39%)}
+.weather-card>*{position:relative}
+.weather-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:13px;border-bottom:1px solid rgba(220,211,255,.1)}
+.weather-card-title{display:grid;gap:4px}
+.weather-kicker,.weather-card-title small,.weather-live-indicator,.weather-section-heading,.weather-stat-grid span,.weather-sun-row span,.weather-card-footer,.weather-attribution,.music-track-copy small,.music-track-copy>span,.music-player-foot{font-family:"DM Mono",monospace;letter-spacing:.1em}
+.weather-kicker{color:#a991e8;font-size:8px}
+.weather-card-title>strong{color:#f5efff;font:600 19px "Space Grotesk",sans-serif;letter-spacing:-.035em}
+.weather-card-title small{margin-left:5px;color:#8c8ba6;font-size:8px;font-weight:400}
+.weather-live-control{display:flex;align-items:center;gap:9px}
+.weather-live-indicator{display:flex;align-items:center;gap:6px;color:#81d9bb;font-size:7px;white-space:nowrap}
+.weather-live-indicator i{width:5px;height:5px;border-radius:50%;background:#78e1b6;box-shadow:0 0 10px rgba(120,225,182,.8);animation:weatherPulse 1.6s ease-in-out infinite}
+.weather-live-indicator b{font-weight:500}
+.weather-refresh{display:grid;place-items:center;width:29px;height:29px;border:1px solid rgba(200,188,231,.16);border-radius:8px;background:rgba(255,255,255,.035);color:#cdb9f8;cursor:pointer;transition:transform .25s,background .25s}
+.weather-refresh:hover{transform:rotate(30deg);background:rgba(181,140,255,.12)}
+.weather-refresh:disabled{opacity:.45;cursor:wait}
+.weather-refresh svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@keyframes weatherPulse{50%{opacity:.45;box-shadow:0 0 3px rgba(120,225,182,.4)}}
+.weather-current-row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:12px;padding:15px 0 14px}
+.weather-current-icon{width:68px;height:68px;display:grid;place-items:center;border:1px solid rgba(146,188,227,.16);border-radius:18px;background:linear-gradient(145deg,rgba(112,160,207,.14),rgba(180,142,255,.09));color:#d8e9ff;box-shadow:inset 0 0 18px rgba(139,178,218,.05)}
+.weather-current-icon svg{width:44px;height:44px;fill:rgba(195,219,241,.16);stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.weather-temperature{color:#f5f1ff;font:500 47px/.95 "Space Grotesk",sans-serif;letter-spacing:-.075em}
+.weather-current-copy{display:grid;gap:3px;min-width:0}
+.weather-current-copy>strong{color:#dcd6ea;font:600 12px "Space Grotesk",sans-serif}
+.weather-current-copy>span{color:#9c96ae;font-size:10px}
+.weather-today-range{align-self:start;display:grid;gap:5px;padding:7px 9px;border:1px solid rgba(203,189,237,.13);border-radius:8px;background:rgba(255,255,255,.025);text-align:right}
+.weather-today-range small{color:#8d86a0;font:7px "DM Mono",monospace;letter-spacing:.13em}
+.weather-today-range b{color:#d9d1e9;font:600 10px "Space Grotesk",sans-serif;white-space:nowrap}
+.weather-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.weather-stat-grid>div{min-width:0;padding:8px 9px;border:1px solid rgba(216,208,240,.09);border-radius:8px;background:rgba(255,255,255,.022)}
+.weather-stat-grid span{display:block;margin-bottom:4px;color:#89839b;font-size:6.5px}
+.weather-stat-grid b{display:block;color:#eee8f9;font:600 11px "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.weather-section-block{margin-top:13px}
+.weather-section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px;color:#bca8e6;font-size:7px}
+.weather-section-heading small{color:#77768f;font-size:6px}
+.weather-hourly-list{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.weather-hour-item{min-width:0;display:grid;justify-items:center;gap:4px;padding:7px 3px;border:1px solid rgba(216,208,240,.08);border-radius:8px;background:rgba(255,255,255,.018)}
+.weather-hour-item>small{color:#9690a8;font:7px "DM Mono",monospace}
+.weather-mini-icon{display:grid;place-items:center;width:23px;height:23px;color:#c4d7f1}
+.weather-mini-icon svg{width:21px;height:21px;fill:rgba(174,202,230,.09);stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.weather-hour-item>b{color:#f0eafa;font:600 10px "Space Grotesk",sans-serif}
+.weather-hour-item>em{color:#7c9bae;font:6px "DM Mono",monospace;font-style:normal;white-space:nowrap}
+.weather-daily-list{display:grid;gap:0;border-top:1px solid rgba(216,208,240,.08)}
+.weather-day-item{display:grid;grid-template-columns:48px 25px minmax(0,1fr) 48px 65px;align-items:center;gap:7px;min-height:30px;border-bottom:1px solid rgba(216,208,240,.065)}
+.weather-day-name{color:#e6e0ef;font:600 8px "Space Grotesk",sans-serif}
+.weather-day-condition{overflow:hidden;color:#aaa4b8;font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+.weather-day-rain{color:#7e9eb2;font:6px "DM Mono",monospace;text-align:right;white-space:nowrap}
+.weather-day-range{color:#eee8f8;font:600 8px "Space Grotesk",sans-serif;text-align:right;white-space:nowrap}
+.weather-sun-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:11px;padding:9px 10px;border:1px solid rgba(216,208,240,.09);border-radius:8px;background:rgba(255,255,255,.02)}
+.weather-sun-row>div{display:grid;gap:4px}
+.weather-sun-row span{color:#817c93;font-size:6px}
+.weather-sun-row b{color:#e5def2;font:600 9px "Space Grotesk",sans-serif}
+.weather-card-footer{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:11px;color:#7f7990;font-size:6.5px}
+.weather-card-footer a{color:#c7abff;font-size:7px;white-space:nowrap}
+.weather-card-footer a:hover,.weather-attribution a:hover{color:#fff}
+.weather-card-footer a b{font-size:10px}
+.weather-attribution{margin-top:7px;color:#66657d;font-size:6px}
+.weather-attribution a{color:#9181b5}
+.weather-loading-line{grid-column:1/-1;padding:8px;color:#85809a;font-size:9px}
+
+/* Mini music deck beneath the live weather module. Playback begins on click. */
+.music-player{padding:12px 14px;border:1px solid rgba(183,154,241,.19);border-radius:13px;background:linear-gradient(110deg,rgba(19,16,34,.94),rgba(10,15,27,.94));box-shadow:0 14px 36px rgba(0,0,0,.24);backdrop-filter:blur(18px)}
+.music-player-top{display:flex;align-items:center;gap:10px}
+.music-record{position:relative;width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border:1px solid rgba(190,167,245,.35);border-radius:50%;background:radial-gradient(circle,#d3bfff 0 4px,#211934 5px 9px,#080810 10px 100%);box-shadow:0 0 18px rgba(181,140,255,.12)}
+.music-record:before{content:"";position:absolute;inset:5px;border:1px solid rgba(209,191,241,.22);border-radius:50%}
+.music-record span{width:4px;height:4px;border-radius:50%;background:#e4d8ff;z-index:1}
+.music-track-copy{display:grid;gap:2px;min-width:0}
+.music-track-copy small{color:#9e87d0;font-size:6px}
+.music-track-copy strong{overflow:hidden;color:#f1eafa;font:600 13px "Space Grotesk",sans-serif;text-overflow:ellipsis;white-space:nowrap}
+.music-track-copy>span{color:#89839a;font-size:6px}
+.music-visualizer{display:flex;align-items:center;justify-content:flex-end;gap:3px;height:30px;margin-left:auto;padding:0 3px}
+.music-visualizer i{width:3px;height:var(--bar-height,10px);min-height:4px;border-radius:99px;background:linear-gradient(180deg,#7ce0ee,#a98aff 75%,#dbbaff);opacity:.68;transform-origin:center;animation:musicBars .86s ease-in-out infinite alternate paused}
+.music-visualizer i:nth-child(3n){animation-duration:.63s}.music-visualizer i:nth-child(3n + 1){animation-duration:1.02s}.music-visualizer i:nth-child(2n){animation-delay:-.34s}
+.music-player.is-playing .music-visualizer i{animation-play-state:running;opacity:1}
+.music-player.is-playing .music-record{animation:recordSpin 6s linear infinite}
+@keyframes musicBars{from{transform:scaleY(.35)}to{transform:scaleY(1.2)}}
+@keyframes recordSpin{to{transform:rotate(360deg)}}
+.music-player-controls{display:flex;align-items:center;gap:8px;margin-top:10px}
+.music-play-button,.music-volume-button{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border:1px solid rgba(185,157,242,.28);border-radius:8px;background:rgba(181,140,255,.13);color:#eadfff;cursor:pointer;transition:background .2s,transform .2s}
+.music-play-button:hover,.music-volume-button:hover{background:rgba(181,140,255,.25);transform:translateY(-1px)}
+.music-play-button svg,.music-volume-button svg{width:14px;height:14px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.music-play-button svg path:first-child{stroke:none}
+.music-volume-button svg path{fill:none}
+.music-volume-button.is-muted{color:#827b93;background:rgba(255,255,255,.025)}
+.music-time{color:#9991a8;font:7px "DM Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.music-seek{flex:1;min-width:25px;height:3px;appearance:none;border-radius:99px;background:linear-gradient(90deg,#aa8bec,#6ed9e8);cursor:pointer;accent-color:#b997ff}
+.music-seek::-webkit-slider-thumb{appearance:none;width:8px;height:8px;border:1px solid #e7ddff;border-radius:50%;background:#aa8bec;box-shadow:0 0 9px rgba(181,140,255,.7)}
+.music-seek::-moz-range-thumb{width:8px;height:8px;border:1px solid #e7ddff;border-radius:50%;background:#aa8bec;box-shadow:0 0 9px rgba(181,140,255,.7)}
+.music-player-foot{display:flex;justify-content:space-between;gap:9px;margin-top:9px;color:#77718c;font-size:6px}
+.music-player-foot>span:last-child{color:#a58adf}
+.music-player-foot i{display:inline-block;width:4px;height:4px;margin-left:3px;border-radius:50%;background:#a88af0;vertical-align:1px;box-shadow:0 0 7px #a88af0}
+
+@media(max-width:980px){
+  .arrival-layout{grid-template-columns:1fr;gap:34px;padding:55px 0 54px;align-items:start}
+  .arrival-side{justify-self:start;max-width:640px}
+}
+@media(max-width:680px){
+  .arrival-side{grid-template-columns:1fr;max-width:none;justify-self:stretch;gap:9px}
+  .district-clock-card{padding:13px 15px}
+  .district-clock-card>strong{font-size:34px}
+  .weather-card{padding:13px 11px;border-radius:13px}
+  .weather-card-title>strong{font-size:17px}
+  .weather-card-title small{display:block;margin:1px 0 0}
+  .weather-kicker{font-size:7px}
+  .weather-live-indicator{font-size:6px}
+  .weather-current-row{grid-template-columns:54px minmax(0,1fr) auto;gap:8px;padding:12px 0}
+  .weather-current-icon{width:52px;height:52px;border-radius:14px}
+  .weather-current-icon svg{width:35px;height:35px}
+  .weather-temperature{font-size:39px}
+  .weather-current-copy>strong{font-size:10px}
+  .weather-current-copy>span{font-size:8px}
+  .weather-today-range{padding:6px 7px}
+  .weather-today-range b{font-size:8px}
+  .weather-stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .weather-stat-grid>div{padding:7px 6px}
+  .weather-stat-grid span{font-size:5.7px}
+  .weather-stat-grid b{font-size:9px}
+  .weather-hourly-list{gap:3px}
+  .weather-hour-item{padding:6px 1px}
+  .weather-hour-item>small{font-size:6px}
+  .weather-hour-item>em{font-size:5px}
+  .weather-day-item{grid-template-columns:40px 21px minmax(0,1fr) 43px 51px;gap:4px;min-height:28px}
+  .weather-day-condition{font-size:7px}
+  .weather-day-range{font-size:7px}
+  .weather-card-footer{font-size:5.5px}
+  .weather-card-footer a{font-size:6px}
+  .weather-sun-row{gap:4px;padding:8px 7px}
+  .weather-sun-row span{font-size:5.4px}
+  .weather-sun-row b{font-size:8px}
+  .music-player{padding:11px 12px}
+  .tool-tab-icon svg{width:16px;height:16px}
+  .directory-visual svg{width:24px;height:24px}
+  .product-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .weather-live-indicator i,.music-player.is-playing .music-record,.music-player.is-playing .music-visualizer i{animation:none!important}
+}

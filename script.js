@@ -156,6 +156,231 @@ function updateDistrictClock() {
 updateDistrictClock();
 setInterval(updateDistrictClock, 1000);
 
+/* Ottawa live weather — coordinates and display units follow the supplied MSN location. */
+const OTTAWA_WEATHER_API = "https://api.open-meteo.com/v1/forecast?latitude=45.4204&longitude=-75.6924&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,precipitation_probability,weather_code,visibility,uv_index&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,wind_speed_10m_max,sunrise,sunset&timezone=America%2FToronto&forecast_days=7&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm";
+const MSN_OTTAWA_WEATHER_URL = "https://www.msn.com/en-ph/weather/forecast/in-Ottawa,Ontario?loc=eyJsIjoiT3R0YXdhIiwiciI6Ik9udGFyaW8iLCJyMiI6Ik90dGF3YSIsImMiOiJDYW5hZGEiLCJpIjoiQ0EiLCJ0IjoxMDIsImciOiJlbi1waCIsIngiOiItNzUuNjkyNCIsInkiOiI0NS40MjA0In0%3D&weadegreetype=C";
+
+function weatherDescription(code) {
+  const labels = {
+    0: "Clear sky", 1: "Mainly clear", 2: "Partly cloudy", 3: "Overcast",
+    45: "Fog", 48: "Depositing rime fog", 51: "Light drizzle", 53: "Drizzle", 55: "Dense drizzle",
+    56: "Freezing drizzle", 57: "Heavy freezing drizzle", 61: "Light rain", 63: "Rain", 65: "Heavy rain",
+    66: "Freezing rain", 67: "Heavy freezing rain", 71: "Light snow", 73: "Snow", 75: "Heavy snow",
+    77: "Snow grains", 80: "Rain showers", 81: "Showers", 82: "Heavy showers", 85: "Snow showers",
+    86: "Heavy snow showers", 95: "Thunderstorm", 96: "Thunderstorm / hail", 99: "Severe thunderstorm"
+  };
+  return labels[Number(code)] || "Conditions unavailable";
+}
+
+function weatherIconMarkup(code, isDay = 1) {
+  const n = Number(code);
+  const sun = '<circle cx="9" cy="9" r="3.4"/><path d="M9 1.8v2M9 14.2v2M1.8 9h2M14.2 9h2M3.9 3.9l1.4 1.4m7.4 7.4 1.4 1.4m0-10.2-1.4 1.4m-7.4 7.4-1.4 1.4"/>';
+  const cloud = '<path d="M7 19h10.3a4 4 0 0 0 .2-8 6.3 6.3 0 0 0-12-1A4.5 4.5 0 0 0 7 19Z"/>';
+  if (n === 0) return `<svg viewBox="0 0 24 24" aria-hidden="true">${isDay ? sun : '<path d="M19 15.5A7.5 7.5 0 0 1 8.5 5 7.5 7.5 0 1 0 19 15.5Z"/>'}</svg>`;
+  if ([1, 2].includes(n)) return `<svg viewBox="0 0 24 24" aria-hidden="true">${sun}${cloud}</svg>`;
+  if ([45, 48].includes(n)) return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12M4 14h16M7 18h10"/><path d="M8 5h8"/></svg>`;
+  if ([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(n)) return `<svg viewBox="0 0 24 24" aria-hidden="true">${cloud}<path d="m8 20-1 2m6-2-1 2m6-2-1 2"/></svg>`;
+  if ([71,73,75,77,85,86].includes(n)) return `<svg viewBox="0 0 24 24" aria-hidden="true">${cloud}<path d="M8 20v.1m4 1v.1m4-1v.1m-8-3v.1m8-.1v.1"/></svg>`;
+  if ([95,96,99].includes(n)) return `<svg viewBox="0 0 24 24" aria-hidden="true">${cloud}<path d="m13 14-3 5h3l-1 4 4-6h-3l1-3Z"/></svg>`;
+  return `<svg viewBox="0 0 24 24" aria-hidden="true">${cloud}</svg>`;
+}
+
+function weatherTime(value) {
+  const match = String(value || "").match(/T(\d{2}):(\d{2})/);
+  if (!match) return "—";
+  const hour = Number(match[1]);
+  const suffix = hour >= 12 ? "PM" : "AM";
+  return `${String(hour % 12 || 12).padStart(2, "0")}:${match[2]} ${suffix}`;
+}
+
+function weatherDay(value, today = false) {
+  if (today) return "Today";
+  const [year, month, day] = String(value || "").split("-").map(Number);
+  if (!year || !month || !day) return "—";
+  return new Intl.DateTimeFormat("en-CA", { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(year, month - 1, day, 12)));
+}
+
+function weatherValue(value, unit = "", digits = 0) {
+  if (value === null || value === undefined || value === "") return "—";
+  const number = Number(value);
+  return Number.isFinite(number) ? `${number.toFixed(digits)}${unit}` : "—";
+}
+
+function setWeatherText(id, value) {
+  const element = $(`#${id}`);
+  if (element) element.textContent = value;
+}
+
+function renderOttawaWeather(data) {
+  const current = data.current || {};
+  const daily = data.daily || {};
+  const hourly = data.hourly || {};
+  const todayHigh = daily.temperature_2m_max?.[0];
+  const todayLow = daily.temperature_2m_min?.[0];
+  const updated = String(current.time || "");
+  const hourlyTimes = hourly.time || [];
+  let currentHourIndex = hourlyTimes.findIndex((time) => time >= updated);
+  if (currentHourIndex < 0) currentHourIndex = Math.max(0, hourlyTimes.length - 1);
+  const hourlyVisibility = hourly.visibility?.[currentHourIndex];
+  const hourlyDewPoint = hourly.dew_point_2m?.[currentHourIndex];
+  const hourlyUvIndex = hourly.uv_index?.[currentHourIndex];
+  const code = Number(current.weather_code);
+  const isDay = Number(current.is_day ?? 1);
+
+  setWeatherText("weatherTemperature", weatherValue(current.temperature_2m, "°", 0));
+  setWeatherText("weatherCondition", weatherDescription(code));
+  setWeatherText("weatherFeelsLike", `Feels like ${weatherValue(current.apparent_temperature, "°", 0)}`);
+  setWeatherText("weatherHighLow", `H ${weatherValue(todayHigh, "°")} / L ${weatherValue(todayLow, "°")}`);
+  setWeatherText("weatherHumidity", weatherValue(current.relative_humidity_2m, "%"));
+  setWeatherText("weatherWind", `${weatherValue(current.wind_speed_10m, " km/h")} ${windDirection(current.wind_direction_10m)}`);
+  setWeatherText("weatherGusts", weatherValue(current.wind_gusts_10m, " km/h"));
+  setWeatherText("weatherPrecipitation", weatherValue(current.precipitation, " mm", 1));
+  setWeatherText("weatherRain", weatherValue(current.rain, " mm", 1));
+  setWeatherText("weatherShowers", weatherValue(current.showers, " mm", 1));
+  setWeatherText("weatherSnowfall", weatherValue(current.snowfall, " cm", 1));
+  setWeatherText("weatherVisibility", hourlyVisibility === null || hourlyVisibility === undefined ? "—" : `${(Number(hourlyVisibility) / 1000).toFixed(1)} km`);
+  setWeatherText("weatherCloudCover", weatherValue(current.cloud_cover, "%"));
+  setWeatherText("weatherPressure", weatherValue(current.pressure_msl, " hPa"));
+  setWeatherText("weatherDewPoint", weatherValue(hourlyDewPoint, "°"));
+  const uv = hourlyUvIndex === null || hourlyUvIndex === undefined ? NaN : Number(hourlyUvIndex);
+  setWeatherText("weatherUvIndex", Number.isFinite(uv) ? `${uv.toFixed(1)} · ${uv < 3 ? "Low" : uv < 6 ? "Moderate" : uv < 8 ? "High" : uv < 11 ? "Very high" : "Extreme"}` : "—");
+  setWeatherText("weatherSunrise", weatherTime(daily.sunrise?.[0]));
+  setWeatherText("weatherSunset", weatherTime(daily.sunset?.[0]));
+  setWeatherText("weatherWindDirection", windDirection(current.wind_direction_10m));
+  const icon = $("#weatherCurrentIcon");
+  if (icon) icon.innerHTML = weatherIconMarkup(code, isDay);
+
+  setWeatherText("weatherUpdated", updated ? `UPDATED ${updated.replace("T", " · ")} OTTAWA TIME` : "LIVE WEATHER UPDATED");
+  setWeatherText("weatherStatus", "LIVE CONDITIONS");
+
+  const hourlyList = $("#weatherHourlyList");
+  if (hourlyList) {
+    hourlyList.replaceChildren();
+    const times = hourly.time || [];
+    let first = currentHourIndex;
+    for (let i = first; i < Math.min(first + 6, times.length); i += 1) {
+      const item = document.createElement("div");
+      item.className = "weather-hour-item";
+      const time = document.createElement("small"); time.textContent = weatherTime(times[i]).replace(" ", "");
+      const glyph = document.createElement("span"); glyph.className = "weather-mini-icon"; glyph.innerHTML = weatherIconMarkup(hourly.weather_code?.[i], 1);
+      const temp = document.createElement("b"); temp.textContent = weatherValue(hourly.temperature_2m?.[i], "°");
+      const rain = document.createElement("em"); rain.textContent = `${weatherValue(hourly.precipitation_probability?.[i], "%")} rain`;
+      item.append(time, glyph, temp, rain); hourlyList.append(item);
+    }
+    if (!hourlyList.children.length) hourlyList.textContent = "Hourly forecast unavailable.";
+  }
+
+  const dailyList = $("#weatherDailyList");
+  if (dailyList) {
+    dailyList.replaceChildren();
+    const days = daily.time || [];
+    for (let i = 0; i < Math.min(7, days.length); i += 1) {
+      const item = document.createElement("div");
+      item.className = "weather-day-item";
+      const day = document.createElement("span"); day.className = "weather-day-name"; day.textContent = weatherDay(days[i], i === 0);
+      const glyph = document.createElement("span"); glyph.className = "weather-mini-icon"; glyph.innerHTML = weatherIconMarkup(daily.weather_code?.[i], 1);
+      const condition = document.createElement("span"); condition.className = "weather-day-condition"; condition.textContent = weatherDescription(daily.weather_code?.[i]);
+      const rain = document.createElement("small"); rain.className = "weather-day-rain"; rain.textContent = `${weatherValue(daily.precipitation_probability_max?.[i], "%")} precip.`;
+      const range = document.createElement("b"); range.className = "weather-day-range"; range.textContent = `${weatherValue(daily.temperature_2m_max?.[i], "°")} / ${weatherValue(daily.temperature_2m_min?.[i], "°")}`;
+      item.append(day, glyph, condition, rain, range); dailyList.append(item);
+    }
+    if (!dailyList.children.length) dailyList.textContent = "Daily forecast unavailable.";
+  }
+}
+
+function windDirection(degrees) {
+  const value = Number(degrees);
+  if (!Number.isFinite(value)) return "";
+  return ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"][Math.round(value / 22.5) % 16];
+}
+
+async function loadOttawaWeather() {
+  const status = $("#weatherStatus");
+  const button = $("#refreshOttawaWeather");
+  if (status) status.textContent = "UPDATING…";
+  if (button) button.disabled = true;
+  try {
+    const response = await fetch(OTTAWA_WEATHER_API, { cache: "no-store", headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error(`Weather feed returned HTTP ${response.status}`);
+    const data = await response.json();
+    if (!data.current || !data.daily || !data.hourly) throw new Error("Weather feed returned incomplete data");
+    renderOttawaWeather(data);
+  } catch (error) {
+    if (status) status.textContent = "SOURCE UNAVAILABLE";
+    setWeatherText("weatherCondition", "Live weather is temporarily unavailable");
+    setWeatherText("weatherUpdated", "Check the full Ottawa forecast on MSN Weather.");
+    const hourly = $("#weatherHourlyList");
+    const daily = $("#weatherDailyList");
+    if (hourly) hourly.textContent = "Hourly forecast unavailable.";
+    if (daily) daily.textContent = "Daily forecast unavailable.";
+    console.warn("Ottawa weather could not be refreshed:", error);
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+if ($("#ottawaWeatherCard")) {
+  loadOttawaWeather();
+  $("#refreshOttawaWeather")?.addEventListener("click", loadOttawaWeather);
+  window.setInterval(loadOttawaWeather, 15 * 60 * 1000);
+}
+
+/* Compact background music player. Browsers require a deliberate user gesture before audible playback. */
+(function initWeatherMusicPlayer() {
+  const audio = $("#lilaxBackgroundMusic");
+  const player = $("#backgroundMusicPlayer");
+  const playButton = $("#musicPlayPause");
+  const seek = $("#musicSeek");
+  const muteButton = $("#musicMute");
+  if (!audio || !player || !playButton || !seek) return;
+  audio.volume = 0.34;
+
+  const formatTrackTime = (seconds) => {
+    const value = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+    return `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(value % 60).padStart(2, "0")}`;
+  };
+  const paintPlaybackState = () => {
+    const playing = !audio.paused && !audio.ended;
+    player.classList.toggle("is-playing", playing);
+    playButton.setAttribute("aria-label", playing ? "Pause background music" : "Play background music");
+    playButton.title = playing ? "Pause" : "Play";
+    const icon = $("#musicPlayIcon");
+    if (icon) icon.innerHTML = playing ? '<path d="M8 5h3v14H8zM14 5h3v14h-3z"/>' : '<path d="m8 5 11 7-11 7z"/>';
+    setWeatherText("musicPlaybackStatus", playing ? "NOW PLAYING · LOOP ENABLED" : "TAP PLAY TO START THE TRACK");
+  };
+  const paintTrackTime = () => {
+    const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+    setWeatherText("musicCurrentTime", formatTrackTime(audio.currentTime));
+    setWeatherText("musicDuration", formatTrackTime(duration));
+    seek.value = duration ? String((audio.currentTime / duration) * 100) : "0";
+  };
+
+  playButton.addEventListener("click", async () => {
+    if (audio.paused) {
+      try { await audio.play(); }
+      catch (error) { setWeatherText("musicPlaybackStatus", "PLAYBACK BLOCKED · PRESS PLAY TO RETRY"); console.warn("Audio playback was blocked:", error); }
+    } else audio.pause();
+    paintPlaybackState();
+  });
+  audio.addEventListener("play", paintPlaybackState);
+  audio.addEventListener("pause", paintPlaybackState);
+  audio.addEventListener("ended", paintPlaybackState);
+  audio.addEventListener("loadedmetadata", paintTrackTime);
+  audio.addEventListener("durationchange", paintTrackTime);
+  audio.addEventListener("timeupdate", paintTrackTime);
+  seek.addEventListener("input", () => {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) audio.currentTime = (Number(seek.value) / 100) * audio.duration;
+  });
+  muteButton?.addEventListener("click", () => {
+    audio.muted = !audio.muted;
+    muteButton.classList.toggle("is-muted", audio.muted);
+    muteButton.setAttribute("aria-label", audio.muted ? "Unmute background music" : "Mute background music");
+    setWeatherText("musicPlaybackStatus", audio.muted ? "MUTED" : (!audio.paused ? "NOW PLAYING · LOOP ENABLED" : "TAP PLAY TO START THE TRACK"));
+  });
+  paintPlaybackState();
+  paintTrackTime();
+})();
+
 /* Tool navigation with short blur / vertical reveal transitions. */
 function activateTool(name) {
   const targetPanel = $(`#panel-${name}`);
@@ -1104,7 +1329,6 @@ function createFirmwareDownloadCard(entry, familyLabel, isSigned = null) {
     link.rel = "noopener noreferrer";
     link.textContent = `Direct download ${familyLabel} ↓`;
     card.append(link);
-    card.append(downloadManagerButton("Track with LILAX Download Manager ↓", directUrl, `${familyLabel.replace(/[^a-z0-9]+/gi, "-")}-${entry.version || "firmware"}.ipsw`));
   } else {
     const unavailable = document.createElement("span"); unavailable.className = "firmware-no-link"; unavailable.textContent = "No verified Apple CDN URL supplied"; card.append(unavailable);
   }
@@ -1220,15 +1444,6 @@ function safeExternalLink(label, url, className = "resource-download") {
   return anchor;
 }
 
-function downloadManagerButton(label, url, filename = "") {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "resource-manager-button";
-  button.textContent = label;
-  button.addEventListener("click", () => window.LILAXDownloadManager?.queue(url, filename));
-  return button;
-}
-
 function fillLanguageSelect(os) {
   const editions = $(os === "win11" ? "#win11Edition" : "#win10Edition");
   const languages = $(os === "win11" ? "#win11Language" : "#win10Language");
@@ -1276,7 +1491,6 @@ function renderWindowsResource(os) {
   heading.textContent = `${os === "win11" ? "Windows 11" : "Windows 10"} ${chosen.editionLabel}`;
   description.textContent = `${chosen.build} · ${chosen.language} · ${chosen.architecture.toUpperCase()} · ${chosen.filename}`;
   actions.append(safeExternalLink("Direct ISO link ↗", chosen.url));
-  actions.append(downloadManagerButton("Use LILAX Download Manager ↓", chosen.url, chosen.filename));
   actions.append(safeExternalLink("Open upstream guide ↗", os === "win11" ? "https://massgrave.dev/windows_11_links" : "https://massgrave.dev/windows_10_links", "resource-secondary"));
   card.append(heading, description, actions);
 }
@@ -1301,7 +1515,6 @@ function renderOfficeResources() {
       const label = index === 0 ? "Online x64" : index === 1 ? "Online x86" : "Offline image";
       buttons.append(safeExternalLink(label, link.url, ""));
     });
-    if (product.links[0]) buttons.append(downloadManagerButton("LILAX Download Manager ↓", product.links[0].url, `${product.productId}-setup.exe`));
     row.append(info, buttons); container.append(row);
   });
 }
@@ -1381,311 +1594,3 @@ $$(".resource-tab").forEach((tab) => {
 loadIpDetails();
 // Refresh the upstream pages while the tab remains open, without storing a local copy.
 setInterval(() => { if (downloadsLoaded && document.visibilityState === "visible") syncDownloadFeeds(); }, 30 * 60 * 1000);
-
-
-/* LILAX Download Manager — browser-streamed downloads with truthful progress.
-   No proxy/backend required: stream directly when the source permits CORS, otherwise offer a native browser download. */
-(() => {
-  const urlInput = $("#downloadUrl");
-  const filenameInput = $("#downloadFilename");
-  const startButton = $("#startFileDownload");
-  const stopButton = $("#stopFileDownload");
-  const fallbackLink = $("#directDownloadFallback");
-  const progress = $("#downloadManagerProgress");
-  const progressFill = $("#downloadManagerProgressFill");
-  if (!urlInput || !startButton || !progress || !progressFill) return;
-
-  const MAX_MEMORY_FALLBACK = 150 * 1024 * 1024;
-  let activeController = null;
-  let activeWriter = null;
-  let active = false;
-  let sessionBytes = 0;
-  let fallbackUrl = "";
-
-  const byId = (id) => document.getElementById(id);
-  const setValue = (id, value) => { const el = byId(id); if (el) el.textContent = value; };
-  const formatBytes = (bytes) => {
-    if (!Number.isFinite(bytes) || bytes < 0) return "—";
-    if (bytes === 0) return "0 B";
-    const units = ["B", "KB", "MB", "GB", "TB"];
-    const index = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
-    const amount = bytes / (1024 ** index);
-    return `${amount.toFixed(index === 0 ? 0 : 2)} ${units[index]}`;
-  };
-  const formatTime = (seconds) => {
-    if (!Number.isFinite(seconds) || seconds < 0) return "—";
-    if (seconds < 60) return `${Math.ceil(seconds)} sec`;
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.ceil(seconds % 60);
-    if (mins < 60) return `${mins} min ${secs} sec`;
-    const hrs = Math.floor(mins / 60);
-    return `${hrs} hr ${mins % 60} min`;
-  };
-  const guessedFilename = (url) => {
-    try {
-      const part = decodeURIComponent(new URL(url).pathname.split("/").filter(Boolean).pop() || "download.bin");
-      return part.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").slice(0, 180) || "download.bin";
-    } catch { return "download.bin"; }
-  };
-  const setStatus = (message) => setValue("downloadManagerStatus", message);
-  const setIndeterminate = (enabled) => progress.classList.toggle("is-indeterminate", enabled);
-  const resetTransfer = () => {
-    progressFill.style.width = "0%";
-    progress.setAttribute("aria-valuenow", "0");
-    setIndeterminate(false);
-    setValue("downloadManagerPercent", "0%");
-    setValue("downloadedSize", "0 B");
-    setValue("downloadTotalSize", "Unknown");
-    setValue("downloadRemainingSize", "Unknown");
-    setValue("downloadLiveSpeed", "0 B/s");
-    setValue("downloadEta", "—");
-    setValue("downloadSessionUsage", formatBytes(sessionBytes));
-  };
-  const renderTransfer = ({ received, total, elapsed, finished = false }) => {
-    const speed = elapsed > 0 ? received / elapsed : 0;
-    const determinate = Number.isFinite(total) && total > 0;
-    const percent = determinate ? Math.min(100, (received / total) * 100) : null;
-    setValue("downloadedSize", formatBytes(received));
-    setValue("downloadTotalSize", determinate ? formatBytes(total) : "Unknown");
-    setValue("downloadRemainingSize", determinate ? formatBytes(Math.max(0, total - received)) : "Unknown");
-    setValue("downloadLiveSpeed", `${formatBytes(speed)}/s`);
-    setValue("downloadEta", finished ? "Complete" : (determinate && speed > 0 ? formatTime((total - received) / speed) : "—"));
-    setValue("downloadSessionUsage", formatBytes(sessionBytes));
-    setValue("downloadManagerPercent", percent === null ? "—" : `${percent.toFixed(1)}%`);
-    if (percent === null) {
-      setIndeterminate(true);
-      progress.removeAttribute("aria-valuenow");
-    } else {
-      setIndeterminate(false);
-      progressFill.style.width = `${percent}%`;
-      progress.setAttribute("aria-valuenow", String(Math.round(percent)));
-    }
-  };
-  const showFallback = (url) => {
-    fallbackUrl = url;
-    if (fallbackLink) {
-      fallbackLink.href = url;
-      fallbackLink.hidden = false;
-    }
-  };
-  const clearFallback = () => {
-    fallbackUrl = "";
-    if (fallbackLink) { fallbackLink.hidden = true; fallbackLink.removeAttribute("href"); }
-  };
-  const setBusy = (busy) => {
-    active = busy;
-    startButton.disabled = busy;
-    stopButton.disabled = !busy;
-    urlInput.disabled = busy;
-    filenameInput.disabled = busy;
-    startButton.innerHTML = busy ? "<span>…</span> Downloading" : "<span>↓</span> Start download";
-  };
-  const openDirectFallback = (url) => {
-    showFallback(url);
-    setStatus("This file cannot be streamed inside LILAX in this browser. Select Download directly to use your browser's native download manager.");
-    setValue("downloadTransferMode", "Native browser download fallback");
-  };
-  const startDownload = async () => {
-    if (active) return;
-    let url;
-    try {
-      url = new URL(urlInput.value.trim());
-      if (url.protocol !== "https:" || url.username || url.password) throw new Error("Enter a direct HTTPS file URL without embedded credentials.");
-    } catch (error) {
-      setStatus(error.message || "Enter a valid HTTPS file URL.");
-      urlInput.focus();
-      return;
-    }
-
-    const filename = (filenameInput.value.trim() || guessedFilename(url.href)).replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").slice(0, 180) || "download.bin";
-    clearFallback();
-    resetTransfer();
-    setBusy(true);
-    activeController = new AbortController();
-    const startedAt = performance.now();
-    let fileHandle = null;
-    let chunks = [];
-    let writer = null;
-    let received = 0;
-    let total = NaN;
-    let completed = false;
-    let stallTimer = null;
-    let stallError = null;
-    const armStallTimer = () => {
-      if (stallTimer) clearTimeout(stallTimer);
-      stallTimer = setTimeout(() => {
-        stallError = new Error("No file data arrived for 90 seconds. The transfer was stopped safely; retry or use the direct link.");
-        activeController?.abort();
-      }, 90_000);
-    };
-
-    try {
-      /* showSaveFilePicker must be invoked from the user's click gesture. */
-      if ("showSaveFilePicker" in window && window.isSecureContext) {
-        try {
-          fileHandle = await window.showSaveFilePicker({ suggestedName: filename });
-          writer = await fileHandle.createWritable();
-          activeWriter = writer;
-          setValue("downloadTransferMode", "Streaming directly to selected file");
-        } catch (error) {
-          if (error?.name === "AbortError") throw new Error("Save cancelled before the download started.");
-          if (error?.name !== "NotAllowedError") throw error;
-          setValue("downloadTransferMode", "Memory fallback · 150 MiB limit");
-        }
-      } else {
-        setValue("downloadTransferMode", "Memory fallback · 150 MiB limit");
-      }
-
-      setStatus("Connecting to file host…");
-      let response;
-      const transferSource = "Direct file host";
-      try {
-        response = await fetch(url.href, {
-          method: "GET",
-          mode: "cors",
-          credentials: "omit",
-          cache: "no-store",
-          redirect: "follow",
-          signal: activeController.signal
-        });
-      } catch (directError) {
-        if (directError?.name === "AbortError" || activeController.signal.aborted) throw directError;
-        const corsError = new Error("LILAX could not read this file from the source host. The host may block browser streaming (CORS), or the source may be unavailable. Use Download directly to let your browser handle the transfer.");
-        corsError.name = "CorsBlockedError";
-        throw corsError;
-      }
-      if (!response.ok) {
-        let serverMessage = "";
-        const contentType = response.headers.get("content-type") || "";
-        if (contentType.includes("application/json")) {
-          const payload = await response.clone().json().catch(() => ({}));
-          serverMessage = payload.error || "";
-        }
-        throw new Error(serverMessage || `File server returned HTTP ${response.status}.`);
-      }
-      setValue("downloadTransferMode", transferSource);
-      if (!response.body || !response.body.getReader) throw new Error("This browser cannot stream the response. Use the direct-link fallback.");
-      const contentLength = Number(response.headers.get("content-length"));
-      total = Number.isFinite(contentLength) && contentLength > 0 ? contentLength : NaN;
-      setValue("downloadTotalSize", Number.isFinite(total) ? formatBytes(total) : "Unknown · not exposed by host");
-      if (!writer && Number.isFinite(total) && total > MAX_MEMORY_FALLBACK) {
-        await response.body.cancel().catch(() => {});
-        openDirectFallback(url.href);
-        return;
-      }
-
-      setStatus("Downloading…");
-      const reader = response.body.getReader();
-      armStallTimer();
-      let lastPaint = 0;
-      try {
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          if (!value || value.byteLength === 0) { armStallTimer(); continue; }
-          armStallTimer();
-          received += value.byteLength;
-          sessionBytes += value.byteLength;
-          if (writer) {
-            await writer.write(value);
-          } else {
-            if (received > MAX_MEMORY_FALLBACK) {
-              await reader.cancel().catch(() => {});
-              throw new Error("This file is larger than the 150 MiB browser-memory fallback limit. Use a Chromium browser with Save File streaming, or open the direct download link.");
-            }
-            chunks.push(value);
-          }
-          const now = performance.now();
-          if (now - lastPaint >= 120) {
-            renderTransfer({ received, total, elapsed: Math.max((now - startedAt) / 1000, .01) });
-            lastPaint = now;
-          }
-        }
-      } finally {
-        try { reader.releaseLock(); } catch {}
-      }
-
-      if (writer) {
-        await writer.close();
-        activeWriter = null;
-      } else {
-        const blob = new Blob(chunks, { type: response.headers.get("content-type") || "application/octet-stream" });
-        const objectUrl = URL.createObjectURL(blob);
-        const anchor = document.createElement("a");
-        anchor.href = objectUrl;
-        anchor.download = filename;
-        anchor.style.display = "none";
-        document.body.append(anchor);
-        anchor.click();
-        anchor.remove();
-        setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
-        chunks = [];
-      }
-      completed = true;
-      const elapsed = Math.max((performance.now() - startedAt) / 1000, .01);
-      renderTransfer({ received, total: Number.isFinite(total) ? total : received, elapsed, finished: true });
-      setValue("downloadManagerPercent", "100%");
-      progressFill.style.width = "100%";
-      progress.setAttribute("aria-valuenow", "100");
-      setStatus(`Download complete · ${filename}`);
-      setValue("downloadTransferMode", writer ? "Saved to selected file" : "Saved through browser memory fallback");
-    } catch (error) {
-      if (writer && !completed) {
-        try { await writer.abort(); } catch {}
-        activeWriter = null;
-      }
-      const wasCancelled = !stallError && (error?.name === "AbortError" || activeController?.signal.aborted);
-      const reportedError = stallError || error;
-      const fallbackRecommended = !wasCancelled && /Failed to fetch|CORS|NetworkError|Load failed|HTTP \d{3}|150 MiB|direct link|redirect|does not permit in-page streaming/i.test(reportedError?.message || "");
-      if (fallbackRecommended) showFallback(url.href);
-      const message = stallError ? stallError.message : (wasCancelled ? "Download cancelled." : (reportedError?.message || "Download failed."));
-      setStatus(fallbackRecommended ? `${message} Select Download directly below to use your browser's native download handling.` : message);
-      if (received > 0) renderTransfer({ received, total, elapsed: Math.max((performance.now() - startedAt) / 1000, .01) });
-      setValue("downloadTransferMode", wasCancelled ? "Transfer cancelled" : (fallbackRecommended ? "Native browser download available" : "Transfer stopped · see status"));
-    } finally {
-      if (stallTimer) clearTimeout(stallTimer);
-      activeController = null;
-      activeWriter = null;
-      setBusy(false);
-      setValue("downloadSessionUsage", formatBytes(sessionBytes));
-    }
-  };
-
-  window.LILAXDownloadManager = Object.freeze({
-    queue(url, filename = "") {
-      try {
-        const parsed = new URL(url);
-        if (parsed.protocol !== "https:") throw new Error("Only HTTPS file URLs can be added.");
-        urlInput.value = parsed.href;
-        filenameInput.value = filename || guessedFilename(parsed.href);
-        clearFallback();
-        resetTransfer();
-        setStatus("File link added. Press Start download to begin the transfer.");
-        setValue("downloadTransferMode", "Ready · waiting for your confirmation");
-        activateTool("downloader");
-        $("#tool-workspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      } catch (error) {
-        setStatus(error.message || "Could not add this download link.");
-        activateTool("downloader");
-      }
-    }
-  });
-
-  startButton.addEventListener("click", startDownload);
-  stopButton.addEventListener("click", () => {
-    if (activeController && active) {
-      activeController.abort();
-      setStatus("Stopping transfer…");
-    }
-  });
-  fallbackLink?.addEventListener("click", (event) => {
-    if (!fallbackUrl) event.preventDefault();
-  });
-  urlInput.addEventListener("keydown", (event) => { if (event.key === "Enter") startDownload(); });
-  resetTransfer();
-  if (!("showSaveFilePicker" in window && window.isSecureContext)) {
-    setValue("downloadTransferMode", "Browser memory fallback available · 150 MiB max");
-  } else {
-    setValue("downloadTransferMode", "Save File streaming supported");
-  }
-})();
