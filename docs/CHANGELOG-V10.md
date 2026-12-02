@@ -6,3 +6,10 @@
 - Added direct-link fallback for CORS failures, unsupported browsers, oversized in-memory transfers and source-server errors.
 - Added one-click URL handoff to Download Manager from Apple firmware cards and Windows/Office direct download resources.
 - Added documentation on CORS, File System Access support, memory fallback limits and session data accounting.
+
+## V10.1 — CORS relay fix
+
+- Added automatic retry through an optional Cloudflare Worker when a direct browser fetch is blocked by CORS/network policy.
+- Added a streaming download relay with HTTPS validation, host allow-list, redirect re-validation, CORS response headers, Range forwarding and per-IP rate limiting.
+- Default relay hosts: Apple and Microsoft domains. Additional trusted domains must be explicitly configured.
+- Updated Download Manager messaging and deployment instructions.

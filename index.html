@@ -220,7 +220,7 @@
         <button class="download-manager-stop" id="stopFileDownload" type="button" disabled>Cancel</button>
         <a class="download-manager-fallback" id="directDownloadFallback" href="#" target="_blank" rel="noopener noreferrer" hidden>Open direct link ↗</a>
       </div>
-      <small id="downloadManagerHelp" class="download-manager-help">Use a direct HTTPS file URL, not a webpage URL. Cross-origin streaming requires the file host to allow browser CORS requests. If it does not, use the direct-link fallback.</small>
+      <small id="downloadManagerHelp" class="download-manager-help">Paste a direct HTTPS file URL. LILAX tries the source first; if its CORS policy blocks the browser, the configured LILAX relay retries approved Apple and Microsoft download hosts. Other hosts must be added to the Worker allow-list.</small>
     </div>
     <div class="download-transfer-card">
       <div class="download-transfer-top"><div><span class="resource-kicker">CURRENT TRANSFER</span><strong id="downloadManagerStatus" role="status" aria-live="polite">Waiting for a file URL</strong></div><span id="downloadManagerPercent" class="download-manager-percent">0%</span></div>
@@ -236,7 +236,7 @@
       <div class="download-manager-foot"><span><i class="download-engine-dot"></i> STREAMING TRANSFER</span><span id="downloadTransferMode">Waiting for browser support check</span></div>
     </div>
   </div>
-  <div class="download-manager-note"><b>Compatibility &amp; privacy</b><span>For live progress, the file host must allow CORS and expose its Content-Length header. Chromium-based browsers on HTTPS can stream large files directly to a Save File destination. Other browsers use a bounded in-memory fallback for files up to 150 MiB; larger files use the host's normal direct download. LILAX does not proxy, store, or inspect downloaded files. The meter reports bytes delivered to this browser session, not other browser/app traffic.</span></div>
+  <div class="download-manager-note"><b>Compatibility &amp; privacy</b><span>LILAX first tries a direct browser stream. If the host blocks CORS, an optional Cloudflare Worker relay can stream approved Apple and Microsoft file hosts with live progress. The relay uses a strict host allow-list to prevent it becoming an unrestricted public proxy. Deploy backend/worker.js and set downloadProxyEndpoint in config.js to enable it; add other trusted domains to ALLOWED_DOWNLOAD_HOSTS in the Worker settings. Exact percentage and ETA require the source to expose Content-Length. Chromium on HTTPS can save large files directly to disk; other browsers use a 150 MiB memory fallback. LILAX does not store downloaded files.</span></div>
 </section>
 
 <section aria-labelledby="tab-downloads" class="tool-panel" hidden="" id="panel-downloads" role="tabpanel">

@@ -1,25 +1,62 @@
-# LILAX Download Manager
+# LILAX Download Manager — CORS Relay Setup
 
-## Using it
+## Why “Failed to fetch” happened
 
-1. Open Tools → Download Manager.
-2. Paste a direct `https://` file URL. A product/catalogue webpage is not a direct file URL.
-3. Optionally enter a filename, then choose **Start download**.
-4. In a Chromium browser on the deployed HTTPS site, select a save destination when prompted.
-5. Monitor downloaded size, host-reported total size, remaining bytes, average transfer speed, ETA, percentage and current page-session data usage.
+A browser cannot read a cross-origin file response unless the file host sends CORS headers that allow the LILAX website. When it does not, JavaScript receives a generic `Failed to fetch` error and cannot read the file size or progress. This is imposed by the source server's browser security policy; frontend JavaScript alone cannot bypass it.
 
-Apple firmware build cards and Windows/Office resource rows include a **Use LILAX Download Manager** action that pre-fills the direct URL. Press Start download to confirm the transfer.
+## What V10.1 changes
 
-## Browser and server requirements
+The Download Manager now tries the direct file host first. If the browser blocks that request, and `downloadProxyEndpoint` is configured, it retries through the LILAX Cloudflare Worker. The Worker streams the upstream response body and exposes `Content-Length`, `Content-Range`, `Accept-Ranges` and related headers to the website. The file is streamed through the Worker; it is not stored by LILAX.
 
-The Download Manager uses the browser Fetch API and `ReadableStream`. Streaming progress is available only if the remote host permits CORS. To read the exact total size, the host should return a valid `Content-Length` header and expose it to browser JavaScript (for example, `Access-Control-Expose-Headers: Content-Length`). When total size is hidden, LILAX still shows bytes received and average throughput, but total size, remaining bytes, percentage and ETA are shown as unknown until the transfer completes.
+The relay is intentionally **not an unrestricted proxy**. By default it allows only `apple.com`, `cdn-apple.com` and `microsoft.com` (including their subdomains). Other trusted hosts must be added to `ALLOWED_DOWNLOAD_HOSTS`. Redirects are checked against the same allow-list, HTTPS is mandatory, non-standard ports and IP/local hosts are rejected, and the endpoint has a per-IP rate limit. Some sources can still block server-side requests, require login/cookies, expire signed URLs or deny downloads; those cannot be bypassed by this relay.
 
-On secure HTTPS pages, Chromium-based browsers with the File System Access API can write chunks directly to the file selected by the visitor. Other browsers use an in-memory Blob fallback capped at 150 MiB to avoid attempting to hold very large firmware images in RAM. Larger files, CORS-blocked servers, HTTP errors, or network failures provide a normal direct-link fallback.
+## Deploy the relay
 
-## Speed and data accounting
+1. Install Node.js and Wrangler, then open a terminal in the extracted project folder.
+2. Run:
 
-LILAX does not have control over the remote server's speed, CDN routing, throttling, browser scheduling or the visitor's ISP. The displayed rate is a rolling transfer average derived from bytes received and elapsed time, not a guaranteed maximum-speed figure. Session data usage counts bytes delivered to the Download Manager since the page was opened; it does not count unrelated website, browser-tab, app or system traffic.
+   ```bash
+   cd backend
+   npx wrangler login
+   npx wrangler deploy
+   ```
 
-## Security
+3. Wrangler prints your Worker URL, usually `https://lilax-services.<your-subdomain>.workers.dev`. The download endpoint is that URL plus `/download`.
+4. Open the root `config.js` and set `downloadProxyEndpoint` to the full endpoint, for example:
 
-Only HTTPS URLs are accepted. Requests omit cookies and browser credentials (`credentials: omit`). The browser connects directly to the supplied host; LILAX does not relay or store the downloaded bytes. Only paste download URLs from sources you trust.
+   ```js
+   window.LILAX_CONFIG = Object.freeze({
+     phoneLookupEndpoint: "",
+     downloadProxyEndpoint: "https://lilax-services.YOUR-SUBDOMAIN.workers.dev/download"
+   });
+   ```
+
+5. Commit and push the updated website files to GitHub Pages.
+
+The existing optional Twilio number lookup endpoint can continue to use the same Worker URL plus `/lookup` in `phoneLookupEndpoint`. Do not put API secrets in `config.js`.
+
+## Add another trusted download host
+
+Only do this for a source you trust. Edit `ALLOWED_DOWNLOAD_HOSTS` in `backend/wrangler.toml`, adding the registrable host (comma-separated), then redeploy. Example:
+
+```toml
+ALLOWED_DOWNLOAD_HOSTS = "apple.com,cdn-apple.com,microsoft.com,example.org"
+```
+
+The Worker also checks every redirect destination against this list. Do not add broad hosting platforms unless you specifically trust the destination; for example, allowing all of `googleusercontent.com` or `cloudfront.net` would permit relaying many unrelated customer files.
+
+## Progress and speed behaviour
+
+When the upstream server provides a readable `Content-Length`, LILAX shows percentage, total size, remaining size, average throughput and ETA. When it omits the size, LILAX still shows received bytes and speed but percentage/remaining/ETA cannot be calculated accurately. The displayed transfer speed is measured throughput, not a promise that the relay will accelerate the source server.
+
+On supported Chromium browsers over HTTPS, the File System Access API writes chunks directly to the selected file. Other browsers use an in-memory fallback capped at 150 MiB. If the source refuses the relay, requires authentication, or uses an unsupported redirect, LILAX offers the original direct URL as a browser-managed fallback.
+
+## Security notes
+
+- The Worker allows requests only from `https://noname404-code3.github.io` by default.
+- It requires HTTPS upstream URLs, rejects credentials in URLs, IP/local hosts and non-standard ports.
+- It re-validates every redirect host.
+- It forwards only the Range/If-Range request headers and selected response headers.
+- Rate limiting is enabled for relay requests.
+- The Worker streams bytes without persisting the file.
+- Never use the relay for copyrighted files you are not authorized to download or distribute.

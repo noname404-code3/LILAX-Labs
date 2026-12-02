@@ -1,9 +1,12 @@
-name = "lilax-unknown-finder"
+name = "lilax-services"
 main = "worker.js"
 compatibility_date = "2026-12-02"
 
 [vars]
 ALLOWED_ORIGIN = "https://noname404-code3.github.io"
+# The Worker only relays domains listed here (and their subdomains).
+# Add a trusted file host here before using it in the Download Manager.
+ALLOWED_DOWNLOAD_HOSTS = "apple.com,cdn-apple.com,microsoft.com"
 
 [[ratelimits]]
 name = "LOOKUP_LIMITER"
@@ -13,6 +16,13 @@ namespace_id = "90017"
 limit = 10
 period = 60
 
+[[ratelimits]]
+name = "DOWNLOAD_LIMITER"
+namespace_id = "90018"
+
+[ratelimits.simple]
+limit = 20
+period = 60
 
 [observability]
 enabled = true
