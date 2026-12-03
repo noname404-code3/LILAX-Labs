@@ -1142,3 +1142,36 @@ body.motion-ready .reveal.delay { transition-delay: 80ms; }
 @media (prefers-reduced-motion: reduce) {
   .snowflake, .weather-current-icon svg, .weather-current-icon::before, .weather-current-icon::after, .matrix-letter, .matrix-scanner { animation: none !important; }
 }
+
+/* V16 — Ottawa matrix clock, responsive credit, Commons flag frame and visible light snowfall. */
+.live-systems-block { display:inline-grid; justify-items:end; gap:4px; }
+.live-systems-line { display:inline-flex; align-items:center; gap:7px; }
+.system-ping { font:700 8px/1.2 "DM Mono",monospace; letter-spacing:.14em; color:#8b91a8; }
+.system-ping[data-level="good"] { color:#61e6a4; text-shadow:0 0 8px rgba(97,230,164,.25); }
+.system-ping[data-level="warn"] { color:#f3c95f; text-shadow:0 0 8px rgba(243,201,95,.22); }
+.system-ping[data-level="bad"] { color:#ff646e; text-shadow:0 0 8px rgba(255,100,110,.22); }
+.system-ping[data-level="unknown"] { color:#9292a3; }
+.matrix-clock { display:inline-flex !important; align-items:baseline; gap:.045em; white-space:nowrap; font-family:"DM Mono",monospace !important; font-variant-numeric:tabular-nums; letter-spacing:.035em !important; }
+.matrix-clock .clock-hours { color:#72f5a5; text-shadow:0 0 7px rgba(72,255,155,.55),0 0 18px rgba(72,255,155,.22); }
+.matrix-clock .clock-minutes { color:#62dfff; text-shadow:0 0 7px rgba(98,223,255,.55),0 0 18px rgba(98,223,255,.22); }
+.matrix-clock .clock-seconds { color:#c39aff; text-shadow:0 0 7px rgba(195,154,255,.55),0 0 18px rgba(195,154,255,.22); }
+.matrix-clock>i { color:rgba(231,228,255,.72); font-style:normal; animation:matrixColon 1s steps(2,end) infinite; }
+.matrix-clock .clock-period { margin-left:.18em; color:#d7c5ff; font:600 .28em "DM Mono",monospace; letter-spacing:.12em; vertical-align:middle; }
+@keyframes matrixColon { 50% { opacity:.38; } }
+#districtClock { font:700 10px "DM Mono",monospace; letter-spacing:.06em; }
+#districtClock .clock-hours { color:#72f5a5; } #districtClock .clock-minutes { color:#62dfff; } #districtClock .clock-seconds { color:#c39aff; }
+#districtClock .clock-period { color:#d7c5ff; font-size:8px; margin-left:2px; }
+.ip-flag-image { width:64px !important; height:64px !important; aspect-ratio:1/1; object-fit:contain; display:block; border-radius:9px; background:rgba(255,255,255,.035); padding:4px; }
+.ip-flag-image[hidden], .ip-flag-fallback[hidden] { display:none !important; }
+.ip-flag-fallback { display:inline-flex; align-items:center; justify-content:center; width:64px; height:64px; font:38px/1 system-ui,sans-serif; }
+/* Snow uses only a few tiny transform-animated particles; no blur, filters or JS animation loop. */
+.snow-layer { z-index:80 !important; pointer-events:none !important; contain:strict !important; }
+.snowflake { background:rgba(242,248,255,.78) !important; opacity:.56 !important; box-shadow:none !important; animation-name:lilaxSnowDrift !important; animation-timing-function:linear !important; animation-iteration-count:infinite !important; }
+@media (max-width:700px) { .snowflake { opacity:.48 !important; } }
+/* Keep the author credit visible on narrow screens. */
+@media (max-width:760px) { .footer-main p.footer-credit { display:block !important; width:100%; order:3; padding-top:5px; font-size:9px; text-align:center; } }
+@media (max-width:420px) { .arrival-topline { align-items:flex-start; gap:8px; } .live-systems-block { gap:3px; } .system-ping { font-size:7px; } .matrix-clock { font-size:32px !important; } }
+@media (prefers-reduced-motion:reduce) { .matrix-clock>i { animation:none !important; } }
+.ip-flag-fallback { transform-origin: 20% 50%; animation: flagFallbackWave 2.8s ease-in-out infinite; }
+@keyframes flagFallbackWave { 0%,100% { transform: perspective(90px) rotateY(-5deg); } 50% { transform: perspective(90px) rotateY(7deg); } }
+@media (prefers-reduced-motion:reduce) { .ip-flag-fallback { animation:none !important; } }

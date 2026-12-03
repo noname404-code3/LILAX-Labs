@@ -31,13 +31,13 @@ setInterval(updateFestiveCountdowns, 1000);
 function createWinterSnow() {
   const layer = $("#snowLayer");
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  if (!layer || Date.now() >= NEW_YEAR_AT || reducedMotion) return;
+  if (!layer || reducedMotion) return;
 
   const smallScreen = window.matchMedia?.("(max-width: 700px)").matches;
   const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
     || (navigator.deviceMemory && navigator.deviceMemory <= 4)
     || navigator.connection?.saveData;
-  const count = smallScreen ? 5 : (lowPower ? 6 : 12);
+  const count = smallScreen ? 7 : (lowPower ? 10 : 16);
   const fragment = document.createDocumentFragment();
 
   for (let index = 0; index < count; index += 1) {
@@ -129,19 +129,38 @@ createWinterSnow();
     }, { passive: true });
   }
 })();
-/* Local district clock — uses the visitor's own browser time zone. */
+/* Ottawa clock: fixed to America/Toronto, 12-hour digital matrix display. */
+function matrixClockMarkup(now) {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).formatToParts(now);
+  const part = (type) => parts.find((item) => item.type === type)?.value || "00";
+  return `<span class="clock-hours">${part("hour")}</span><i>:</i><span class="clock-minutes">${part("minute")}</span><i>:</i><span class="clock-seconds">${part("second")}</span><small class="clock-period">${part("dayPeriod")}</small>`;
+}
 function updateDistrictClock() {
   const now = new Date();
-  const time = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(now);
-  const date = new Intl.DateTimeFormat(undefined, { weekday: "short", year: "numeric", month: "short", day: "2-digit" }).format(now);
-  ["#districtClock", "#districtClockLarge"].forEach((selector) => { const el = $(selector); if (el) el.textContent = time; });
-  const footerTime = $("#systemTime");
+  const markup = matrixClockMarkup(now);
+  ["#districtClock", "#districtClockLarge", "#systemTime"].forEach((selector) => { const el = $(selector); if (el) el.innerHTML = markup; });
+  const date = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", weekday: "short", year: "numeric", month: "short", day: "2-digit" }).format(now);
   const footerDate = $("#systemDate");
-  if (footerTime) footerTime.textContent = time;
-  if (footerDate) footerDate.textContent = date;
+  if (footerDate) footerDate.textContent = `${date} / OTTAWA`;
 }
 updateDistrictClock();
 setInterval(updateDistrictClock, 1000);
+
+/* Browser HTTP round-trip to this GitHub Pages origin; this is not ICMP ping. */
+async function updateSystemPing() {
+  const targets = [$("#districtPing")];
+  const started = performance.now();
+  try {
+    const url = new URL(location.pathname || "/", location.origin);
+    url.searchParams.set("lilax-ping", String(Date.now()));
+    const pingResponse = await fetch(url.href, { method: "HEAD", cache: "no-store", credentials: "same-origin" });
+    if (!pingResponse.ok) throw new Error(`Ping endpoint returned ${pingResponse.status}`);
+    const ms = Math.max(0, Math.round(performance.now() - started));
+    targets.forEach((el) => { if (!el) return; el.textContent = `WEB PING / ${ms} ms`; el.dataset.level = ms <= 100 ? "good" : ms <= 250 ? "warn" : "bad"; });
+  } catch (_) { targets.forEach((el) => { if (el) { el.textContent = "WEB PING / N/A"; el.dataset.level = "unknown"; } }); }
+}
+updateSystemPing();
+setInterval(updateSystemPing, 30000);
 
 /* Ottawa live weather — coordinates and display units follow the supplied MSN location. */
 const OTTAWA_WEATHER_API = "https://api.open-meteo.com/v1/forecast?latitude=45.4204&longitude=-75.6924&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,relative_humidity_2m,dew_point_2m,precipitation_probability,weather_code,visibility,uv_index&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,wind_speed_10m_max,sunrise,sunset&timezone=America%2FToronto&forecast_days=7&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm";
@@ -888,6 +907,42 @@ function populateFingerprint(ipData) {
   }
 }
 
+async function setAnimatedCountryFlag(countryCode, countryName) {
+  const image = $("#ipFlag");
+  if (!image) return;
+  const code = String(countryCode || "").toUpperCase();
+  const fallback = countryFlag(code);
+  const fallbackNode = $("#ipFlagFallback");
+  image.hidden = true;
+  if (fallbackNode) { fallbackNode.hidden = false; fallbackNode.textContent = fallback; }
+  image.alt = `${countryName || code || "Detected"} flag`;
+  image.onerror = () => { image.hidden = true; image.removeAttribute("src"); if (fallbackNode) fallbackNode.hidden = false; };
+  if (!/^[A-Z]{2}$/.test(code)) { image.hidden = true; return; }
+  try {
+    const query = `Animated Flag ${countryName || code}`;
+    const api = new URL("https://commons.wikimedia.org/w/api.php");
+    api.search = new URLSearchParams({ action: "query", generator: "search", gsrsearch: query, gsrnamespace: "6", gsrlimit: "8", prop: "imageinfo", iiprop: "url", format: "json", origin: "*" }).toString();
+    const response = await fetch(api.href, { mode: "cors", credentials: "omit", cache: "force-cache" });
+    if (!response.ok) throw new Error("Commons lookup unavailable");
+    const data = await response.json();
+    const pages = Object.values(data.query?.pages || {});
+    const candidate = pages.find((page) => /\.gif$/i.test(page.title || "") && /animated|animation/i.test(page.title || "") && (page.title || "").toLowerCase().includes((countryName || "").toLowerCase().split(" ")[0]));
+    const source = candidate?.imageinfo?.[0]?.url;
+    if (!source) throw new Error("No matching animated flag in Commons");
+    image.src = source;
+    image.hidden = false;
+    const sourceLink = $("#ipFlagSource");
+    if (sourceLink) { sourceLink.href = `https://commons.wikimedia.org/wiki/${encodeURIComponent(candidate.title.replace(/^File:/, ""))}`; sourceLink.title = `Animated flag: ${candidate.title} · Wikimedia Commons`; }
+    if (fallbackNode) fallbackNode.hidden = true;
+    image.dataset.source = "Wikimedia Commons";
+  } catch (_) {
+    image.hidden = true;
+    image.removeAttribute("src");
+    if (fallbackNode) fallbackNode.hidden = false;
+    image.dataset.fallback = fallback;
+  }
+}
+
 async function loadIpDetails() {
   const refresh = $("#refreshIp");
   if (refresh) { refresh.disabled = true; refresh.textContent = "↻ Checking…"; }
@@ -906,7 +961,7 @@ async function loadIpDetails() {
     const cityRegion = [data.city, data.region].filter(Boolean).join(", ");
     text("#publicIp", data.ip);
     text("#ipLocation", cityRegion || "City / region not provided by lookup service");
-    text("#ipFlag", flag);
+    setAnimatedCountryFlag(data.country_code || data.countryCode, countryName);
     text("#ipCountryName", countryName);
     text("#ipIsp", connection.isp || "Not available");
     text("#ipOrg", connection.org || "Not available");
@@ -935,7 +990,7 @@ async function loadIpDetails() {
   } catch (error) {
     text("#publicIp", "Unavailable");
     text("#ipLocation", "Could not load IP details. Check your connection or try again.");
-    text("#ipFlag", "🌍");
+    const flagImage = $("#ipFlag"); if (flagImage) { flagImage.hidden = true; flagImage.removeAttribute("src"); }
     text("#ipCountryName", "Country unavailable");
     text("#ipApiNote", `IP lookup unavailable: ${error.message}`);
   }

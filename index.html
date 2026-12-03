@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="style.css?v=15" rel="stylesheet"/>
+<link href="style.css?v=16" rel="stylesheet"/>
 <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
 <script crossorigin="anonymous" defer="" src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.17/bundle/libphonenumber-max.js"></script>
 <script defer="" src="config.js"></script>
@@ -48,7 +48,7 @@
 <section aria-labelledby="arrivalTitle" class="arrival-screen" id="home">
 <div aria-hidden="true" class="arrival-background"></div>
 <div class="arrival-inner">
-<div class="arrival-topline"><span>00 — ARRIVAL <b>/</b> DIGITAL DISTRICT</span><span><i></i> LIVE SYSTEMS <b class="topline-divider">·</b> <strong id="districtClock">--:--:--</strong></span></div>
+<div class="arrival-topline"><span>00 — ARRIVAL <b>/</b> DIGITAL DISTRICT</span><span class="live-systems-block"><span class="live-systems-line"><i></i> LIVE SYSTEMS <b class="topline-divider">·</b> <strong id="districtClock">--:--:--</strong></span><small class="system-ping" id="districtPing">WEB PING / CHECKING…</small></span></div>
 <div class="arrival-layout">
 <div class="arrival-copy reveal">
 <div class="eyebrow"><span class="pulse"></span> A DIGITAL WORKSPACE / LILAX LABS</div>
@@ -61,7 +61,7 @@
 <div class="arrival-scroll"><span class="scroll-cue-line"></span><span>SCROLL TO EXPLORE</span><b>↓</b></div>
 </div>
 <div class="arrival-side reveal delay">
-<div class="district-clock-card"><div class="district-card-label"><span>LOCAL SYSTEM TIME</span><i></i></div><strong id="districtClockLarge">--:--</strong><span class="district-weather">AFTER DARK <b>·</b> SIGNAL CLEAR</span><div class="clock-card-line"></div><div class="clock-card-bottom"><span>DISTRICT 01</span><span>LATENCY / READY</span></div></div>
+<div class="district-clock-card"><div class="district-card-label"><span>LOCAL SYSTEM TIME</span><i></i></div><strong id="districtClockLarge" class="matrix-clock">--:--:--</strong><span class="district-weather">AFTER DARK <b>·</b> SIGNAL CLEAR</span><div class="clock-card-line"></div><div class="clock-card-bottom"><span>DISTRICT 01</span><span>LATENCY / READY</span></div></div>
 <div class="music-player" id="backgroundMusicPlayer">
 <audio autoplay="" id="lilaxBackgroundMusic" loop="" playsinline="" preload="auto" src="assets/lilax-weather-track.mp3"></audio>
 <div class="music-player-top">
@@ -187,7 +187,7 @@
 <div class="ip-summary">
 <div class="ip-address-block"><span class="mini-label">YOUR PUBLIC IP ADDRESS</span><div class="ip-address-line"><strong id="publicIp">Loading…</strong><button aria-label="Copy public IP" class="copy-btn" id="copyIp" title="Copy IP" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button></div><div class="ip-location" id="ipLocation">Fetching network location…</div></div>
 <div aria-live="polite" class="ip-country" id="ipCountry">
-<span aria-hidden="true" class="ip-flag" id="ipFlag">🌍</span>
+<a aria-label="Animated country flag source on Wikimedia Commons" class="ip-flag-source" href="https://commons.wikimedia.org/wiki/Animated_GIF_flags" id="ipFlagSource" rel="noopener noreferrer" target="_blank"><span aria-hidden="true" class="ip-flag-fallback" id="ipFlagFallback">🌐</span><img alt="Detected country flag" class="ip-flag ip-flag-image" id="ipFlag" src="" width="128" height="128" hidden/></a>
 <span class="ip-country-copy"><strong id="ipCountryName">Detecting country…</strong><small>DETECTED IP COUNTRY</small></span>
 </div>
 </div>
@@ -395,9 +395,9 @@
 </section>
 </main>
 <footer class="footer section">
-<div class="footer-main"><a class="brand" href="#home"><img alt="" class="brand-mark" src="assets/lilax-mark.svg"/><span><strong>LILAX</strong><small>回路 / LABS</small></span></a><p>DEV BY OSAxERROR.</p><a class="github" href="https://github.com/noname404-code3/LILAX-Labs" rel="noopener" target="_blank">GITHUB ↗</a></div>
+<div class="footer-main"><a class="brand" href="#home"><img alt="" class="brand-mark" src="assets/lilax-mark.svg"/><span><strong>LILAX</strong><small>回路 / LABS</small></span></a><p class="footer-credit">DEV BY OSAxERROR.</p><a class="github" href="https://github.com/noname404-code3/LILAX-Labs" rel="noopener" target="_blank">GITHUB ↗</a></div>
 <div aria-label="LILAX Labs animated LED wordmark" class="footer-matrix-wrap"><div aria-hidden="true" class="footer-matrix"><span class="matrix-letter">L</span><span class="matrix-letter">I</span><span class="matrix-letter">L</span><span class="matrix-letter">A</span><span class="matrix-letter">X</span><i class="matrix-scanner"></i></div><small class="footer-matrix-caption">LILAX LABS / SYSTEM ONLINE</small></div><div class="footer-bottom"><span>© 2026 LILAX LABS / DISTRICT 01</span><span class="cache-status"><i></i> CACHE <b id="cacheStatus">PREPARING</b></span><span class="system-clock"><i></i> SYSTEM TIME <b id="systemTime">--:--:--</b> <small id="systemDate">---</small></span><span>BUILT FOR THE WEB</span></div>
 </footer>
-<script defer="" src="script.js?v=15"></script>
+<script defer="" src="script.js?v=16"></script>
 </body>
 </html>
