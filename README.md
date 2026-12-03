@@ -1,3 +1,7 @@
+# LILAX Labs — V15
+
+V15 adds a full-site winter scene, horizontal Ottawa weather dashboard, lightweight section reveals, snowfall, animated LED footer wordmark, and offline/cache support. See `docs/CHANGELOG-V15.md`.
+
 # LILAX Labs — V12 Cinematic Motion Edition
 
 A static GitHub Pages workspace with a dark cinematic interface, winter aurora background, Ottawa weather dashboard, compact music player, and five browser-based tool areas.

@@ -37,7 +37,7 @@ function createWinterSnow() {
   const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
     || (navigator.deviceMemory && navigator.deviceMemory <= 4)
     || navigator.connection?.saveData;
-  const count = smallScreen ? 2 : (lowPower ? 3 : 5);
+  const count = smallScreen ? 5 : (lowPower ? 6 : 12);
   const fragment = document.createDocumentFragment();
 
   for (let index = 0; index < count; index += 1) {
@@ -77,9 +77,23 @@ createWinterSnow();
     });
   }
 
-  // V14 deliberately avoids per-section reveal observers; content is ready immediately.
+  // One-shot reveal observer: only toggles classes as sections enter view.
+  // It does not run a scroll handler or an animation loop.
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    document.body.classList.add('motion-ready');
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -34px 0px' });
+    $$('.reveal').forEach((element) => revealObserver.observe(element));
+  } else {
+    $$('.reveal').forEach((element) => element.classList.add('visible'));
+  }
 
-  // No JavaScript scroll listeners: the browser owns the complete scroll path.
+  // Native scrolling only: there is no requestAnimationFrame scroll loop.
 
   // Snow responds to pointer movement only when the user moves the pointer.
   // The handler writes a handful of CSS variables; it never starts a perpetual RAF loop.
@@ -184,7 +198,18 @@ function setWeatherText(id, value) {
   if (element) element.textContent = value;
 }
 
-function renderOttawaWeather(data) {
+function weatherMotionCategory(code) {
+  const value = Number(code);
+  if (value === 0 || value === 1) return 'clear';
+  if ([2, 3].includes(value)) return 'cloud';
+  if ([45, 48].includes(value)) return 'fog';
+  if ([71, 73, 75, 77, 85, 86].includes(value)) return 'snow';
+  if ([95, 96, 99].includes(value)) return 'storm';
+  if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(value)) return 'rain';
+  return 'cloud';
+}
+
+function renderOttawaWeather(data, sourceLabel = 'LIVE CONDITIONS') {
   const current = data.current || {};
   const daily = data.daily || {};
   const hourly = data.hourly || {};
@@ -221,10 +246,16 @@ function renderOttawaWeather(data) {
   setWeatherText("weatherSunset", weatherTime(daily.sunset?.[0]));
   setWeatherText("weatherWindDirection", windDirection(current.wind_direction_10m));
   const icon = $("#weatherCurrentIcon");
-  if (icon) icon.innerHTML = weatherIconMarkup(code, isDay);
+  const motionCategory = weatherMotionCategory(code);
+  const weatherCard = $('#ottawaWeatherCard');
+  if (weatherCard) weatherCard.dataset.weather = motionCategory;
+  if (icon) {
+    icon.dataset.weather = motionCategory;
+    icon.innerHTML = weatherIconMarkup(code, isDay);
+  }
 
-  setWeatherText("weatherUpdated", updated ? `UPDATED ${updated.replace("T", " · ")} OTTAWA TIME` : "LIVE WEATHER UPDATED");
-  setWeatherText("weatherStatus", "LIVE CONDITIONS");
+  setWeatherText("weatherUpdated", updated ? `${sourceLabel} · ${updated.replace("T", " · ")} OTTAWA TIME` : sourceLabel);
+  setWeatherText("weatherStatus", sourceLabel);
 
   const hourlyList = $("#weatherHourlyList");
   if (hourlyList) {
@@ -267,26 +298,43 @@ function windDirection(degrees) {
   return ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"][Math.round(value / 22.5) % 16];
 }
 
+const OTTAWA_WEATHER_CACHE_KEY = 'lilax.ottawa.weather.v2';
+
 async function loadOttawaWeather() {
-  const status = $("#weatherStatus");
-  const button = $("#refreshOttawaWeather");
-  if (status) status.textContent = "UPDATING…";
+  const status = $('#weatherStatus');
+  const button = $('#refreshOttawaWeather');
+  let cachedData = null;
+  try {
+    const saved = JSON.parse(localStorage.getItem(OTTAWA_WEATHER_CACHE_KEY) || 'null');
+    if (saved?.data && Date.now() - Number(saved.savedAt || 0) < 24 * 60 * 60 * 1000) {
+      cachedData = saved.data;
+      renderOttawaWeather(cachedData, 'CACHED CONDITIONS');
+    }
+  } catch (_) { /* Storage can be unavailable in private browsing. */ }
+
+  if (status) status.textContent = cachedData ? 'CACHE / REFRESHING' : 'FETCHING LIVE DATA';
   if (button) button.disabled = true;
   try {
-    const response = await fetch(OTTAWA_WEATHER_API, { cache: "no-store", headers: { Accept: "application/json" } });
+    const response = await fetch(OTTAWA_WEATHER_API, { cache: 'no-store', headers: { Accept: 'application/json' } });
     if (!response.ok) throw new Error(`Weather feed returned HTTP ${response.status}`);
     const data = await response.json();
-    if (!data.current || !data.daily || !data.hourly) throw new Error("Weather feed returned incomplete data");
-    renderOttawaWeather(data);
+    if (!data.current || !data.daily || !data.hourly) throw new Error('Weather feed returned incomplete data');
+    try { localStorage.setItem(OTTAWA_WEATHER_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), data })); } catch (_) { /* Keep live weather working if storage is full. */ }
+    renderOttawaWeather(data, 'LIVE CONDITIONS');
   } catch (error) {
-    if (status) status.textContent = "SOURCE UNAVAILABLE";
-    setWeatherText("weatherCondition", "Live weather is temporarily unavailable");
-    setWeatherText("weatherUpdated", "Check the full Ottawa forecast on MSN Weather.");
-    const hourly = $("#weatherHourlyList");
-    const daily = $("#weatherDailyList");
-    if (hourly) hourly.textContent = "Hourly forecast unavailable.";
-    if (daily) daily.textContent = "Daily forecast unavailable.";
-    console.warn("Ottawa weather could not be refreshed:", error);
+    if (cachedData) {
+      if (status) status.textContent = 'OFFLINE / CACHED';
+      setWeatherText('weatherUpdated', 'SHOWING LAST SAVED OTTAWA FORECAST');
+    } else {
+      if (status) status.textContent = 'SOURCE UNAVAILABLE';
+      setWeatherText('weatherCondition', 'Live weather is temporarily unavailable');
+      setWeatherText('weatherUpdated', 'Check the full Ottawa forecast on MSN Weather.');
+      const hourly = $('#weatherHourlyList');
+      const daily = $('#weatherDailyList');
+      if (hourly) hourly.textContent = 'Hourly forecast unavailable.';
+      if (daily) daily.textContent = 'Daily forecast unavailable.';
+    }
+    console.warn('Ottawa weather could not be refreshed:', error);
   } finally {
     if (button) button.disabled = false;
   }
@@ -296,6 +344,16 @@ if ($("#ottawaWeatherCard")) {
   loadOttawaWeather();
   $("#refreshOttawaWeather")?.addEventListener("click", loadOttawaWeather);
   window.setInterval(loadOttawaWeather, 15 * 60 * 1000);
+}
+
+/* Local app-shell cache + offline weather memory. */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('./sw.js', { scope: './' })
+    .then(() => { const badge = $('#cacheStatus'); if (badge) badge.textContent = 'ENABLED'; })
+    .catch((error) => { const badge = $('#cacheStatus'); if (badge) badge.textContent = 'BROWSER'; console.warn('LILAX cache worker unavailable:', error); });
+} else {
+  const badge = $('#cacheStatus');
+  if (badge) badge.textContent = 'BROWSER';
 }
 
 /* Background soundtrack — attempt autoplay immediately, then unlock on the first gesture if blocked. */

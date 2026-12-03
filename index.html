@@ -1,157 +1,150 @@
-<!doctype html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080811">
-  <meta name="description" content="LILAX Labs — live Ottawa weather, internet performance, Windows resources, Apple firmware, and phone-number analysis.">
-  <title>LILAX Labs — Cinematic Digital District</title>
-  <link rel="icon" href="assets/lilax-mark.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=14">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.17/bundle/libphonenumber-max.js" crossorigin="anonymous"></script>
+<!DOCTYPE html>
 
-  <script defer src="config.js"></script>
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#080811" name="theme-color"/>
+<meta content="LILAX Labs — a cinematic, performance-first digital workspace with live Ottawa weather, internet tools, Windows resources and Apple firmware." name="description"/>
+<title>LILAX Labs — Signal, Weather &amp; Digital Tools</title>
+<link href="assets/lilax-mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="style.css?v=15" rel="stylesheet"/>
+<link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
+<script crossorigin="anonymous" defer="" src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.17/bundle/libphonenumber-max.js"></script>
+<script defer="" src="config.js"></script>
 </head>
 <body>
-  <div class="site-backdrop" aria-hidden="true"></div>
-  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
-  <div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="Loading LILAX Labs">
-    <div class="loader-grid" aria-hidden="true"></div>
-    <div class="loader-orbit orbit-one" aria-hidden="true"></div><div class="loader-orbit orbit-two" aria-hidden="true"></div>
-    <div class="loader-core"><img src="assets/lilax-mark.svg" alt=""><span class="loader-wordmark">LILAX</span><small>DIGITAL DISTRICT / 01</small></div>
-    <div class="loader-status"><span>INITIALISING DISTRICT</span><b id="loaderProgress">0%</b></div>
-    <div class="loader-rail"><i id="loaderProgressBar"></i></div>
-    <p>SCROLL TO ENTER <span>↓</span></p>
-  </div>
-
-  <header class="nav-wrap">
-    <nav class="nav" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="LILAX Labs home">
-        <img src="assets/lilax-mark.svg" alt="" class="brand-mark">
-        <span><strong>LILAX</strong><small>回路 / LABS</small></span>
-      </a>
-      <div class="nav-links">
-        <a href="#home">00 / Arrival</a>
-        <a href="#products">01 / Products</a>
-        <a href="#tools" class="nav-tool-link">02 / Toolkit <span class="nav-new">05</span></a>
-        <a href="#downloads">03 / Downloads</a>
-        <a href="#about">04 / About</a>
-      </div>
-      <div class="nav-system"><i></i><span>ALL SYSTEMS ONLINE</span></div>
-      <a class="nav-cta" href="#tools">Enter district <span>↗</span></a>
-    </nav>
-  </header>
+<div aria-hidden="true" class="site-backdrop"></div>
+<div aria-hidden="true" class="snow-layer" id="snowLayer"></div>
+<div aria-label="Loading LILAX Labs" aria-live="polite" class="site-loader" id="siteLoader" role="status">
+<div aria-hidden="true" class="loader-grid"></div>
+<div aria-hidden="true" class="loader-orbit orbit-one"></div><div aria-hidden="true" class="loader-orbit orbit-two"></div>
+<div class="loader-core"><img alt="" src="assets/lilax-mark.svg"/><span class="loader-wordmark">LILAX</span><small>DIGITAL DISTRICT / 01</small></div>
+<div class="loader-status"><span>INITIALISING DISTRICT</span><b id="loaderProgress">0%</b></div>
+<div class="loader-rail"><i id="loaderProgressBar"></i></div>
+<p>SCROLL TO ENTER <span>↓</span></p>
+</div>
+<header class="nav-wrap">
+<nav aria-label="Main navigation" class="nav">
+<a aria-label="LILAX Labs home" class="brand" href="#home">
+<img alt="" class="brand-mark" src="assets/lilax-mark.svg"/>
+<span><strong>LILAX</strong><small>回路 / LABS</small></span>
+</a>
+<div class="nav-links">
+<a href="#home">00 / Arrival</a>
+<a href="#products">01 / Products</a>
+<a class="nav-tool-link" href="#tools">02 / Toolkit <span class="nav-new">05</span></a>
+<a href="#downloads">03 / Downloads</a>
+<a href="#about">04 / About</a>
+</div>
+<div class="nav-system"><i></i><span>ALL SYSTEMS ONLINE</span></div>
+<a class="nav-cta" href="#tools">Enter district <span>↗</span></a>
+</nav>
+</header>
 <main>
-    <section id="home" class="arrival-screen" aria-labelledby="arrivalTitle">
-      <div class="arrival-background" aria-hidden="true"></div>
-      <div class="arrival-inner">
-        <div class="arrival-topline"><span>00 — ARRIVAL <b>/</b> DIGITAL DISTRICT</span><span><i></i> LIVE SYSTEMS <b class="topline-divider">·</b> <strong id="districtClock">--:--:--</strong></span></div>
-        <div class="arrival-layout">
-          <div class="arrival-copy reveal">
-            <div class="eyebrow"><span class="pulse"></span> A DIGITAL WORKSPACE / LILAX LABS</div>
-            <h1 id="arrivalTitle">A signal that<br><em>never sleeps.</em></h1>
-            <p class="hero-text">Network intelligence, internet performance, Windows resources, Apple firmware and number analysis — connected in one carefully built digital district.</p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#tools">Enter the toolkit <span>↓</span></a>
-              <a class="btn btn-ghost" href="#products">Explore products <span>↗</span></a>
-            </div>
-            <div class="arrival-scroll"><span class="scroll-cue-line"></span><span>SCROLL TO EXPLORE</span><b>↓</b></div>
-          </div>
-          <div class="arrival-side reveal delay">
-            <div class="district-clock-card"><div class="district-card-label"><span>LOCAL SYSTEM TIME</span><i></i></div><strong id="districtClockLarge">--:--</strong><span class="district-weather">AFTER DARK <b>·</b> SIGNAL CLEAR</span><div class="clock-card-line"></div><div class="clock-card-bottom"><span>DISTRICT 01</span><span>LATENCY / READY</span></div></div>
-            <div class="weather-card" id="ottawaWeatherCard" aria-label="Live weather in Ottawa, Ontario">
-              <div class="weather-card-top">
-                <div class="weather-card-title">
-                  <span class="weather-kicker">LIVE WEATHER / CANADA</span>
-                  <strong>Ottawa <small>Ontario, Canada</small></strong>
-                </div>
-                <div class="weather-live-control">
-                  <span class="weather-live-indicator"><i></i><b id="weatherStatus">FETCHING LIVE DATA</b></span>
-                  <button class="weather-refresh" id="refreshOttawaWeather" type="button" aria-label="Refresh Ottawa weather" title="Refresh weather">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg>
-                  </button>
-                </div>
-              </div>
-              <div class="weather-current-row">
-                <div class="weather-current-icon" id="weatherCurrentIcon" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M20 43h27a10 10 0 0 0 0-20 15 15 0 0 0-28-2 11 11 0 0 0 1 22Z"/></svg></div>
-                <div class="weather-current-copy">
-                  <div class="weather-temperature" id="weatherTemperature">--°</div>
-                  <strong id="weatherCondition">Loading current conditions…</strong>
-                  <span id="weatherFeelsLike">Feels like —</span>
-                </div>
-                <div class="weather-today-range"><small>TODAY</small><b id="weatherHighLow">H —° / L —°</b></div>
-              </div>
-              <div class="weather-stat-grid">
-                <div><span>HUMIDITY</span><b id="weatherHumidity">—</b></div>
-                <div><span>WIND</span><b id="weatherWind">—</b></div>
-                <div><span>GUSTS</span><b id="weatherGusts">—</b></div>
-                <div><span>PRECIPITATION</span><b id="weatherPrecipitation">—</b></div>
-                <div><span>RAIN</span><b id="weatherRain">—</b></div>
-                <div><span>SHOWERS</span><b id="weatherShowers">—</b></div>
-                <div><span>SNOWFALL</span><b id="weatherSnowfall">—</b></div>
-                <div><span>VISIBILITY</span><b id="weatherVisibility">—</b></div>
-                <div><span>CLOUD COVER</span><b id="weatherCloudCover">—</b></div>
-                <div><span>PRESSURE</span><b id="weatherPressure">—</b></div>
-                <div><span>DEW POINT</span><b id="weatherDewPoint">—</b></div>
-                <div><span>UV INDEX</span><b id="weatherUvIndex">—</b></div>
-              </div>
-              <div class="weather-section-block">
-                <div class="weather-section-heading"><span>HOURLY FORECAST</span><small>NEXT 6 HOURS</small></div>
-                <div class="weather-hourly-list" id="weatherHourlyList"><span class="weather-loading-line">Preparing hourly forecast…</span></div>
-              </div>
-              <div class="weather-section-block">
-                <div class="weather-section-heading"><span>7-DAY FORECAST</span><small>LOCAL TIME / OTTAWA</small></div>
-                <div class="weather-daily-list" id="weatherDailyList"><span class="weather-loading-line">Preparing daily forecast…</span></div>
-              </div>
-              <div class="weather-sun-row">
-                <div><span>SUNRISE</span><b id="weatherSunrise">—</b></div>
-                <div><span>SUNSET</span><b id="weatherSunset">—</b></div>
-                <div><span>WIND DIRECTION</span><b id="weatherWindDirection">—</b></div>
-              </div>
-              <div class="weather-card-footer">
-                <span id="weatherUpdated">Waiting for live weather…</span>
-                <a href="https://www.msn.com/en-ph/weather/forecast/in-Ottawa,Ontario?loc=eyJsIjoiT3R0YXdhIiwiciI6Ik9udGFyaW8iLCJyMiI6Ik90dGF3YSIsImMiOiJDYW5hZGEiLCJpIjoiQ0EiLCJ0IjoxMDIsImciOiJlbi1waCIsIngiOiItNzUuNjkyNCIsInkiOiI0NS40MjA0In0%3D&weadegreetype=C" target="_blank" rel="noopener noreferrer">FULL FORECAST ON MSN <b>↗</b></a>
-              </div>
-              <div class="weather-attribution">Live weather feed: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · <a href="https://www.msn.com/en-ph/weather/forecast/in-Ottawa,Ontario?loc=eyJsIjoiT3R0YXdhIiwiciI6Ik9udGFyaW8iLCJyMiI6Ik90dGF3YSIsImMiOiJDYW5hZGEiLCJpIjoiQ0EiLCJ0IjoxMDIsImciOiJlbi1waCIsIngiOiItNzUuNjkyNCIsInkiOiI0NS40MjA0In0%3D&weadegreetype=C" target="_blank" rel="noopener noreferrer">MSN Weather</a></div>
-            </div>
-            <div class="music-player" id="backgroundMusicPlayer">
-              <audio id="lilaxBackgroundMusic" src="assets/lilax-weather-track.mp3" preload="auto" autoplay loop playsinline></audio>
-              <div class="music-player-top">
-                <div class="music-record" aria-hidden="true"><span></span></div>
-                <div class="music-track-copy">
-                  <small>BACKGROUND PLAYBACK</small>
-                  <strong>Базовый минимум</strong>
-                  <span>SABI × MIA BOYKA</span>
-                </div>
-                <div class="music-visualizer" id="musicVisualizer" aria-label="Audio visualizer" role="img">
-                  <i></i><i></i><i></i><i></i><i></i>
-                </div>
-              </div>
-              <div class="music-player-controls">
-                <button class="music-play-button" id="musicPlayPause" type="button" aria-label="Play background music" title="Play">
-                  <svg id="musicPlayIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
-                </button>
-                <span class="music-time" id="musicCurrentTime">00:00</span>
-                <input class="music-seek" id="musicSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek song position">
-                <span class="music-time" id="musicDuration">02:15</span>
-                <button class="music-volume-button" id="musicMute" type="button" aria-label="Mute background music" title="Mute">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"/></svg>
-                </button>
-              </div>
-              <div class="music-player-foot"><span id="musicPlaybackStatus">AUTO-STARTING SOUNDTRACK…</span><span>LOOP <i></i></span></div>
-            </div>
-          </div>
-        </div>
-        <div class="arrival-footer"><span>BUILT FOR EVERY CONNECTION</span><span>COORDINATES / DIGITAL</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
-      </div>
-    </section>
-    <section id="products" class="section products-section">
-      <div class="story-heading reveal"><div class="section-index">01 <span>—</span> PRODUCT ARCHIVE</div><div class="section-heading-grid"><h2>Built for the<br><em>next connection.</em></h2><p>Focused software and experiments from the LILAX Labs workspace. Each release is designed to do one thing well, without getting in your way.</p></div></div>
-      <div class="product-grid">
+<section aria-labelledby="arrivalTitle" class="arrival-screen" id="home">
+<div aria-hidden="true" class="arrival-background"></div>
+<div class="arrival-inner">
+<div class="arrival-topline"><span>00 — ARRIVAL <b>/</b> DIGITAL DISTRICT</span><span><i></i> LIVE SYSTEMS <b class="topline-divider">·</b> <strong id="districtClock">--:--:--</strong></span></div>
+<div class="arrival-layout">
+<div class="arrival-copy reveal">
+<div class="eyebrow"><span class="pulse"></span> A DIGITAL WORKSPACE / LILAX LABS</div>
+<h1 id="arrivalTitle">A signal that<br/><em>never sleeps.</em></h1>
+<p class="hero-text">Network intelligence, internet performance, Windows resources, Apple firmware and number analysis — connected in one carefully built digital district.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#tools">Enter the toolkit <span>↓</span></a>
+<a class="btn btn-ghost" href="#products">Explore products <span>↗</span></a>
+</div>
+<div class="arrival-scroll"><span class="scroll-cue-line"></span><span>SCROLL TO EXPLORE</span><b>↓</b></div>
+</div>
+<div class="arrival-side reveal delay">
+<div class="district-clock-card"><div class="district-card-label"><span>LOCAL SYSTEM TIME</span><i></i></div><strong id="districtClockLarge">--:--</strong><span class="district-weather">AFTER DARK <b>·</b> SIGNAL CLEAR</span><div class="clock-card-line"></div><div class="clock-card-bottom"><span>DISTRICT 01</span><span>LATENCY / READY</span></div></div>
+<div class="music-player" id="backgroundMusicPlayer">
+<audio autoplay="" id="lilaxBackgroundMusic" loop="" playsinline="" preload="auto" src="assets/lilax-weather-track.mp3"></audio>
+<div class="music-player-top">
+<div aria-hidden="true" class="music-record"><span></span></div>
+<div class="music-track-copy">
+<small>BACKGROUND PLAYBACK</small>
+<strong>Базовый минимум</strong>
+<span>SABI × MIA BOYKA</span>
+</div>
+<div aria-label="Audio visualizer" class="music-visualizer" id="musicVisualizer" role="img">
+<i></i><i></i><i></i><i></i><i></i>
+</div>
+</div>
+<div class="music-player-controls">
+<button aria-label="Play background music" class="music-play-button" id="musicPlayPause" title="Play" type="button">
+<svg aria-hidden="true" id="musicPlayIcon" viewbox="0 0 24 24"><path d="m8 5 11 7-11 7z"></path></svg>
+</button>
+<span class="music-time" id="musicCurrentTime">00:00</span>
+<input aria-label="Seek song position" class="music-seek" id="musicSeek" max="100" min="0" step="0.1" type="range" value="0"/>
+<span class="music-time" id="musicDuration">02:15</span>
+<button aria-label="Mute background music" class="music-volume-button" id="musicMute" title="Mute" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"></path><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"></path></svg>
+</button>
+</div>
+<div class="music-player-foot"><span id="musicPlaybackStatus">AUTO-STARTING SOUNDTRACK…</span><span>LOOP <i></i></span></div>
+</div>
+</div>
+<div aria-label="Live weather in Ottawa, Ontario" class="weather-card weather-card-horizontal reveal" data-weather="cloud" id="ottawaWeatherCard">
+<div class="weather-card-top">
+<div class="weather-card-title">
+<span class="weather-kicker">LIVE WEATHER / CANADA</span>
+<strong>Ottawa <small>Ontario, Canada</small></strong>
+</div>
+<div class="weather-live-control">
+<span class="weather-live-indicator"><i></i><b id="weatherStatus">FETCHING LIVE DATA</b></span>
+<button aria-label="Refresh Ottawa weather" class="weather-refresh" id="refreshOttawaWeather" title="Refresh weather" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"></path><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"></path></svg>
+</button>
+</div>
+</div><div class="weather-dashboard-grid"><div class="weather-primary"><div class="weather-current-row">
+<div aria-hidden="true" class="weather-current-icon" id="weatherCurrentIcon"><svg viewbox="0 0 64 64"><path d="M20 43h27a10 10 0 0 0 0-20 15 15 0 0 0-28-2 11 11 0 0 0 1 22Z"></path></svg></div>
+<div class="weather-current-copy">
+<div class="weather-temperature" id="weatherTemperature">--°</div>
+<strong id="weatherCondition">Loading current conditions…</strong>
+<span id="weatherFeelsLike">Feels like —</span>
+</div>
+<div class="weather-today-range"><small>TODAY</small><b id="weatherHighLow">H —° / L —°</b></div>
+</div><div class="weather-sun-row">
+<div><span>SUNRISE</span><b id="weatherSunrise">—</b></div>
+<div><span>SUNSET</span><b id="weatherSunset">—</b></div>
+<div><span>WIND DIRECTION</span><b id="weatherWindDirection">—</b></div>
+</div></div><div class="weather-metrics"><div class="weather-stat-grid">
+<div><span>HUMIDITY</span><b id="weatherHumidity">—</b></div>
+<div><span>WIND</span><b id="weatherWind">—</b></div>
+<div><span>GUSTS</span><b id="weatherGusts">—</b></div>
+<div><span>PRECIPITATION</span><b id="weatherPrecipitation">—</b></div>
+<div><span>RAIN</span><b id="weatherRain">—</b></div>
+<div><span>SHOWERS</span><b id="weatherShowers">—</b></div>
+<div><span>SNOWFALL</span><b id="weatherSnowfall">—</b></div>
+<div><span>VISIBILITY</span><b id="weatherVisibility">—</b></div>
+<div><span>CLOUD COVER</span><b id="weatherCloudCover">—</b></div>
+<div><span>PRESSURE</span><b id="weatherPressure">—</b></div>
+<div><span>DEW POINT</span><b id="weatherDewPoint">—</b></div>
+<div><span>UV INDEX</span><b id="weatherUvIndex">—</b></div>
+</div></div><div class="weather-forecasts"><div class="weather-section-block">
+<div class="weather-section-heading"><span>HOURLY FORECAST</span><small>NEXT 6 HOURS</small></div>
+<div class="weather-hourly-list" id="weatherHourlyList"><span class="weather-loading-line">Preparing hourly forecast…</span></div>
+</div><div class="weather-section-block">
+<div class="weather-section-heading"><span>7-DAY FORECAST</span><small>LOCAL TIME / OTTAWA</small></div>
+<div class="weather-daily-list" id="weatherDailyList"><span class="weather-loading-line">Preparing daily forecast…</span></div>
+</div></div></div>
+<div class="weather-card-footer">
+<span id="weatherUpdated">Waiting for live weather…</span>
+<a href="https://www.msn.com/en-ph/weather/forecast/in-Ottawa,Ontario?loc=eyJsIjoiT3R0YXdhIiwiciI6Ik9udGFyaW8iLCJyMiI6Ik90dGF3YSIsImMiOiJDYW5hZGEiLCJpIjoiQ0EiLCJ0IjoxMDIsImciOiJlbi1waCIsIngiOiItNzUuNjkyNCIsInkiOiI0NS40MjA0In0%3D&amp;weadegreetype=C" rel="noopener noreferrer" target="_blank">FULL FORECAST ON MSN <b>↗</b></a>
+</div>
+<div class="weather-attribution">Live weather feed: <a href="https://open-meteo.com/" rel="noopener noreferrer" target="_blank">Open-Meteo</a> · <a href="https://www.msn.com/en-ph/weather/forecast/in-Ottawa,Ontario?loc=eyJsIjoiT3R0YXdhIiwiciI6Ik9udGFyaW8iLCJyMiI6Ik90dGF3YSIsImMiOiJDYW5hZGEiLCJpIjoiQ0EiLCJ0IjoxMDIsImciOiJlbi1waCIsIngiOiItNzUuNjkyNCIsInkiOiI0NS40MjA0In0%3D&amp;weadegreetype=C" rel="noopener noreferrer" target="_blank">MSN Weather</a></div>
+</div></div>
+<div class="arrival-footer"><span>BUILT FOR EVERY CONNECTION</span><span>COORDINATES / DIGITAL</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
+</div>
+</section>
+<section class="section products-section" id="products">
+<div class="story-heading reveal"><div class="section-index">01 <span>—</span> PRODUCT ARCHIVE</div><div class="section-heading-grid"><h2>Built for the<br/><em>next connection.</em></h2><p>Focused software and experiments from the LILAX Labs workspace. Each release is designed to do one thing well, without getting in your way.</p></div></div>
+<div class="product-grid">
 <article class="software-card featured reveal">
 <div class="card-top"><span class="availability live"><i></i> AVAILABLE</span><span class="version">v4.6.7</span></div>
 <div class="software-icon"><img alt="" src="assets/lilax-mark.svg"/></div>
@@ -160,42 +153,39 @@
 <div class="card-meta"><span>WINDOWS</span><span>SECURE</span><span>NATIVE</span></div>
 <div class="download-row"><span class="download-count"><b>v4.6.7</b> current release</span><a class="small-btn" href="https://github.com/noname404-code3/LiLaX_VPN/releases/download/lilax-final/LILAX_v4.6.7_Setup.exe" rel="noopener" target="_blank">Download <span>↓</span></a></div>
 </article>
-
 </div>
-    </section>
-
-    <section id="tools" class="section toolkit-section">
-      <div class="story-heading reveal"><div class="section-index">02 <span>—</span> THE CONTROL ROOM</div><div class="section-heading-grid"><h2>Five instruments.<br><em>One signal.</em></h2><p>Choose a tool to open its workspace. Each instrument has a clear purpose, live status and a focused control surface.</p></div></div>
-      <div class="tool-directory">
-        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="ip"><span class="directory-top"><b>01 / NETWORK IDENTITY</b><i>↗</i></span><span class="directory-visual visual-ip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg></span><strong>IP &amp; Privacy</strong><small>Public IP, country, ISP, browser and privacy signals.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
-        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="speed"><span class="directory-top"><b>02 / PERFORMANCE</b><i>↗</i></span><span class="directory-visual visual-speed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 13 4-4"/><circle cx="12" cy="13" r="1.4"/></svg></span><strong>Speed Test</strong><small>Live download, upload, ping and jitter measurement.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
-        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="downloads"><span class="directory-top"><b>03 / SOFTWARE SOURCES</b><i>↗</i></span><span class="directory-visual visual-windows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5 10.8 3v8H3v-6.5ZM12.3 2.7 21 1v10h-8.7V2.7ZM3 12.5h7.8v8L3 19v-6.5ZM12.3 12.5H21v10l-8.7-1.7v-8.3Z"/></svg></span><strong>Windows &amp; Office</strong><small>Current Windows ISO and Microsoft Office resources.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
-        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="ios"><span class="directory-top"><b>04 / APPLE FIRMWARE</b><i>↗</i></span><span class="directory-visual visual-apple"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10 5h4M10.5 18.5h3"/></svg></span><strong>Apple Firmware</strong><small>Search Apple devices, builds, signing status and downloads.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
-        <a class="directory-card reveal" href="#tool-workspace" data-launch-tool="unknown"><span class="directory-top"><b>05 / NUMBER ANALYSIS</b><i>↗</i></span><span class="directory-visual visual-unknown"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/></svg></span><strong>Unknown Finder</strong><small>International number validation and available network details.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
-      </div>
-    </section>
-
-    <section id="tool-workspace" class="workspace-section">
-      <div class="section workspace-inner">
-        <div class="workspace-head reveal"><div><div class="section-index">02.1 <span>—</span> LIVE WORKSPACE</div><h2>Inside the <em>district.</em></h2></div><p>Select an instrument from the directory or use the station list to switch tools. The workspace stays in this page.</p></div>
-        <div class="tools-shell reveal">
-          <aside class="tools-sidebar" role="tablist" aria-label="Choose a tool">
-            <div class="sidebar-heading"><span class="sidebar-label">DISTRICT DIRECTORY</span><span class="sidebar-count">05 / 05</span></div>
-            <button class="tool-tab active" id="tab-ip" role="tab" aria-selected="true" aria-controls="panel-ip" data-tool="ip"><span class="tool-tab-index">01</span><span class="tool-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg></span><span class="tool-tab-copy"><b>IP &amp; Privacy</b><small>Connection identity</small></span><span class="tab-arrow">↗</span></button>
-            <button class="tool-tab" id="tab-speed" role="tab" aria-selected="false" aria-controls="panel-speed" data-tool="speed"><span class="tool-tab-index">02</span><span class="tool-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 13 4-4"/><circle cx="12" cy="13" r="1.4"/></svg></span><span class="tool-tab-copy"><b>Speed Test</b><small>Ping · jitter · throughput</small></span><span class="tab-arrow">↗</span></button>
-            <button class="tool-tab" id="tab-downloads" role="tab" aria-selected="false" aria-controls="panel-downloads" data-tool="downloads"><span class="tool-tab-index">03</span><span class="tool-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5 10.8 3v8H3v-6.5ZM12.3 2.7 21 1v10h-8.7V2.7ZM3 12.5h7.8v8L3 19v-6.5ZM12.3 12.5H21v10l-8.7-1.7v-8.3Z"/></svg></span><span class="tool-tab-copy"><b>Windows &amp; Office</b><small>ISO &amp; Office catalog</small></span><span class="tab-arrow">↗</span></button>
-            <button class="tool-tab" id="tab-ios" role="tab" aria-selected="false" aria-controls="panel-ios" data-tool="ios"><span class="tool-tab-index">04</span><span class="tool-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10 5h4M10.5 18.5h3"/></svg></span><span class="tool-tab-copy"><b>Apple Firmware</b><small>iOS · iPadOS · macOS</small></span><span class="tab-arrow">↗</span></button>
-            <button class="tool-tab" id="tab-unknown" role="tab" aria-selected="false" aria-controls="panel-unknown" data-tool="unknown"><span class="tool-tab-index">05</span><span class="tool-tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/></svg></span><span class="tool-tab-copy"><b>Unknown Finder</b><small>Number validation</small></span><span class="tab-arrow">↗</span></button>
-            <div class="sidebar-note"><span class="pulse"></span><span>FIVE SYSTEMS / READY</span></div>
-          </aside>
-          <div class="tools-content">
-            <section aria-labelledby="tab-ip" class="tool-panel active" id="panel-ip" role="tabpanel">
+</section>
+<section class="section toolkit-section" id="tools">
+<div class="story-heading reveal"><div class="section-index">02 <span>—</span> THE CONTROL ROOM</div><div class="section-heading-grid"><h2>Five instruments.<br/><em>One signal.</em></h2><p>Choose a tool to open its workspace. Each instrument has a clear purpose, live status and a focused control surface.</p></div></div>
+<div class="tool-directory">
+<a class="directory-card reveal" data-launch-tool="ip" href="#tool-workspace"><span class="directory-top"><b>01 / NETWORK IDENTITY</b><i>↗</i></span><span class="directory-visual visual-ip"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6l8-3Z"></path><path d="m8.5 12 2.2 2.2 4.8-4.8"></path></svg></span><strong>IP &amp; Privacy</strong><small>Public IP, country, ISP, browser and privacy signals.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
+<a class="directory-card reveal" data-launch-tool="speed" href="#tool-workspace"><span class="directory-top"><b>02 / PERFORMANCE</b><i>↗</i></span><span class="directory-visual visual-speed"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"></path><path d="m12 13 4-4"></path><circle cx="12" cy="13" r="1.4"></circle></svg></span><strong>Speed Test</strong><small>Live download, upload, ping and jitter measurement.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
+<a class="directory-card reveal" data-launch-tool="downloads" href="#tool-workspace"><span class="directory-top"><b>03 / SOFTWARE SOURCES</b><i>↗</i></span><span class="directory-visual visual-windows"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 4.5 10.8 3v8H3v-6.5ZM12.3 2.7 21 1v10h-8.7V2.7ZM3 12.5h7.8v8L3 19v-6.5ZM12.3 12.5H21v10l-8.7-1.7v-8.3Z"></path></svg></span><strong>Windows &amp; Office</strong><small>Current Windows ISO and Microsoft Office resources.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
+<a class="directory-card reveal" data-launch-tool="ios" href="#tool-workspace"><span class="directory-top"><b>04 / APPLE FIRMWARE</b><i>↗</i></span><span class="directory-visual visual-apple"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="19" rx="2.2" width="12" x="6" y="2.5"></rect><path d="M10 5h4M10.5 18.5h3"></path></svg></span><strong>Apple Firmware</strong><small>Search Apple devices, builds, signing status and downloads.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
+<a class="directory-card reveal" data-launch-tool="unknown" href="#tool-workspace"><span class="directory-top"><b>05 / NUMBER ANALYSIS</b><i>↗</i></span><span class="directory-visual visual-unknown"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"></path></svg></span><strong>Unknown Finder</strong><small>International number validation and available network details.</small><span class="directory-open">OPEN INSTRUMENT <b>↗</b></span></a>
+</div>
+</section>
+<section class="workspace-section" id="tool-workspace">
+<div class="section workspace-inner">
+<div class="workspace-head reveal"><div><div class="section-index">02.1 <span>—</span> LIVE WORKSPACE</div><h2>Inside the <em>district.</em></h2></div><p>Select an instrument from the directory or use the station list to switch tools. The workspace stays in this page.</p></div>
+<div class="tools-shell reveal">
+<aside aria-label="Choose a tool" class="tools-sidebar" role="tablist">
+<div class="sidebar-heading"><span class="sidebar-label">DISTRICT DIRECTORY</span><span class="sidebar-count">05 / 05</span></div>
+<button aria-controls="panel-ip" aria-selected="true" class="tool-tab active" data-tool="ip" id="tab-ip" role="tab"><span class="tool-tab-index">01</span><span class="tool-tab-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6l8-3Z"></path><path d="m8.5 12 2.2 2.2 4.8-4.8"></path></svg></span><span class="tool-tab-copy"><b>IP &amp; Privacy</b><small>Connection identity</small></span><span class="tab-arrow">↗</span></button>
+<button aria-controls="panel-speed" aria-selected="false" class="tool-tab" data-tool="speed" id="tab-speed" role="tab"><span class="tool-tab-index">02</span><span class="tool-tab-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"></path><path d="m12 13 4-4"></path><circle cx="12" cy="13" r="1.4"></circle></svg></span><span class="tool-tab-copy"><b>Speed Test</b><small>Ping · jitter · throughput</small></span><span class="tab-arrow">↗</span></button>
+<button aria-controls="panel-downloads" aria-selected="false" class="tool-tab" data-tool="downloads" id="tab-downloads" role="tab"><span class="tool-tab-index">03</span><span class="tool-tab-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 4.5 10.8 3v8H3v-6.5ZM12.3 2.7 21 1v10h-8.7V2.7ZM3 12.5h7.8v8L3 19v-6.5ZM12.3 12.5H21v10l-8.7-1.7v-8.3Z"></path></svg></span><span class="tool-tab-copy"><b>Windows &amp; Office</b><small>ISO &amp; Office catalog</small></span><span class="tab-arrow">↗</span></button>
+<button aria-controls="panel-ios" aria-selected="false" class="tool-tab" data-tool="ios" id="tab-ios" role="tab"><span class="tool-tab-index">04</span><span class="tool-tab-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="19" rx="2.2" width="12" x="6" y="2.5"></rect><path d="M10 5h4M10.5 18.5h3"></path></svg></span><span class="tool-tab-copy"><b>Apple Firmware</b><small>iOS · iPadOS · macOS</small></span><span class="tab-arrow">↗</span></button>
+<button aria-controls="panel-unknown" aria-selected="false" class="tool-tab" data-tool="unknown" id="tab-unknown" role="tab"><span class="tool-tab-index">05</span><span class="tool-tab-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"></path></svg></span><span class="tool-tab-copy"><b>Unknown Finder</b><small>Number validation</small></span><span class="tab-arrow">↗</span></button>
+<div class="sidebar-note"><span class="pulse"></span><span>FIVE SYSTEMS / READY</span></div>
+</aside>
+<div class="tools-content">
+<section aria-labelledby="tab-ip" class="tool-panel active" id="panel-ip" role="tabpanel">
 <div class="panel-heading">
 <div><span class="kicker">NETWORK IDENTITY</span><h3>IP &amp; Privacy check</h3><p>See the public network information and browser signals visible to websites.</p></div>
-<button class="outline-btn" id="refreshIp" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg> Refresh data</button>
+<button class="outline-btn" id="refreshIp" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"></path><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"></path></svg> Refresh data</button>
 </div>
 <div class="ip-summary">
-<div class="ip-address-block"><span class="mini-label">YOUR PUBLIC IP ADDRESS</span><div class="ip-address-line"><strong id="publicIp">Loading…</strong><button aria-label="Copy public IP" class="copy-btn" id="copyIp" title="Copy IP" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div><div class="ip-location" id="ipLocation">Fetching network location…</div></div>
+<div class="ip-address-block"><span class="mini-label">YOUR PUBLIC IP ADDRESS</span><div class="ip-address-line"><strong id="publicIp">Loading…</strong><button aria-label="Copy public IP" class="copy-btn" id="copyIp" title="Copy IP" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button></div><div class="ip-location" id="ipLocation">Fetching network location…</div></div>
 <div aria-live="polite" class="ip-country" id="ipCountry">
 <span aria-hidden="true" class="ip-flag" id="ipFlag">🌍</span>
 <span class="ip-country-copy"><strong id="ipCountryName">Detecting country…</strong><small>DETECTED IP COUNTRY</small></span>
@@ -252,22 +242,22 @@
 <div class="dial-readout"><span id="speedMainValue">—</span><small id="speedMainUnit">Mbps</small></div>
 <span class="dial-caption" id="speedPhase">PRESS START TO TEST</span>
 </div>
-<button class="speed-start" id="startSpeedTest" type="button"><svg class="start-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg><span>Start test</span></button>
+<button class="speed-start" id="startSpeedTest" type="button"><svg aria-hidden="true" class="start-icon-svg" viewbox="0 0 24 24"><path d="m8 5 11 7-11 7z"></path></svg><span>Start test</span></button>
 <div class="speed-progress"><span id="speedProgress"></span></div>
 <p class="speed-status" id="speedStatus">Ready. Close other downloads for a more accurate result.</p>
 </div>
 <div class="speed-results">
-<div class="speed-result"><span class="result-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><small>PING</small><b id="pingResult">— <em>ms</em></b><span>Idle latency</span></div>
-<div class="speed-result"><span class="result-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l3 10 4-10 3 10 4-10"/></svg></span><small>JITTER</small><b id="jitterResult">— <em>ms</em></b><span>Latency variation</span></div>
-<div class="speed-result"><span class="result-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 20h16"/></svg></span><small>DOWNLOAD</small><b id="downloadResult">— <em>Mbps</em></b><span>Downlink throughput</span></div>
-<div class="speed-result"><span class="result-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8m-5 5 5-5 5 5M4 4h16"/></svg></span><small>UPLOAD</small><b id="uploadResult">— <em>Mbps</em></b><span>Uplink throughput</span></div>
+<div class="speed-result"><span class="result-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span><small>PING</small><b id="pingResult">— <em>ms</em></b><span>Idle latency</span></div>
+<div class="speed-result"><span class="result-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 7h4l3 10 4-10 3 10 4-10"></path></svg></span><small>JITTER</small><b id="jitterResult">— <em>ms</em></b><span>Latency variation</span></div>
+<div class="speed-result"><span class="result-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 20h16"></path></svg></span><small>DOWNLOAD</small><b id="downloadResult">— <em>Mbps</em></b><span>Downlink throughput</span></div>
+<div class="speed-result"><span class="result-icon"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 21V8m-5 5 5-5 5 5M4 4h16"></path></svg></span><small>UPLOAD</small><b id="uploadResult">— <em>Mbps</em></b><span>Uplink throughput</span></div>
 </div>
 <div class="speed-note"><b>About this test</b><span>Speed is measured between your browser and Cloudflare's nearest test infrastructure. Ping is browser HTTP round-trip time, not an ICMP ping. Results depend on device load, Wi-Fi, routing, and test-server conditions. Each run transfers about 12 MiB down and 5 MiB up.</span></div>
 </section>
 <section aria-labelledby="tab-downloads" class="tool-panel" hidden="" id="panel-downloads" role="tabpanel">
 <div class="panel-heading">
 <div><span class="kicker">UPSTREAM DOWNLOAD CENTER</span><h3>Windows &amp; Office</h3><p>Browse current ISO and installer links sourced from the Massgrave documentation repository.</p></div>
-<button class="outline-btn" id="refreshDownloads" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg> Sync now</button>
+<button class="outline-btn" id="refreshDownloads" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"></path><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"></path></svg> Sync now</button>
 </div>
 <div class="feed-status"><span class="feed-dot" id="feedDot"></span><span id="feedStatus">Connecting to upstream documentation…</span><small id="feedUpdated">—</small></div>
 <div aria-label="Download type" class="resource-tabs" role="tablist">
@@ -313,11 +303,11 @@
 </div>
 <div class="firmware-source-badges"><span>Live metadata · IPSW.info</span><span>IPSW.me reference</span><span>IPSW Beta reference</span><span>Apple CDN files</span></div>
 <div class="firmware-search-card apple-search-card">
-<div class="firmware-search-title"><div class="firmware-search-icon apple-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8.2c-1.9-1.3-5.2-1-6.7 1.4-2 3.1.4 8.9 3.3 10.2 1.1.5 2.1-.2 3.4-.2s2.3.7 3.4.2c2.9-1.3 5.3-7.1 3.3-10.2C17.2 7.2 13.9 6.9 12 8.2Z"/><path d="M12 7.7c-.2-2.1 1-3.8 3.2-4.7M12 7.7c-1.4-1.4-2.9-1.8-4.4-1.5"/></svg></div><div><b>Find Apple firmware</b><small>Search by device name, model or identifier</small></div></div>
+<div class="firmware-search-title"><div aria-hidden="true" class="firmware-search-icon apple-mark"><svg viewbox="0 0 24 24"><path d="M12 8.2c-1.9-1.3-5.2-1-6.7 1.4-2 3.1.4 8.9 3.3 10.2 1.1.5 2.1-.2 3.4-.2s2.3.7 3.4.2c2.9-1.3 5.3-7.1 3.3-10.2C17.2 7.2 13.9 6.9 12 8.2Z"></path><path d="M12 7.7c-.2-2.1 1-3.8 3.2-4.7M12 7.7c-1.4-1.4-2.9-1.8-4.4-1.5"></path></svg></div><div><b>Find Apple firmware</b><small>Search by device name, model or identifier</small></div></div>
 <div class="firmware-search-controls apple-search-controls">
 <label class="firmware-field"><span>APPLE DEVICE FAMILY</span><select id="appleFamily"><option value="">All device families</option><option value="iPhone">iPhone · iOS</option><option value="iPad">iPad · iPadOS</option><option value="Mac">Mac · macOS</option><option value="Watch">Apple Watch · watchOS</option><option value="AppleTV">Apple TV · tvOS</option><option value="AudioAccessory">HomePod</option><option value="iPod">iPod touch · iOS</option><option value="RealityDevice">Apple Vision · visionOS</option></select></label>
 <label class="firmware-field firmware-query-field"><span>DEVICE NAME / MODEL</span><input autocomplete="off" id="appleDeviceQuery" placeholder="e.g. iPhone 17 Pro or iPhone18,1" type="search"/></label>
-<button class="firmware-search-button" id="appleSearchButton" type="button">Find device <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
+<button class="firmware-search-button" id="appleSearchButton" type="button">Find device <svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg></button>
 </div>
 <div aria-live="polite" class="firmware-inline-status" id="appleFirmwareStatus" role="status">Enter at least two characters, or choose a device family to browse its devices.</div>
 <div aria-live="polite" class="firmware-device-results" id="appleDeviceResults"></div>
@@ -379,37 +369,35 @@
 <p class="unknown-result-footnote" id="unknownResultFootnote">Number-plan metadata can identify a valid numbering pattern. It cannot prove that a SIM is active, identify its current owner, or establish spam status.</p>
 </section>
 <div class="unknown-result-grid">
-<div class="unknown-info-card"><span class="unknown-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg></span><b>Real numbering-plan analysis</b><p>Uses libphonenumber metadata derived from Google's phone-number rules to parse, format, and validate global numbering plans. It does not call the number or test whether a SIM is active.</p></div>
-<div class="unknown-info-card"><span class="unknown-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8m-3-3 3 3-3 3M16 15H8m3-3-3 3 3 3"/></svg></span><b>Local-only number analysis</b><p>This static website checks number formatting and numbering-plan metadata in your browser. It does not need a backend or send phone numbers to a remote lookup service.</p></div>
-<div class="unknown-info-card"><span class="unknown-info-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg></span><b>Identity is not inferred</b><p>LILAX does not scrape Truecaller or expose account credentials. Use the official Truecaller handoff for any caller-name or community spam information it makes available.</p></div>
+<div class="unknown-info-card"><span aria-hidden="true" class="unknown-info-icon"><svg viewbox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6l8-3Z"></path><path d="m8.5 12 2.2 2.2 4.8-4.8"></path></svg></span><b>Real numbering-plan analysis</b><p>Uses libphonenumber metadata derived from Google's phone-number rules to parse, format, and validate global numbering plans. It does not call the number or test whether a SIM is active.</p></div>
+<div class="unknown-info-card"><span aria-hidden="true" class="unknown-info-icon"><svg viewbox="0 0 24 24"><rect height="16" rx="3" width="16" x="4" y="4"></rect><path d="M8 9h8m-3-3 3 3-3 3M16 15H8m3-3-3 3 3 3"></path></svg></span><b>Local-only number analysis</b><p>This static website checks number formatting and numbering-plan metadata in your browser. It does not need a backend or send phone numbers to a remote lookup service.</p></div>
+<div class="unknown-info-card"><span aria-hidden="true" class="unknown-info-icon"><svg viewbox="0 0 24 24"><rect height="11" rx="2" width="14" x="5" y="10"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"></path></svg></span><b>Identity is not inferred</b><p>LILAX does not scrape Truecaller or expose account credentials. Use the official Truecaller handoff for any caller-name or community spam information it makes available.</p></div>
 </div>
 <div class="unknown-safety-note"><b>Accuracy and privacy</b><span>A valid number format does not prove a number is currently assigned or active. Mobile-number portability can also make prefix-based carrier guesses inaccurate. This static-only version processes number formatting locally and does not send the number to a remote lookup service. Do not use lookup results to harass, stalk, threaten, or publish personal information.</span></div>
 <div class="unknown-source-row"><span>Local number metadata · libphonenumber-js</span><span class="unknown-source-actions"><a href="https://www.truecaller.com/reverse-phone-number-lookup" rel="noopener noreferrer" target="_blank">Truecaller official lookup ↗</a></span></div>
 </section>
-          </div>
-        </div>
-      </div>
-    </section>
-<section id="downloads" class="section download-section">
-      <div class="section-index reveal">03 <span>—</span> LILAX DOWNLOADS</div>
-      <div class="download-panel reveal">
+</div>
+</div>
+</div>
+</section>
+<section class="section download-section" id="downloads">
+<div class="section-index reveal">03 <span>—</span> LILAX DOWNLOADS</div>
+<div class="download-panel reveal">
 <div class="download-copy"><span class="kicker">LATEST LILAX RELEASE</span><h2>LILAX VPN <em>4.6.7</em></h2><p>Get the current Windows installer and jump into the LILAX experience.</p><div class="release-tags"><span>WINDOWS 10 / 11</span><span>STABLE</span><span>64-BIT</span></div></div>
 <div class="download-action"><div class="download-big">v4.6.7 <small>STABLE</small></div><a class="btn btn-primary big" href="https://github.com/noname404-code3/LiLaX_VPN/releases/download/lilax-final/LILAX_v4.6.7_Setup.exe" rel="noopener" target="_blank">Download for Windows <span>↓</span></a><small class="release-note">Official LILAX GitHub release · LILAX_v4.6.7_Setup.exe</small></div>
 </div>
-    </section>
-
-    <section id="about" class="section about-section">
-      <div class="section-index reveal">04 <span>—</span> ABOUT LILAX</div>
-      <div class="about-mark reveal"><img alt="LILAX" src="assets/lilax-mark.svg"/></div>
-      <div class="about-copy reveal"><span class="kicker">WHY LILAX</span><h2>Less noise.<br/><em>More capability.</em></h2><p>LILAX Labs is a small software workspace for tools that solve real problems. We focus on clarity, performance, and an experience that feels intentional on every screen.</p></div>
-      <div class="principles reveal"><div><b>01</b><span>Useful by design</span></div><div><b>02</b><span>Performance first</span></div><div><b>03</b><span>Transparent sources</span></div></div>
-    </section>
-  </main>
-
-  <footer class="footer section">
-    <div class="footer-main"><a class="brand" href="#home"><img src="assets/lilax-mark.svg" alt="" class="brand-mark"><span><strong>LILAX</strong><small>回路 / LABS</small></span></a><p>DEV BY OSAxERROR.</p><a class="github" href="https://github.com/noname404-code3/LILAX-Labs" target="_blank" rel="noopener">GITHUB ↗</a></div>
-    <div class="footer-bottom"><span>© 2026 LILAX LABS / DISTRICT 01</span><span class="system-clock"><i></i> SYSTEM TIME <b id="systemTime">--:--:--</b> <small id="systemDate">---</small></span><span>BUILT FOR THE WEB</span></div>
-  </footer>
-  <script defer src="script.js?v=14"></script>
+</section>
+<section class="section about-section" id="about">
+<div class="section-index reveal">04 <span>—</span> ABOUT LILAX</div>
+<div class="about-mark reveal"><img alt="LILAX" src="assets/lilax-mark.svg"/></div>
+<div class="about-copy reveal"><span class="kicker">WHY LILAX</span><h2>Less noise.<br/><em>More capability.</em></h2><p>LILAX Labs is a small software workspace for tools that solve real problems. We focus on clarity, performance, and an experience that feels intentional on every screen.</p></div>
+<div class="principles reveal"><div><b>01</b><span>Useful by design</span></div><div><b>02</b><span>Performance first</span></div><div><b>03</b><span>Transparent sources</span></div></div>
+</section>
+</main>
+<footer class="footer section">
+<div class="footer-main"><a class="brand" href="#home"><img alt="" class="brand-mark" src="assets/lilax-mark.svg"/><span><strong>LILAX</strong><small>回路 / LABS</small></span></a><p>DEV BY OSAxERROR.</p><a class="github" href="https://github.com/noname404-code3/LILAX-Labs" rel="noopener" target="_blank">GITHUB ↗</a></div>
+<div aria-label="LILAX Labs animated LED wordmark" class="footer-matrix-wrap"><div aria-hidden="true" class="footer-matrix"><span class="matrix-letter">L</span><span class="matrix-letter">I</span><span class="matrix-letter">L</span><span class="matrix-letter">A</span><span class="matrix-letter">X</span><i class="matrix-scanner"></i></div><small class="footer-matrix-caption">LILAX LABS / SYSTEM ONLINE</small></div><div class="footer-bottom"><span>© 2026 LILAX LABS / DISTRICT 01</span><span class="cache-status"><i></i> CACHE <b id="cacheStatus">PREPARING</b></span><span class="system-clock"><i></i> SYSTEM TIME <b id="systemTime">--:--:--</b> <small id="systemDate">---</small></span><span>BUILT FOR THE WEB</span></div>
+</footer>
+<script defer="" src="script.js?v=15"></script>
 </body>
 </html>
