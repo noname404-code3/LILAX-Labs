@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="style.css?v=16" rel="stylesheet"/>
+<link href="style.css?v=17" rel="stylesheet"/>
 <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
 <script crossorigin="anonymous" defer="" src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.17/bundle/libphonenumber-max.js"></script>
 <script defer="" src="config.js"></script>
@@ -48,7 +48,7 @@
 <section aria-labelledby="arrivalTitle" class="arrival-screen" id="home">
 <div aria-hidden="true" class="arrival-background"></div>
 <div class="arrival-inner">
-<div class="arrival-topline"><span>00 — ARRIVAL <b>/</b> DIGITAL DISTRICT</span><span class="live-systems-block"><span class="live-systems-line"><i></i> LIVE SYSTEMS <b class="topline-divider">·</b> <strong id="districtClock">--:--:--</strong></span><small class="system-ping" id="districtPing">WEB PING / CHECKING…</small></span></div>
+<div class="arrival-topline"><span>00 — ARRIVAL <b>/</b> DIGITAL DISTRICT</span><span class="live-systems-block"><span class="live-systems-line"><i></i> LIVE SYSTEMS</span><small class="system-ping" id="districtPing">WEB PING / CHECKING…</small></span></div>
 <div class="arrival-layout">
 <div class="arrival-copy reveal">
 <div class="eyebrow"><span class="pulse"></span> A DIGITAL WORKSPACE / LILAX LABS</div>
@@ -61,33 +61,7 @@
 <div class="arrival-scroll"><span class="scroll-cue-line"></span><span>SCROLL TO EXPLORE</span><b>↓</b></div>
 </div>
 <div class="arrival-side reveal delay">
-<div class="district-clock-card"><div class="district-card-label"><span>LOCAL SYSTEM TIME</span><i></i></div><strong id="districtClockLarge" class="matrix-clock">--:--:--</strong><span class="district-weather">AFTER DARK <b>·</b> SIGNAL CLEAR</span><div class="clock-card-line"></div><div class="clock-card-bottom"><span>DISTRICT 01</span><span>LATENCY / READY</span></div></div>
-<div class="music-player" id="backgroundMusicPlayer">
-<audio autoplay="" id="lilaxBackgroundMusic" loop="" playsinline="" preload="auto" src="assets/lilax-weather-track.mp3"></audio>
-<div class="music-player-top">
-<div aria-hidden="true" class="music-record"><span></span></div>
-<div class="music-track-copy">
-<small>BACKGROUND PLAYBACK</small>
-<strong>Базовый минимум</strong>
-<span>SABI × MIA BOYKA</span>
-</div>
-<div aria-label="Audio visualizer" class="music-visualizer" id="musicVisualizer" role="img">
-<i></i><i></i><i></i><i></i><i></i>
-</div>
-</div>
-<div class="music-player-controls">
-<button aria-label="Play background music" class="music-play-button" id="musicPlayPause" title="Play" type="button">
-<svg aria-hidden="true" id="musicPlayIcon" viewbox="0 0 24 24"><path d="m8 5 11 7-11 7z"></path></svg>
-</button>
-<span class="music-time" id="musicCurrentTime">00:00</span>
-<input aria-label="Seek song position" class="music-seek" id="musicSeek" max="100" min="0" step="0.1" type="range" value="0"/>
-<span class="music-time" id="musicDuration">02:15</span>
-<button aria-label="Mute background music" class="music-volume-button" id="musicMute" title="Mute" type="button">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"></path><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11"></path></svg>
-</button>
-</div>
-<div class="music-player-foot"><span id="musicPlaybackStatus">AUTO-STARTING SOUNDTRACK…</span><span>LOOP <i></i></span></div>
-</div>
+<div class="district-clock-card"><div class="district-card-label"><span>OTTAWA TIME</span><i></i></div><strong id="districtClockLarge" class="matrix-clock">--:--:--</strong><span class="district-weather">AFTER DARK <b>·</b> SIGNAL CLEAR</span><div class="clock-card-line"></div><div class="clock-card-bottom"><span>DISTRICT 01</span><span>LATENCY / READY</span></div></div>
 </div>
 <div aria-label="Live weather in Ottawa, Ontario" class="weather-card weather-card-horizontal reveal" data-weather="cloud" id="ottawaWeatherCard">
 <div class="weather-card-top">
@@ -396,8 +370,8 @@
 </main>
 <footer class="footer section">
 <div class="footer-main"><a class="brand" href="#home"><img alt="" class="brand-mark" src="assets/lilax-mark.svg"/><span><strong>LILAX</strong><small>回路 / LABS</small></span></a><p class="footer-credit">DEV BY OSAxERROR.</p><a class="github" href="https://github.com/noname404-code3/LILAX-Labs" rel="noopener" target="_blank">GITHUB ↗</a></div>
-<div aria-label="LILAX Labs animated LED wordmark" class="footer-matrix-wrap"><div aria-hidden="true" class="footer-matrix"><span class="matrix-letter">L</span><span class="matrix-letter">I</span><span class="matrix-letter">L</span><span class="matrix-letter">A</span><span class="matrix-letter">X</span><i class="matrix-scanner"></i></div><small class="footer-matrix-caption">LILAX LABS / SYSTEM ONLINE</small></div><div class="footer-bottom"><span>© 2026 LILAX LABS / DISTRICT 01</span><span class="cache-status"><i></i> CACHE <b id="cacheStatus">PREPARING</b></span><span class="system-clock"><i></i> SYSTEM TIME <b id="systemTime">--:--:--</b> <small id="systemDate">---</small></span><span>BUILT FOR THE WEB</span></div>
+<div aria-label="LILAX Labs animated LED wordmark" class="footer-matrix-wrap"><div aria-hidden="true" class="footer-matrix"><span class="matrix-letter">L</span><span class="matrix-letter">I</span><span class="matrix-letter">L</span><span class="matrix-letter">A</span><span class="matrix-letter">X</span><i class="matrix-scanner"></i></div><small class="footer-matrix-caption">LILAX LABS / SYSTEM ONLINE</small></div><div class="footer-bottom"><span>© 2026 LILAX LABS / DISTRICT 01</span><span class="cache-status"><i></i> CACHE <b id="cacheStatus">PREPARING</b></span><span>BUILT FOR THE WEB</span></div>
 </footer>
-<script defer="" src="script.js?v=16"></script>
+<script defer="" src="script.js?v=17"></script>
 </body>
 </html>

@@ -135,16 +135,12 @@ function matrixClockMarkup(now) {
   const part = (type) => parts.find((item) => item.type === type)?.value || "00";
   return `<span class="clock-hours">${part("hour")}</span><i>:</i><span class="clock-minutes">${part("minute")}</span><i>:</i><span class="clock-seconds">${part("second")}</span><small class="clock-period">${part("dayPeriod")}</small>`;
 }
-function updateDistrictClock() {
-  const now = new Date();
-  const markup = matrixClockMarkup(now);
-  ["#districtClock", "#districtClockLarge", "#systemTime"].forEach((selector) => { const el = $(selector); if (el) el.innerHTML = markup; });
-  const date = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", weekday: "short", year: "numeric", month: "short", day: "2-digit" }).format(now);
-  const footerDate = $("#systemDate");
-  if (footerDate) footerDate.textContent = `${date} / OTTAWA`;
+function updateHeroClock() {
+  const clock = $("#districtClockLarge");
+  if (clock) clock.innerHTML = matrixClockMarkup(new Date());
 }
-updateDistrictClock();
-setInterval(updateDistrictClock, 1000);
+updateHeroClock();
+setInterval(updateHeroClock, 1000);
 
 /* Browser HTTP round-trip to this GitHub Pages origin; this is not ICMP ping. */
 async function updateSystemPing() {
@@ -374,89 +370,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   const badge = $('#cacheStatus');
   if (badge) badge.textContent = 'BROWSER';
 }
-
-/* Background soundtrack — attempt autoplay immediately, then unlock on the first gesture if blocked. */
-(function initWeatherMusicPlayer() {
-  const audio = $("#lilaxBackgroundMusic");
-  const player = $("#backgroundMusicPlayer");
-  const playButton = $("#musicPlayPause");
-  const seek = $("#musicSeek");
-  const muteButton = $("#musicMute");
-  if (!audio || !player || !playButton || !seek) return;
-  audio.volume = 0.34;
-  audio.autoplay = true;
-  audio.loop = true;
-
-  const formatTrackTime = (seconds) => {
-    const value = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
-    return `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(value % 60).padStart(2, "0")}`;
-  };
-  const paintPlaybackState = () => {
-    const playing = !audio.paused && !audio.ended;
-    player.classList.toggle("is-playing", playing);
-    playButton.setAttribute("aria-label", playing ? "Pause background music" : "Play background music");
-    playButton.title = playing ? "Pause" : "Play soundtrack";
-    const icon = $("#musicPlayIcon");
-    if (icon) icon.innerHTML = playing ? '<path d="M8 5h3v14H8zM14 5h3v14h-3z"/>' : '<path d="m8 5 11 7-11 7z"/>';
-    if (playing) setWeatherText("musicPlaybackStatus", "NOW PLAYING · LOOP ENABLED");
-  };
-  const paintTrackTime = () => {
-    const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
-    setWeatherText("musicCurrentTime", formatTrackTime(audio.currentTime));
-    setWeatherText("musicDuration", formatTrackTime(duration));
-    seek.value = duration ? String((audio.currentTime / duration) * 100) : "0";
-  };
-  const attemptPlayback = async (statusOnFailure = true) => {
-    if (!audio.paused) return true;
-    try {
-      await audio.play();
-      paintPlaybackState();
-      return true;
-    } catch (error) {
-      if (statusOnFailure) setWeatherText("musicPlaybackStatus", "AUTOPLAY BLOCKED · TAP ANYWHERE TO START");
-      console.info("Browser blocked audible autoplay; waiting for a user gesture.", error?.name || error);
-      return false;
-    }
-  };
-
-  // Try on initial page load / refresh. Chrome, Safari and Firefox may still require a user gesture.
-  const autoplayAttempt = attemptPlayback(true);
-  const unlockOnGesture = async (event) => {
-    if (event?.target?.closest?.("#musicPlayPause")) return;
-    if (audio.paused) await attemptPlayback(true);
-    if (!audio.paused) {
-      window.removeEventListener("pointerdown", unlockOnGesture, true);
-      window.removeEventListener("keydown", unlockOnGesture, true);
-    }
-  };
-  window.addEventListener("pointerdown", unlockOnGesture, { capture: true, passive: true });
-  window.addEventListener("keydown", unlockOnGesture, true);
-
-  playButton.addEventListener("click", async () => {
-    if (audio.paused) {
-      await attemptPlayback(true);
-    } else audio.pause();
-    paintPlaybackState();
-  });
-  audio.addEventListener("play", paintPlaybackState);
-  audio.addEventListener("playing", paintPlaybackState);
-  audio.addEventListener("pause", paintPlaybackState);
-  audio.addEventListener("ended", paintPlaybackState);
-  audio.addEventListener("loadedmetadata", paintTrackTime);
-  audio.addEventListener("durationchange", paintTrackTime);
-  audio.addEventListener("timeupdate", paintTrackTime);
-  seek.addEventListener("input", () => {
-    if (Number.isFinite(audio.duration) && audio.duration > 0) audio.currentTime = (Number(seek.value) / 100) * audio.duration;
-  });
-  muteButton?.addEventListener("click", () => {
-    audio.muted = !audio.muted;
-    muteButton.classList.toggle("is-muted", audio.muted);
-    muteButton.setAttribute("aria-label", audio.muted ? "Unmute background music" : "Mute background music");
-    setWeatherText("musicPlaybackStatus", audio.muted ? "MUTED" : (!audio.paused ? "NOW PLAYING · LOOP ENABLED" : "AUTOPLAY BLOCKED · TAP PLAY"));
-  });
-  paintPlaybackState();
-  paintTrackTime();
-})();
 
 /* Tool navigation with short blur / vertical reveal transitions. */
 function activateTool(name) {

@@ -1,10 +1,10 @@
 const CACHE_PREFIX = 'lilax-labs-';
-const SHELL_CACHE = `${CACHE_PREFIX}shell-v16`;
+const SHELL_CACHE = `${CACHE_PREFIX}shell-v17`;
 const WEATHER_CACHE = `${CACHE_PREFIX}weather-v2`;
 const scopeURL = new URL(self.registration.scope);
 const SHELL_FILES = [
-  './', './index.html', './style.css?v=16', './script.js?v=16', './config.js',
-  './assets/lilax-mark.svg', './assets/winter-aurora.webp', './assets/lilax-weather-track.mp3'
+  './', './index.html', './style.css?v=17', './script.js?v=17', './config.js',
+  './assets/lilax-mark.svg', './assets/winter-aurora.webp'
 ];
 
 self.addEventListener('install', (event) => {
@@ -63,9 +63,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache local versioned CSS/JS/fonts/images/audio. Skip range requests for media.
+  // Cache local versioned CSS/JS, fonts and images. Skip range requests for media.
   if (request.headers.has('range')) return;
-  const isAppAsset = /\.(?:css|js|svg|webp|png|woff2?|mp3)$/i.test(url.pathname) || url.pathname.endsWith('/config.js');
+  const isAppAsset = /\.(?:css|js|svg|webp|png|woff2?)$/i.test(url.pathname) || url.pathname.endsWith('/config.js');
   if (!isAppAsset) return;
   event.respondWith((async () => {
     const cache = await caches.open(SHELL_CACHE);
