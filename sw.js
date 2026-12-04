@@ -1,9 +1,9 @@
 const CACHE_PREFIX = 'lilax-labs-';
-const SHELL_CACHE = `${CACHE_PREFIX}shell-v17`;
+const SHELL_CACHE = `${CACHE_PREFIX}shell-v18`;
 const WEATHER_CACHE = `${CACHE_PREFIX}weather-v2`;
 const scopeURL = new URL(self.registration.scope);
 const SHELL_FILES = [
-  './', './index.html', './style.css?v=17', './script.js?v=17', './config.js',
+  './', './index.html', './style.css?v=18', './script.js?v=18', './config.js',
   './assets/lilax-mark.svg', './assets/winter-aurora.webp'
 ];
 

@@ -19,3 +19,7 @@
 - Bumped app asset and service-worker cache version to v16.
 
 - Countries without a suitable animated GIF in Wikimedia Commons retain a gently animated emoji fallback so every detected country still has a visible flag indicator.
+
+## V17 — Interface cleanup
+
+Removed background audio and the music player, removed the clock beside LIVE SYSTEMS and the date/time from the footer, and left only the web ping in the LIVE SYSTEMS strip. See `CHANGELOG-V17.md`.

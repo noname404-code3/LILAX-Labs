@@ -37,7 +37,7 @@ function createWinterSnow() {
   const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)
     || (navigator.deviceMemory && navigator.deviceMemory <= 4)
     || navigator.connection?.saveData;
-  const count = smallScreen ? 7 : (lowPower ? 10 : 16);
+  const count = smallScreen ? 14 : (lowPower ? 18 : 28);
   const fragment = document.createDocumentFragment();
 
   for (let index = 0; index < count; index += 1) {
@@ -45,9 +45,9 @@ function createWinterSnow() {
     flake.className = "snowflake";
     flake.style.setProperty("--snow-left", `${Math.random() * 100}%`);
     flake.style.setProperty("--snow-delay", `${-Math.random() * 28}s`);
-    flake.style.setProperty("--snow-duration", `${28 + Math.random() * 18}s`);
-    flake.style.setProperty("--snow-size", `${1.5 + Math.random() * 1.5}px`);
-    flake.style.setProperty("--snow-drift", `${-18 + Math.random() * 36}px`);
+    flake.style.setProperty("--snow-duration", `${22 + Math.random() * 16}s`);
+    flake.style.setProperty("--snow-size", `${1.4 + Math.random() * 1.6}px`);
+    flake.style.setProperty("--snow-drift", `${-24 + Math.random() * 48}px`);
     flake.style.setProperty("--breeze-x", "0px");
     fragment.append(flake);
   }
@@ -129,6 +129,31 @@ createWinterSnow();
     }, { passive: true });
   }
 })();
+
+/* Seasonal Santa flyby: one transform-only five-second pass every ten seconds. */
+(function initSantaFlyby() {
+  const sleigh = $("#santaFlyby");
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  if (!sleigh || reducedMotion || Date.now() >= NEW_YEAR_AT) return;
+
+  const flyDuration = 5000;
+  function launchSanta() {
+    if (Date.now() >= NEW_YEAR_AT || document.visibilityState !== "visible") return;
+    sleigh.classList.remove("is-flying", "fly-left", "fly-right");
+    sleigh.style.top = `${9 + Math.random() * 30}vh`;
+    const direction = Math.random() < 0.5 ? "fly-left" : "fly-right";
+    // Restart CSS animation without a perpetual animation loop.
+    void sleigh.offsetWidth;
+    sleigh.classList.add("is-flying", direction);
+    window.setTimeout(() => sleigh.classList.remove("is-flying", direction), flyDuration + 120);
+  }
+
+  window.setTimeout(() => {
+    launchSanta();
+    window.setInterval(launchSanta, 10000);
+  }, 1800 + Math.random() * 6200);
+})();
+
 /* Ottawa clock: fixed to America/Toronto, 12-hour digital matrix display. */
 function matrixClockMarkup(now) {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }).formatToParts(now);
@@ -437,6 +462,48 @@ if ("IntersectionObserver" in window) {
   }, { rootMargin: "-28% 0px -58% 0px", threshold: 0 });
   navTargets.forEach((target) => navObserver.observe(target));
 }
+
+
+/* IntelBase handoff. The static client never stores an API key or calls the paid API. */
+(function initIntelBaseEmailHandoff() {
+  const emailInput = $("#intelBaseEmail");
+  const openButton = $("#intelBaseOpen");
+  const status = $("#intelBaseStatus");
+  if (!emailInput || !openButton || !status) return;
+
+  openButton.addEventListener("click", async () => {
+    const email = emailInput.value.trim();
+    emailInput.value = email;
+    if (!email || !emailInput.checkValidity()) {
+      emailInput.setAttribute("aria-invalid", "true");
+      status.dataset.state = "error";
+      status.textContent = "Enter a valid email address before opening IntelBase.";
+      emailInput.focus();
+      return;
+    }
+
+    emailInput.setAttribute("aria-invalid", "false");
+    // Open synchronously within the click gesture so the browser does not block the tab.
+    window.open("https://intelbase.is/email-search", "_blank", "noopener,noreferrer");
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(email);
+      status.dataset.state = "success";
+      status.textContent = "Email copied. Paste it into IntelBase's search field and submit the lookup there.";
+    } catch (_) {
+      status.dataset.state = "info";
+      status.textContent = "IntelBase opened. Clipboard access was unavailable, so copy the email from this field and paste it into the search page.";
+      emailInput.focus();
+      emailInput.select();
+    }
+  });
+
+  emailInput.addEventListener("input", () => {
+    emailInput.removeAttribute("aria-invalid");
+    status.dataset.state = "info";
+    status.textContent = "Your lookup is completed on IntelBase. LILAX does not call its API or receive the search results.";
+  });
+})();
 
 /* Unknown Finder — real numbering-plan analysis + optional secure online validation.
    The browser parser does not identify subscribers. Online validation is opt-in. */
