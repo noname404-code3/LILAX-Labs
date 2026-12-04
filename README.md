@@ -1,8 +1,8 @@
-# LILAX Labs — V18
+# LILAX Labs — V19
 
 V18 removes the background soundtrack and the unwanted clock/date displays from the LIVE SYSTEMS strip and footer. The arrival panel keeps its standalone Ottawa matrix clock, while LIVE SYSTEMS displays only the web ping. This release also removes the unused audio asset and its service-worker cache entry.
 
-A static GitHub Pages workspace with a dark cinematic interface, winter aurora background, Ottawa weather dashboard, and five browser-based tool areas.
+A static GitHub Pages workspace with a fixed navigation header, dark cinematic interface, winter aurora background, persistent snowfall, randomized Santa sleigh flybys, Ottawa weather dashboard, and five browser-based tools.
 
 ## What's included
 
@@ -47,4 +47,4 @@ A static browser page cannot reliably perform definitive DNS resolver leak, prox
 
 ## Privacy
 
-LILAX has no custom backend and does not store visitor files. The browser requests IP metadata from IPWho.is, speed-test data from Cloudflare's public test endpoints, weather data from Open-Meteo, resource documentation from GitHub, flag data from Wikimedia Commons, and Apple firmware metadata from IPSW.info. Phone-number formatting runs locally in the browser. No background music or audio autoplay is included in V18.
+LILAX has no custom backend and does not store visitor files. The browser requests IP metadata from IPWho.is, speed-test data from Cloudflare's public test endpoints, weather data from Open-Meteo, resource documentation from GitHub, flag data from Wikimedia Commons, and Apple firmware metadata from IPSW.info. Phone-number formatting runs locally in the browser. No background music or audio autoplay is included. V19 fixes the header at the top of the viewport and removes the former email-lookup instrument.
