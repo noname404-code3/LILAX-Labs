@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'lilax-labs-';
-const SHELL_CACHE = `${CACHE_PREFIX}shell-v26`;
+const SHELL_CACHE = `${CACHE_PREFIX}shell-v27`;
 const WEATHER_CACHE = `${CACHE_PREFIX}weather-v2`;
 const scopeURL = new URL(self.registration.scope);
 const SHELL_FILES = [

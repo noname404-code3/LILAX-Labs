@@ -1,0 +1,8 @@
+LILAX Labs V27 — Ottawa clock label and animated Commons flags
+
+- Renamed the home clock label from LOCAL SYSTEM TIME to OTTAWA TIME. The clock remains tied to America/Toronto.
+- Replaced the active IP-check FlagCDN static PNG path with an animated GIF resolver based on the selected Wikimedia Commons Animated GIF flags gallery.
+- Reads the gallery's country-to-file entries, resolves the matching Commons file through imageinfo, and displays the original GIF URL so the animation remains active.
+- Kept a country-flag emoji fallback for missing gallery entries, blocked API access, or failed image loads. The displayed GIF links to its Commons file page.
+- Added lookup race protection so a slower previous refresh cannot overwrite a newer country result.
+- Bumped the service-worker shell cache to v27.

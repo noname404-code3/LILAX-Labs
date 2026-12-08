@@ -14,7 +14,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.17/bundle/libphonenumber-max.js" crossorigin="anonymous"></script>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
-   LILAX V26 — Still-Water tool-card descriptions
+   LILAX V27 — Ottawa clock label and Wikimedia animated flags
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   color-scheme: dark;
@@ -205,8 +205,11 @@ h1,h2,h3,h4{margin:0}
 .ip-box{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
 .ip-big{font:700 1.8rem "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--ink);margin:.4rem 0;word-break:break-all}
 .flag-box{display:flex;align-items:center;gap:1rem;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:1.2rem}
-.flag-img{width:56px;height:42px;object-fit:cover;border-radius:6px;border:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,.3)}
-.flag-fallback{width:56px;height:42px;background:var(--panel-3);border-radius:6px;display:grid;place-items:center;font-size:1.8rem;border:1px solid var(--line)}
+.flag-source-link{width:64px;height:46px;flex:0 0 64px;display:flex;align-items:center;justify-content:center;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.flag-source-link[hidden]{display:none!important}
+.flag-img{display:block;width:100%;height:100%;object-fit:contain;border-radius:7px;background:transparent}
+.flag-img[hidden]{display:none!important}
+.flag-fallback{width:64px;height:46px;flex:0 0 64px;background:var(--panel-3);border-radius:8px;display:grid;place-items:center;font-size:1.8rem;border:1px solid var(--line)}
 .flag-info strong{display:block;font-size:1.1rem;margin-bottom:.2rem}
 .flag-info small{font:9px "DM Mono",monospace;letter-spacing:.1em;color:var(--muted-2)}
 .ip-data-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem}
@@ -694,7 +697,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
       </div>
       <div class="hero-side">
         <div class="clock-card">
-          <div class="clock-label"><span>LOCAL SYSTEM TIME</span><i></i></div>
+          <div class="clock-label"><span>OTTAWA TIME</span><i></i></div>
           <div class="clock-val" id="clock">--:--:--</div>
           <div class="clock-sub">AFTER DARK · SIGNAL CLEAR</div>
         </div>
@@ -786,7 +789,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
           <div style="font:11px DM Mono;color:var(--muted)" id="ipLoc">—</div>
         </div>
         <div class="flag-box">
-          <img id="ipFlag" class="flag-img" src="" alt="Flag" hidden>
+          <a id="ipFlagSource" class="flag-source-link" href="https://commons.wikimedia.org/wiki/Animated_GIF_flags" target="_blank" rel="noopener noreferrer" aria-label="Open this animated flag on Wikimedia Commons" hidden>
+            <img id="ipFlag" class="flag-img" src="" alt="Animated country flag" hidden>
+          </a>
           <div id="ipFlagFallback" class="flag-fallback">🌐</div>
           <div class="flag-info">
             <strong id="ipCountry">Detecting…</strong>
@@ -1145,6 +1150,123 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
   loadWeather();
   $('#refreshWeather')?.addEventListener('click', loadWeather);
 
+  /* ── Wikimedia animated country flags ───────────────────────────────── */
+  let animatedFlagGalleryPromise = null;
+  const normalizeFlagName = (value) => String(value || '')
+    .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
+  const flagNameAliases = {
+    'czechia': ['Czech Republic'],
+    'timor leste': ['East Timor'],
+    'turkiye': ['Turkey'],
+    'turkey': ['Turkey'],
+    'united states of america': ['United States'],
+    'korea republic of': ['South Korea'],
+    'republic of korea': ['South Korea'],
+    'ivory coast': ["Côte d'Ivoire"],
+    'united states virgin islands': ['U.S. Virgin Islands (USA)'],
+    'sao tome and principe': ['São Tomé & Príncipe'],
+    'macao': ['Macau (China)'],
+    'hong kong': ['Hong Kong (China)']
+  };
+  const flagEmoji = (countryCode) => {
+    const code = String(countryCode || '').trim().toUpperCase();
+    return /^[A-Z]{2}$/.test(code)
+      ? String.fromCodePoint(...[...code].map((letter) => 127397 + letter.charCodeAt(0)))
+      : '🌐';
+  };
+  async function getAnimatedFlagGallery() {
+    if (!animatedFlagGalleryPromise) {
+      animatedFlagGalleryPromise = (async () => {
+        const url = new URL('https://commons.wikimedia.org/w/api.php');
+        url.search = new URLSearchParams({
+          action: 'parse', page: 'Animated_GIF_flags', prop: 'wikitext',
+          format: 'json', origin: '*'
+        }).toString();
+        const response = await fetch(url.href, { mode: 'cors', credentials: 'omit', cache: 'force-cache' });
+        if (!response.ok) throw new Error(`Wikimedia gallery returned ${response.status}`);
+        const data = await response.json();
+        const wikitext = data.parse?.wikitext?.['*'] || data.parse?.wikitext || '';
+        if (typeof wikitext !== 'string' || !wikitext) throw new Error('Wikimedia gallery markup unavailable');
+        const blocks = [...wikitext.matchAll(/<gallery\b[^>]*>([\s\S]*?)<\/gallery>/gi)];
+        const entries = [];
+        for (const block of blocks) {
+          // Gallery entries may be line-separated or space-separated in the source.
+          const itemPattern = /([^\s|<>]+\.gif)\s*\|\s*([\s\S]*?)(?=\s+[^\s|<>]+\.gif\s*\||$)/gi;
+          for (const match of block[1].matchAll(itemPattern)) {
+            const filename = match[1].trim().replace(/^File:/i, '');
+            const label = match[2].replace(/<!--([\s\S]*?)-->/g, '').trim();
+            if (filename && label) entries.push({ filename, label });
+          }
+        }
+        return entries;
+      })().catch((error) => { animatedFlagGalleryPromise = null; throw error; });
+    }
+    return animatedFlagGalleryPromise;
+  }
+  let animatedFlagRequestId = 0;
+  async function setAnimatedCountryFlag(countryCode, countryName) {
+    const requestId = ++animatedFlagRequestId;
+    const image = $('#ipFlag');
+    const frame = $('#ipFlagSource');
+    const fallback = $('#ipFlagFallback');
+    if (!image || !frame || !fallback) return;
+    const requestCountry = String(countryName || '').trim();
+    const emoji = flagEmoji(countryCode);
+    image.hidden = true;
+    image.removeAttribute('src');
+    frame.hidden = true;
+    frame.href = 'https://commons.wikimedia.org/wiki/Animated_GIF_flags';
+    fallback.hidden = false;
+    fallback.textContent = emoji;
+    image.alt = `${requestCountry || countryCode || 'Detected country'} animated flag`;
+    if (!requestCountry) return;
+
+    try {
+      const gallery = await getAnimatedFlagGallery();
+      if (requestId !== animatedFlagRequestId) return;
+      const normalizedName = normalizeFlagName(requestCountry);
+      const aliases = [requestCountry, ...(flagNameAliases[normalizedName] || [])]
+        .map(normalizeFlagName).filter(Boolean);
+      const entry = gallery.find((item) => aliases.includes(normalizeFlagName(item.label)));
+      if (!entry) throw new Error(`No animated GIF listed for ${requestCountry}`);
+
+      const api = new URL('https://commons.wikimedia.org/w/api.php');
+      api.search = new URLSearchParams({
+        action: 'query', titles: `File:${entry.filename}`,
+        prop: 'imageinfo', iiprop: 'url|mime', format: 'json', origin: '*'
+      }).toString();
+      const response = await fetch(api.href, { mode: 'cors', credentials: 'omit', cache: 'force-cache' });
+      if (!response.ok) throw new Error(`Wikimedia file lookup returned ${response.status}`);
+      const data = await response.json();
+      if (requestId !== animatedFlagRequestId) return;
+      const page = Object.values(data.query?.pages || {})[0];
+      const info = page?.imageinfo?.[0];
+      if (!info?.url || (info.mime && info.mime !== 'image/gif') || !/\.gif(?:$|[?#])/i.test(info.url)) {
+        throw new Error('The Commons entry is not a GIF image');
+      }
+      const fileTitle = `File:${entry.filename}`;
+      frame.href = `https://commons.wikimedia.org/wiki/${encodeURIComponent(fileTitle).replace(/%3A/gi, ':')}`;
+      frame.title = `Animated ${requestCountry} flag · Wikimedia Commons`;
+      image.onload = () => { if (requestId === animatedFlagRequestId) { image.hidden = false; frame.hidden = false; fallback.hidden = true; } };
+      image.onerror = () => {
+        if (requestId !== animatedFlagRequestId) return;
+        image.hidden = true;
+        image.removeAttribute('src');
+        frame.hidden = true;
+        fallback.hidden = false;
+      };
+      image.src = info.url;
+    } catch (error) {
+      if (requestId !== animatedFlagRequestId) return;
+      image.hidden = true;
+      image.removeAttribute('src');
+      frame.hidden = true;
+      fallback.hidden = false;
+      console.info('Animated Wikimedia flag unavailable; showing country emoji fallback.', error);
+    }
+  }
+
   /* ── IP Tool ────────────────────────────────────────────────────────── */
   const loadIP = async () => {
     try {
@@ -1160,17 +1282,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
       setText('ipV6', d.type==='IPv6'?d.ip:'—');
       setText('ipTz', d.timezone?.id || '—');
       setText('ipPostal', d.postal || '—');
-      
-      setText('ipCountry', d.country);
-      if(d.country_code) {
-        const code = d.country_code.toLowerCase();
-        const img = $('#ipFlag'), fb = $('#ipFlagFallback');
-        img.src = `https://flagcdn.com/w80/${code}.png`;
-        img.onload = () => { img.hidden = false; fb.hidden = true; };
-        img.onerror = () => { img.hidden = true; fb.hidden = false; fb.textContent = String.fromCodePoint(...[...code.toUpperCase()].map(c=>127397+c.charCodeAt(0))); };
-        // Force immediate fallback if image takes too long
-        setTimeout(() => { if(img.hidden) fb.textContent = String.fromCodePoint(...[...code.toUpperCase()].map(c=>127397+c.charCodeAt(0))); }, 500);
-      }
+      setText('ipCountry', d.country || 'Country unavailable');
+      await setAnimatedCountryFlag(d.country_code, d.country);
     } catch { setText('ipAddr','Unavailable'); }
   };
   if($('#ipAddr')) { loadIP(); $('#refreshIp')?.addEventListener('click', loadIP); }
