@@ -1,0 +1,2 @@
+LILAX Labs V24
+CSS-only typography effects update. Use all files in this folder when deploying.

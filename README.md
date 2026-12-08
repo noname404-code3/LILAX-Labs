@@ -41,3 +41,8 @@ V22 adds the CSS-only Limelight nav animation, removes Santa, and restores the W
 ## Latest update — V23
 
 V23 replaces the loader title with the CSS-only Loud effect and every Limelight navigation label with the CSS-only Glitchcore RGB-slice effect. Both respect reduced-motion preferences. The Windows/Office and Apple firmware download workspaces remain from V22; Santa remains removed. See `docs/CHANGELOG-V23.md`.
+
+
+## Latest update — V24
+
+V24 adds CSS-only Bisect, Teletype, Cipher, Pendulum and Topographic text treatments across the hero, tool directory, workspace headings and footer. Reduced-motion settings disable the animations. See `docs/CHANGELOG-V24.md`.
