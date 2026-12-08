@@ -36,3 +36,8 @@ The official index uses `assets/winter-aurora.webp` as its cinematic background.
 ## Latest update — V22
 
 V22 adds the CSS-only Limelight nav animation, removes Santa, and restores the Windows/Office and Apple firmware selection/download panels. See `docs/CHANGELOG-V22.md`.
+
+
+## Latest update — V23
+
+V23 replaces the loader title with the CSS-only Loud effect and every Limelight navigation label with the CSS-only Glitchcore RGB-slice effect. Both respect reduced-motion preferences. The Windows/Office and Apple firmware download workspaces remain from V22; Santa remains removed. See `docs/CHANGELOG-V23.md`.
