@@ -155,6 +155,8 @@ h1,h2,h3,h4{margin:0}
 .tool-head{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.4rem}
 .tool-head .tag{font:10px "DM Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
 .tool-head h2{font-size:clamp(1.8rem,4vw,2.4rem);letter-spacing:-.02em}
+.tool-head h2 .fx-pewpew{font-size:clamp(18px,3vw,34px)}
+.tool-grid h3 .fx-pewpew{font-size:1.1rem;line-height:1.2}
 .tool-sub{color:var(--muted);font-size:.95rem;line-height:1.6;max-width:66ch;margin-bottom:1.8rem}
 .btn{display:inline-flex;align-items:center;gap:.5rem;font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:.8rem 1.4rem;border-radius:10px;border:1px solid var(--line-strong);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;transition:all .2s;white-space:nowrap}
 .btn:hover{border-color:var(--violet);background:rgba(181,140,255,.1)}
@@ -460,33 +462,75 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
   50% { border-color: transparent; }
 }
 
-/* 10 Cipher — per-heading scrambled frames; the final phrase comes from data-text. */
-.fx-decoder {
-  position: relative;
-  display: inline-block;
-  color: transparent;
-  font: 600 1em/1.2 "JetBrains Mono", "DM Mono", monospace;
+/* 93 Pew-Pew — each tool-heading character fires in, flashes, recoils and settles. */
+.fx-pewpew {
+  font: 700 34px/1.1 "JetBrains Mono", "DM Mono", monospace;
   letter-spacing: .06em;
+  color: var(--ink);
+  display: inline-flex;
+  white-space: nowrap;
   max-width: 100%;
 }
-.fx-decoder::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  color: var(--ink-3);
-  white-space: inherit;
-  pointer-events: none;
-  animation: fx-decoder 4s steps(1) infinite;
+.fx-pewpew b {
+  position: relative;
+  font-weight: inherit;
+  display: inline-block;
+  animation: fx-pewpew 3.2s infinite;
+  animation-delay: calc(var(--i) * .14s);
 }
-@keyframes fx-decoder {
-  0% { content: var(--fx-d0); color: var(--ink-3); }
-  8% { content: var(--fx-d8); }
-  16% { content: var(--fx-d16); }
-  24% { content: var(--fx-d24); }
-  32% { content: var(--fx-d32); }
-  40%, 82% { content: attr(data-text); color: var(--ink); }
-  88% { content: var(--fx-d88); color: var(--ink-3); }
-  94% { content: var(--fx-d94); }
+.fx-pewpew b::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.5em;
+  height: 1.5em;
+  margin: -.75em 0 0 -.75em;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    #fff 0 7%,
+    var(--ink-3) 14%,
+    color-mix(in srgb, var(--ink-2) 50%, transparent) 26%,
+    transparent 46%);
+  opacity: 0;
+  pointer-events: none;
+  animation: fx-pewpew-spark 3.2s ease-out infinite;
+  animation-delay: calc(var(--i) * .14s);
+}
+@keyframes fx-pewpew {
+  0% {
+    opacity: 0;
+    transform: translateX(-170px) scale(4, .08);
+    color: #fff;
+    text-shadow: 0 0 4px var(--ink-3), 0 0 10px var(--ink-3);
+    animation-timing-function: linear;
+  }
+  2% { opacity: 1; animation-timing-function: linear; }
+  8% {
+    transform: translateX(0) scale(1.35, .7);
+    color: #fff;
+    text-shadow: 0 0 6px #fff, 0 0 16px var(--ink-3), 0 0 30px var(--ink-2);
+    animation-timing-function: cubic-bezier(.2, .8, .3, 1);
+  }
+  12% { transform: translateX(-6px) scale(.88, 1.14); }
+  17% { transform: translateX(2px) scale(1.04, .97); }
+  24%, 80% {
+    opacity: 1;
+    transform: none;
+    color: var(--ink);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--ink-3) 40%, transparent);
+  }
+  92%, 100% {
+    opacity: 0;
+    transform: translateX(18px);
+    text-shadow: none;
+  }
+}
+@keyframes fx-pewpew-spark {
+  0%, 7% { opacity: 0; transform: scale(0); }
+  8%     { opacity: 1; transform: scale(.45); }
+  20%    { opacity: 0; transform: scale(1.7); }
+  100%   { opacity: 0; transform: scale(1.7); }
 }
 
 /* 60 Pendulum — staggered letters swing in a wave across card details. */
@@ -548,7 +592,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
   .hero-typewriter-copy { max-width: 100%; }
   .fx-typewriter { font-size: 9px; }
   .fx-sliced { font-size: clamp(24px, 7vw, 29px); }
-  .fx-decoder { letter-spacing: .025em; }
+  .tool-grid .fx-pewpew { font-size: clamp(13px, 4.2vw, 17.6px); }
+  .tool-head h2 .fx-pewpew { font-size: clamp(18px, 5.8vw, 28px); }
   .fx-pendulum { font-size: 10px; }
   .footer-wordmark-frame { padding: .8rem 1.4rem; }
 }
@@ -567,12 +612,16 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
     white-space: normal;
     border-right: 0;
   }
-  .fx-decoder { color: var(--ink); }
-  .fx-decoder::after {
+  .fx-pewpew b, .fx-pewpew b::after {
     animation: none !important;
-    content: attr(data-text) !important;
-    color: var(--ink) !important;
   }
+  .fx-pewpew b {
+    opacity: 1 !important;
+    transform: none !important;
+    color: var(--ink) !important;
+    text-shadow: none !important;
+  }
+  .fx-pewpew b::after { display: none !important; }
   .fx-pendulum b { animation: none !important; transform: none !important; color: inherit !important; }
   .fx-topographic { animation: none !important; background-position: 0 0, 0 0; }
 }
@@ -692,27 +741,27 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
     <div class="tool-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:2rem">
       <a href="#/ip-check" class="panel" style="margin:0;padding:1.2rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .2s">
         <span style="font:9px DM Mono;color:var(--cyan)">02.1</span>
-        <h3 style="font-size:1.1rem"><span class="fx-decoder" data-text="IP &amp; Privacy" role="img" aria-label="IP &amp; Privacy" style="--fx-d0:'▓K R &amp;Q%D☰*€';--fx-d8:'R1 Q D☰*€£3▒';--fx-d16:'IP D *€£3▒▓K';--fx-d24:'IP &amp; P3▒▓K#R';--fx-d32:'IP &amp; PrivR1&amp;';--fx-d88:'IP % ☰*€£3▒▓';--fx-d94:'€£ ▒ K#R1&amp;Q%'">IP &amp; Privacy</span></h3>
+        <h3 style="font-size:1.1rem"><span class="fx-pewpew" role="img" aria-label="IP &amp; Privacy"><b aria-hidden="true" style="--i:0">I</b><b aria-hidden="true" style="--i:1">P</b><b aria-hidden="true" style="--i:2"> </b><b aria-hidden="true" style="--i:3">&amp;</b><b aria-hidden="true" style="--i:4"> </b><b aria-hidden="true" style="--i:5">P</b><b aria-hidden="true" style="--i:6">r</b><b aria-hidden="true" style="--i:7">i</b><b aria-hidden="true" style="--i:8">v</b><b aria-hidden="true" style="--i:9">a</b><b aria-hidden="true" style="--i:10">c</b><b aria-hidden="true" style="--i:11">y</b></span></h3>
         <p style="font-size:.85rem;color:var(--muted);margin:0"><span class="fx-pendulum" role="img" aria-label="Public IP, ISP, country flag and browser signals."><b aria-hidden="true" style="--i:0">P</b><b aria-hidden="true" style="--i:1">u</b><b aria-hidden="true" style="--i:2">b</b><b aria-hidden="true" style="--i:3">l</b><b aria-hidden="true" style="--i:4">i</b><b aria-hidden="true" style="--i:5">c</b><b aria-hidden="true" style="--i:6">&nbsp;</b><b aria-hidden="true" style="--i:7">I</b><b aria-hidden="true" style="--i:8">P</b><b aria-hidden="true" style="--i:9">,</b><b aria-hidden="true" style="--i:10">&nbsp;</b><b aria-hidden="true" style="--i:11">I</b><b aria-hidden="true" style="--i:12">S</b><b aria-hidden="true" style="--i:13">P</b><b aria-hidden="true" style="--i:14">,</b><b aria-hidden="true" style="--i:15">&nbsp;</b><b aria-hidden="true" style="--i:16">c</b><b aria-hidden="true" style="--i:17">o</b><b aria-hidden="true" style="--i:18">u</b><b aria-hidden="true" style="--i:19">n</b><b aria-hidden="true" style="--i:20">t</b><b aria-hidden="true" style="--i:21">r</b><b aria-hidden="true" style="--i:22">y</b><b aria-hidden="true" style="--i:23">&nbsp;</b><b aria-hidden="true" style="--i:24">f</b><b aria-hidden="true" style="--i:25">l</b><b aria-hidden="true" style="--i:26">a</b><b aria-hidden="true" style="--i:27">g</b><b aria-hidden="true" style="--i:28">&nbsp;</b><b aria-hidden="true" style="--i:29">a</b><b aria-hidden="true" style="--i:30">n</b><b aria-hidden="true" style="--i:31">d</b><b aria-hidden="true" style="--i:32">&nbsp;</b><b aria-hidden="true" style="--i:33">b</b><b aria-hidden="true" style="--i:34">r</b><b aria-hidden="true" style="--i:35">o</b><b aria-hidden="true" style="--i:36">w</b><b aria-hidden="true" style="--i:37">s</b><b aria-hidden="true" style="--i:38">e</b><b aria-hidden="true" style="--i:39">r</b><b aria-hidden="true" style="--i:40">&nbsp;</b><b aria-hidden="true" style="--i:41">s</b><b aria-hidden="true" style="--i:42">i</b><b aria-hidden="true" style="--i:43">g</b><b aria-hidden="true" style="--i:44">n</b><b aria-hidden="true" style="--i:45">a</b><b aria-hidden="true" style="--i:46">l</b><b aria-hidden="true" style="--i:47">s</b><b aria-hidden="true" style="--i:48">.</b></span></p>
       </a>
       <a href="#/speed-test" class="panel" style="margin:0;padding:1.2rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .2s">
         <span style="font:9px DM Mono;color:var(--cyan)">02.2</span>
-        <h3 style="font-size:1.1rem"><span class="fx-decoder" data-text="Speed Test" role="img" aria-label="Speed Test" style="--fx-d0:'▓K#R1 Q%D☰';--fx-d8:'R1&amp;Q% ☰*€£';--fx-d16:'Sp%D☰ €£3▒';--fx-d24:'Spe*€ 3▒▓K';--fx-d32:'Speed TK#R';--fx-d88:'S&amp;Q%D *€£3';--fx-d94:'€£3▒▓ #R1&amp;'">Speed Test</span></h3>
+        <h3 style="font-size:1.1rem"><span class="fx-pewpew" role="img" aria-label="Speed Test"><b aria-hidden="true" style="--i:0">S</b><b aria-hidden="true" style="--i:1">p</b><b aria-hidden="true" style="--i:2">e</b><b aria-hidden="true" style="--i:3">e</b><b aria-hidden="true" style="--i:4">d</b><b aria-hidden="true" style="--i:5"> </b><b aria-hidden="true" style="--i:6">T</b><b aria-hidden="true" style="--i:7">e</b><b aria-hidden="true" style="--i:8">s</b><b aria-hidden="true" style="--i:9">t</b></span></h3>
         <p style="font-size:.85rem;color:var(--muted);margin:0"><span class="fx-pendulum" role="img" aria-label="Live gauge, download, upload and ping."><b aria-hidden="true" style="--i:0">L</b><b aria-hidden="true" style="--i:1">i</b><b aria-hidden="true" style="--i:2">v</b><b aria-hidden="true" style="--i:3">e</b><b aria-hidden="true" style="--i:4">&nbsp;</b><b aria-hidden="true" style="--i:5">g</b><b aria-hidden="true" style="--i:6">a</b><b aria-hidden="true" style="--i:7">u</b><b aria-hidden="true" style="--i:8">g</b><b aria-hidden="true" style="--i:9">e</b><b aria-hidden="true" style="--i:10">,</b><b aria-hidden="true" style="--i:11">&nbsp;</b><b aria-hidden="true" style="--i:12">d</b><b aria-hidden="true" style="--i:13">o</b><b aria-hidden="true" style="--i:14">w</b><b aria-hidden="true" style="--i:15">n</b><b aria-hidden="true" style="--i:16">l</b><b aria-hidden="true" style="--i:17">o</b><b aria-hidden="true" style="--i:18">a</b><b aria-hidden="true" style="--i:19">d</b><b aria-hidden="true" style="--i:20">,</b><b aria-hidden="true" style="--i:21">&nbsp;</b><b aria-hidden="true" style="--i:22">u</b><b aria-hidden="true" style="--i:23">p</b><b aria-hidden="true" style="--i:24">l</b><b aria-hidden="true" style="--i:25">o</b><b aria-hidden="true" style="--i:26">a</b><b aria-hidden="true" style="--i:27">d</b><b aria-hidden="true" style="--i:28">&nbsp;</b><b aria-hidden="true" style="--i:29">a</b><b aria-hidden="true" style="--i:30">n</b><b aria-hidden="true" style="--i:31">d</b><b aria-hidden="true" style="--i:32">&nbsp;</b><b aria-hidden="true" style="--i:33">p</b><b aria-hidden="true" style="--i:34">i</b><b aria-hidden="true" style="--i:35">n</b><b aria-hidden="true" style="--i:36">g</b><b aria-hidden="true" style="--i:37">.</b></span></p>
       </a>
       <a href="#/windows" class="panel" style="margin:0;padding:1.2rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .2s">
         <span style="font:9px DM Mono;color:var(--cyan)">02.3</span>
-        <h3 style="font-size:1.1rem"><span class="fx-decoder" data-text="Windows &amp; Office" role="img" aria-label="Windows &amp; Office" style="--fx-d0:'▓K#R1&amp;Q D *€£3▒▓';--fx-d8:'W1&amp;Q%D☰ € 3▒▓K#R';--fx-d16:'WinD☰*€ 3 ▓K#R1&amp;';--fx-d24:'Window3 ▓ #R1&amp;Q%';--fx-d32:'Windows &amp; O&amp;Q%D☰';--fx-d88:'Win%D☰* £ ▒▓K#R1';--fx-d94:'€£3▒▓K# 1 Q%D☰*€'">Windows &amp; Office</span></h3>
+        <h3 style="font-size:1.1rem"><span class="fx-pewpew" role="img" aria-label="Windows &amp; Office"><b aria-hidden="true" style="--i:0">W</b><b aria-hidden="true" style="--i:1">i</b><b aria-hidden="true" style="--i:2">n</b><b aria-hidden="true" style="--i:3">d</b><b aria-hidden="true" style="--i:4">o</b><b aria-hidden="true" style="--i:5">w</b><b aria-hidden="true" style="--i:6">s</b><b aria-hidden="true" style="--i:7"> </b><b aria-hidden="true" style="--i:8">&amp;</b><b aria-hidden="true" style="--i:9"> </b><b aria-hidden="true" style="--i:10">O</b><b aria-hidden="true" style="--i:11">f</b><b aria-hidden="true" style="--i:12">f</b><b aria-hidden="true" style="--i:13">i</b><b aria-hidden="true" style="--i:14">c</b><b aria-hidden="true" style="--i:15">e</b></span></h3>
         <p style="font-size:.85rem;color:var(--muted);margin:0"><span class="fx-pendulum" role="img" aria-label="ISO and Office installers from upstream."><b aria-hidden="true" style="--i:0">I</b><b aria-hidden="true" style="--i:1">S</b><b aria-hidden="true" style="--i:2">O</b><b aria-hidden="true" style="--i:3">&nbsp;</b><b aria-hidden="true" style="--i:4">a</b><b aria-hidden="true" style="--i:5">n</b><b aria-hidden="true" style="--i:6">d</b><b aria-hidden="true" style="--i:7">&nbsp;</b><b aria-hidden="true" style="--i:8">O</b><b aria-hidden="true" style="--i:9">f</b><b aria-hidden="true" style="--i:10">f</b><b aria-hidden="true" style="--i:11">i</b><b aria-hidden="true" style="--i:12">c</b><b aria-hidden="true" style="--i:13">e</b><b aria-hidden="true" style="--i:14">&nbsp;</b><b aria-hidden="true" style="--i:15">i</b><b aria-hidden="true" style="--i:16">n</b><b aria-hidden="true" style="--i:17">s</b><b aria-hidden="true" style="--i:18">t</b><b aria-hidden="true" style="--i:19">a</b><b aria-hidden="true" style="--i:20">l</b><b aria-hidden="true" style="--i:21">l</b><b aria-hidden="true" style="--i:22">e</b><b aria-hidden="true" style="--i:23">r</b><b aria-hidden="true" style="--i:24">s</b><b aria-hidden="true" style="--i:25">&nbsp;</b><b aria-hidden="true" style="--i:26">f</b><b aria-hidden="true" style="--i:27">r</b><b aria-hidden="true" style="--i:28">o</b><b aria-hidden="true" style="--i:29">m</b><b aria-hidden="true" style="--i:30">&nbsp;</b><b aria-hidden="true" style="--i:31">u</b><b aria-hidden="true" style="--i:32">p</b><b aria-hidden="true" style="--i:33">s</b><b aria-hidden="true" style="--i:34">t</b><b aria-hidden="true" style="--i:35">r</b><b aria-hidden="true" style="--i:36">e</b><b aria-hidden="true" style="--i:37">a</b><b aria-hidden="true" style="--i:38">m</b><b aria-hidden="true" style="--i:39">.</b></span></p>
       </a>
       <a href="#/apple" class="panel" style="margin:0;padding:1.2rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .2s">
         <span style="font:9px DM Mono;color:var(--cyan)">02.4</span>
-        <h3 style="font-size:1.1rem"><span class="fx-decoder" data-text="Apple Firmware" role="img" aria-label="Apple Firmware" style="--fx-d0:'▓K#R1 Q%D☰*€£3';--fx-d8:'A1&amp;Q% ☰*€£3▒▓K';--fx-d16:'AppD☰ €£3▒▓K#R';--fx-d24:'Apple 3▒▓K#R1&amp;';--fx-d32:'Apple Firm1&amp;Q%';--fx-d88:'ApQ%D *€£3▒▓K#';--fx-d94:'€£3▒▓ #R1&amp;Q%D☰'">Apple Firmware</span></h3>
+        <h3 style="font-size:1.1rem"><span class="fx-pewpew" role="img" aria-label="Apple Firmware"><b aria-hidden="true" style="--i:0">A</b><b aria-hidden="true" style="--i:1">p</b><b aria-hidden="true" style="--i:2">p</b><b aria-hidden="true" style="--i:3">l</b><b aria-hidden="true" style="--i:4">e</b><b aria-hidden="true" style="--i:5"> </b><b aria-hidden="true" style="--i:6">F</b><b aria-hidden="true" style="--i:7">i</b><b aria-hidden="true" style="--i:8">r</b><b aria-hidden="true" style="--i:9">m</b><b aria-hidden="true" style="--i:10">w</b><b aria-hidden="true" style="--i:11">a</b><b aria-hidden="true" style="--i:12">r</b><b aria-hidden="true" style="--i:13">e</b></span></h3>
         <p style="font-size:.85rem;color:var(--muted);margin:0"><span class="fx-pendulum" role="img" aria-label="IPSW search, signing status and CDN links."><b aria-hidden="true" style="--i:0">I</b><b aria-hidden="true" style="--i:1">P</b><b aria-hidden="true" style="--i:2">S</b><b aria-hidden="true" style="--i:3">W</b><b aria-hidden="true" style="--i:4">&nbsp;</b><b aria-hidden="true" style="--i:5">s</b><b aria-hidden="true" style="--i:6">e</b><b aria-hidden="true" style="--i:7">a</b><b aria-hidden="true" style="--i:8">r</b><b aria-hidden="true" style="--i:9">c</b><b aria-hidden="true" style="--i:10">h</b><b aria-hidden="true" style="--i:11">,</b><b aria-hidden="true" style="--i:12">&nbsp;</b><b aria-hidden="true" style="--i:13">s</b><b aria-hidden="true" style="--i:14">i</b><b aria-hidden="true" style="--i:15">g</b><b aria-hidden="true" style="--i:16">n</b><b aria-hidden="true" style="--i:17">i</b><b aria-hidden="true" style="--i:18">n</b><b aria-hidden="true" style="--i:19">g</b><b aria-hidden="true" style="--i:20">&nbsp;</b><b aria-hidden="true" style="--i:21">s</b><b aria-hidden="true" style="--i:22">t</b><b aria-hidden="true" style="--i:23">a</b><b aria-hidden="true" style="--i:24">t</b><b aria-hidden="true" style="--i:25">u</b><b aria-hidden="true" style="--i:26">s</b><b aria-hidden="true" style="--i:27">&nbsp;</b><b aria-hidden="true" style="--i:28">a</b><b aria-hidden="true" style="--i:29">n</b><b aria-hidden="true" style="--i:30">d</b><b aria-hidden="true" style="--i:31">&nbsp;</b><b aria-hidden="true" style="--i:32">C</b><b aria-hidden="true" style="--i:33">D</b><b aria-hidden="true" style="--i:34">N</b><b aria-hidden="true" style="--i:35">&nbsp;</b><b aria-hidden="true" style="--i:36">l</b><b aria-hidden="true" style="--i:37">i</b><b aria-hidden="true" style="--i:38">n</b><b aria-hidden="true" style="--i:39">k</b><b aria-hidden="true" style="--i:40">s</b><b aria-hidden="true" style="--i:41">.</b></span></p>
       </a>
       <a href="#/phone" class="panel" style="margin:0;padding:1.2rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .2s">
         <span style="font:9px DM Mono;color:var(--cyan)">02.5</span>
-        <h3 style="font-size:1.1rem"><span class="fx-decoder" data-text="Number Finder" role="img" aria-label="Number Finder" style="--fx-d0:'▓K#R1&amp; %D☰*€£';--fx-d8:'R1&amp;Q%D *€£3▒▓';--fx-d16:'Nu%D☰* £3▒▓K#';--fx-d24:'Numbe£ ▒▓K#R1';--fx-d32:'Number FiR1&amp;Q';--fx-d88:'NuQ%D☰ €£3▒▓K';--fx-d94:'€£3▒▓K R1&amp;Q%D'">Number Finder</span></h3>
+        <h3 style="font-size:1.1rem"><span class="fx-pewpew" role="img" aria-label="Number Finder"><b aria-hidden="true" style="--i:0">N</b><b aria-hidden="true" style="--i:1">u</b><b aria-hidden="true" style="--i:2">m</b><b aria-hidden="true" style="--i:3">b</b><b aria-hidden="true" style="--i:4">e</b><b aria-hidden="true" style="--i:5">r</b><b aria-hidden="true" style="--i:6"> </b><b aria-hidden="true" style="--i:7">F</b><b aria-hidden="true" style="--i:8">i</b><b aria-hidden="true" style="--i:9">n</b><b aria-hidden="true" style="--i:10">d</b><b aria-hidden="true" style="--i:11">e</b><b aria-hidden="true" style="--i:12">r</b></span></h3>
         <p style="font-size:.85rem;color:var(--muted);margin:0"><span class="fx-pendulum" role="img" aria-label="Local libphonenumber validation and formatting."><b aria-hidden="true" style="--i:0">L</b><b aria-hidden="true" style="--i:1">o</b><b aria-hidden="true" style="--i:2">c</b><b aria-hidden="true" style="--i:3">a</b><b aria-hidden="true" style="--i:4">l</b><b aria-hidden="true" style="--i:5">&nbsp;</b><b aria-hidden="true" style="--i:6">l</b><b aria-hidden="true" style="--i:7">i</b><b aria-hidden="true" style="--i:8">b</b><b aria-hidden="true" style="--i:9">p</b><b aria-hidden="true" style="--i:10">h</b><b aria-hidden="true" style="--i:11">o</b><b aria-hidden="true" style="--i:12">n</b><b aria-hidden="true" style="--i:13">e</b><b aria-hidden="true" style="--i:14">n</b><b aria-hidden="true" style="--i:15">u</b><b aria-hidden="true" style="--i:16">m</b><b aria-hidden="true" style="--i:17">b</b><b aria-hidden="true" style="--i:18">e</b><b aria-hidden="true" style="--i:19">r</b><b aria-hidden="true" style="--i:20">&nbsp;</b><b aria-hidden="true" style="--i:21">v</b><b aria-hidden="true" style="--i:22">a</b><b aria-hidden="true" style="--i:23">l</b><b aria-hidden="true" style="--i:24">i</b><b aria-hidden="true" style="--i:25">d</b><b aria-hidden="true" style="--i:26">a</b><b aria-hidden="true" style="--i:27">t</b><b aria-hidden="true" style="--i:28">i</b><b aria-hidden="true" style="--i:29">o</b><b aria-hidden="true" style="--i:30">n</b><b aria-hidden="true" style="--i:31">&nbsp;</b><b aria-hidden="true" style="--i:32">a</b><b aria-hidden="true" style="--i:33">n</b><b aria-hidden="true" style="--i:34">d</b><b aria-hidden="true" style="--i:35">&nbsp;</b><b aria-hidden="true" style="--i:36">f</b><b aria-hidden="true" style="--i:37">o</b><b aria-hidden="true" style="--i:38">r</b><b aria-hidden="true" style="--i:39">m</b><b aria-hidden="true" style="--i:40">a</b><b aria-hidden="true" style="--i:41">t</b><b aria-hidden="true" style="--i:42">t</b><b aria-hidden="true" style="--i:43">i</b><b aria-hidden="true" style="--i:44">n</b><b aria-hidden="true" style="--i:45">g</b><b aria-hidden="true" style="--i:46">.</b></span></p>
       </a>
     </div>
@@ -720,7 +769,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
 
   <!-- IP CHECK -->
   <section class="page" id="page-ip-check">
-    <div class="tool-head"><span class="tag">Network</span><h2><span class="fx-decoder" data-text="IP &amp; Privacy" role="img" aria-label="IP &amp; Privacy" style="--fx-d0:'▓K R &amp;Q%D☰*€';--fx-d8:'R1 Q D☰*€£3▒';--fx-d16:'IP D *€£3▒▓K';--fx-d24:'IP &amp; P3▒▓K#R';--fx-d32:'IP &amp; PrivR1&amp;';--fx-d88:'IP % ☰*€£3▒▓';--fx-d94:'€£ ▒ K#R1&amp;Q%'">IP &amp; Privacy</span></h2></div>
+    <div class="tool-head"><span class="tag">Network</span><h2><span class="fx-pewpew" role="img" aria-label="IP &amp; Privacy"><b aria-hidden="true" style="--i:0">I</b><b aria-hidden="true" style="--i:1">P</b><b aria-hidden="true" style="--i:2"> </b><b aria-hidden="true" style="--i:3">&amp;</b><b aria-hidden="true" style="--i:4"> </b><b aria-hidden="true" style="--i:5">P</b><b aria-hidden="true" style="--i:6">r</b><b aria-hidden="true" style="--i:7">i</b><b aria-hidden="true" style="--i:8">v</b><b aria-hidden="true" style="--i:9">a</b><b aria-hidden="true" style="--i:10">c</b><b aria-hidden="true" style="--i:11">y</b></span></h2></div>
     <p class="tool-sub">See public network information and browser signals visible to websites.</p>
     <div class="panel">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem">
@@ -757,7 +806,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
 
   <!-- SPEED TEST -->
   <section class="page" id="page-speed-test">
-    <div class="tool-head"><span class="tag">Performance</span><h2><span class="fx-decoder" data-text="Internet Speed Test" role="img" aria-label="Internet Speed Test" style="--fx-d0:'▓K#R1&amp;Q% ☰*€£3 ▓K#R';--fx-d8:'I1&amp;Q%D☰* £3▒▓K R1&amp;Q';--fx-d16:'Inte☰*€£ ▒▓K#R &amp;Q%D';--fx-d24:'Interne▒ K#R1&amp; %D☰*';--fx-d32:'Internet SpeQ% ☰*€£';--fx-d88:'Int%D☰*€ 3▒▓K# 1&amp;Q%';--fx-d94:'€£3▒▓K#R &amp;Q%D☰ €£3▒'">Internet Speed Test</span></h2></div>
+    <div class="tool-head"><span class="tag">Performance</span><h2><span class="fx-pewpew" role="img" aria-label="Internet Speed Test"><b aria-hidden="true" style="--i:0">I</b><b aria-hidden="true" style="--i:1">n</b><b aria-hidden="true" style="--i:2">t</b><b aria-hidden="true" style="--i:3">e</b><b aria-hidden="true" style="--i:4">r</b><b aria-hidden="true" style="--i:5">n</b><b aria-hidden="true" style="--i:6">e</b><b aria-hidden="true" style="--i:7">t</b><b aria-hidden="true" style="--i:8"> </b><b aria-hidden="true" style="--i:9">S</b><b aria-hidden="true" style="--i:10">p</b><b aria-hidden="true" style="--i:11">e</b><b aria-hidden="true" style="--i:12">e</b><b aria-hidden="true" style="--i:13">d</b><b aria-hidden="true" style="--i:14"> </b><b aria-hidden="true" style="--i:15">T</b><b aria-hidden="true" style="--i:16">e</b><b aria-hidden="true" style="--i:17">s</b><b aria-hidden="true" style="--i:18">t</b></span></h2></div>
     <p class="tool-sub">Measure latency, jitter, download and upload with a live gauge powered by Cloudflare.</p>
     <div class="panel">
       <div class="speed-wrap">
@@ -796,7 +845,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
 
   <!-- WINDOWS / OFFICE DOWNLOAD CENTER -->
   <section class="page" id="page-windows">
-    <div class="tool-head"><span class="tag">Download Center</span><h2><span class="fx-decoder" data-text="Windows &amp; Office" role="img" aria-label="Windows &amp; Office" style="--fx-d0:'▓K#R1&amp;Q D *€£3▒▓';--fx-d8:'W1&amp;Q%D☰ € 3▒▓K#R';--fx-d16:'WinD☰*€ 3 ▓K#R1&amp;';--fx-d24:'Window3 ▓ #R1&amp;Q%';--fx-d32:'Windows &amp; O&amp;Q%D☰';--fx-d88:'Win%D☰* £ ▒▓K#R1';--fx-d94:'€£3▒▓K# 1 Q%D☰*€'">Windows &amp; Office</span></h2></div>
+    <div class="tool-head"><span class="tag">Download Center</span><h2><span class="fx-pewpew" role="img" aria-label="Windows &amp; Office"><b aria-hidden="true" style="--i:0">W</b><b aria-hidden="true" style="--i:1">i</b><b aria-hidden="true" style="--i:2">n</b><b aria-hidden="true" style="--i:3">d</b><b aria-hidden="true" style="--i:4">o</b><b aria-hidden="true" style="--i:5">w</b><b aria-hidden="true" style="--i:6">s</b><b aria-hidden="true" style="--i:7"> </b><b aria-hidden="true" style="--i:8">&amp;</b><b aria-hidden="true" style="--i:9"> </b><b aria-hidden="true" style="--i:10">O</b><b aria-hidden="true" style="--i:11">f</b><b aria-hidden="true" style="--i:12">f</b><b aria-hidden="true" style="--i:13">i</b><b aria-hidden="true" style="--i:14">c</b><b aria-hidden="true" style="--i:15">e</b></span></h2></div>
     <p class="tool-sub">Choose a Windows edition, release, language and architecture, then open the source download. Office installers are loaded from the upstream project feed.</p>
     <div class="panel">
       <div class="download-toolbar">
@@ -841,7 +890,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
 
   <!-- APPLE FIRMWARE -->
   <section class="page" id="page-apple">
-    <div class="tool-head"><span class="tag">Firmware</span><h2><span class="fx-decoder" data-text="Apple Firmware" role="img" aria-label="Apple Firmware" style="--fx-d0:'▓K#R1 Q%D☰*€£3';--fx-d8:'A1&amp;Q% ☰*€£3▒▓K';--fx-d16:'AppD☰ €£3▒▓K#R';--fx-d24:'Apple 3▒▓K#R1&amp;';--fx-d32:'Apple Firm1&amp;Q%';--fx-d88:'ApQ%D *€£3▒▓K#';--fx-d94:'€£3▒▓ #R1&amp;Q%D☰'">Apple Firmware</span></h2></div>
+    <div class="tool-head"><span class="tag">Firmware</span><h2><span class="fx-pewpew" role="img" aria-label="Apple Firmware"><b aria-hidden="true" style="--i:0">A</b><b aria-hidden="true" style="--i:1">p</b><b aria-hidden="true" style="--i:2">p</b><b aria-hidden="true" style="--i:3">l</b><b aria-hidden="true" style="--i:4">e</b><b aria-hidden="true" style="--i:5"> </b><b aria-hidden="true" style="--i:6">F</b><b aria-hidden="true" style="--i:7">i</b><b aria-hidden="true" style="--i:8">r</b><b aria-hidden="true" style="--i:9">m</b><b aria-hidden="true" style="--i:10">w</b><b aria-hidden="true" style="--i:11">a</b><b aria-hidden="true" style="--i:12">r</b><b aria-hidden="true" style="--i:13">e</b></span></h2></div>
     <p class="tool-sub">Search your exact Apple device, select a firmware version, check signing status and open the original Apple CDN download.</p>
     <div class="panel">
       <div class="firmware-source-badges"><span>Live metadata · IPSW.info</span><span>Apple CDN download links</span><span>No API key required</span></div>
@@ -873,7 +922,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
 
   <!-- NUMBER -->
   <section class="page" id="page-phone">
-    <div class="tool-head"><span class="tag">Number Analysis</span><h2><span class="fx-decoder" data-text="Unknown Finder" role="img" aria-label="Unknown Finder" style="--fx-d0:'▓K#R1&amp;Q D☰*€£3';--fx-d8:'U1&amp;Q%D☰ €£3▒▓K';--fx-d16:'UnkD☰*€ 3▒▓K#R';--fx-d24:'Unkno£3 ▓K#R1&amp;';--fx-d32:'Unknown Fi1&amp;Q%';--fx-d88:'UnQ%D☰* £3▒▓K#';--fx-d94:'€£3▒▓K# 1&amp;Q%D☰'">Unknown Finder</span></h2></div>
+    <div class="tool-head"><span class="tag">Number Analysis</span><h2><span class="fx-pewpew" role="img" aria-label="Unknown Finder"><b aria-hidden="true" style="--i:0">U</b><b aria-hidden="true" style="--i:1">n</b><b aria-hidden="true" style="--i:2">k</b><b aria-hidden="true" style="--i:3">n</b><b aria-hidden="true" style="--i:4">o</b><b aria-hidden="true" style="--i:5">w</b><b aria-hidden="true" style="--i:6">n</b><b aria-hidden="true" style="--i:7"> </b><b aria-hidden="true" style="--i:8">F</b><b aria-hidden="true" style="--i:9">i</b><b aria-hidden="true" style="--i:10">n</b><b aria-hidden="true" style="--i:11">d</b><b aria-hidden="true" style="--i:12">e</b><b aria-hidden="true" style="--i:13">r</b></span></h2></div>
     <p class="tool-sub">Local numbering-plan validation using libphonenumber.</p>
     <div class="panel">
       <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem">

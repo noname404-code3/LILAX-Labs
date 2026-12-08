@@ -46,3 +46,8 @@ V23 replaces the loader title with the CSS-only Loud effect and every Limelight 
 ## Latest update — V24
 
 V24 adds CSS-only Bisect, Teletype, Cipher, Pendulum and Topographic text treatments across the hero, tool directory, workspace headings and footer. Reduced-motion settings disable the animations. See `docs/CHANGELOG-V24.md`.
+
+
+## Latest update — V25
+
+V25 replaces the Cipher treatment on all tool headings with the CSS-only Pew-Pew effect, including per-letter impact sparks, LILAX lavender/cyan accents, responsive sizing, and reduced-motion support. The hero, navigation, footer and Windows/Apple download tools remain as in V24. See `docs/CHANGELOG-V25.md`.

@@ -1,0 +1,3 @@
+LILAX Labs V25
+
+Tool headings now use the CSS-only Pew-Pew animation. All five home tool-card headings and all five workspace headings have sequential per-character indices, accent-colour sparks, and reduced-motion support. Other V24 typography effects and download panels are preserved. Service-worker shell cache: v25.
