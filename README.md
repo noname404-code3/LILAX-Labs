@@ -1,8 +1,8 @@
-# LILAX Labs — Official Index + V20 interaction fixes
+# LILAX Labs — Official Index + V21 Whiplash Wordmark
 
 This package uses the user's supplied official `index.html` as the authoritative website page. Its CSS and application JavaScript are embedded in that file; the older `style.css` and `script.js` assets from the V19 archive are retained for reference but are not loaded by this official index.
 
-## V20 updates
+## V20 and V21 updates
 
 - Replaced the archive's previous page with the supplied official index, preserving its sections, five-tool layout, Ottawa weather, footer credit, and existing visual design.
 - Fixed the navigation header to the top of the viewport. The page measures the header height at runtime so the mobile two-row navigation reserves the correct space and does not cover content.
@@ -23,3 +23,11 @@ No Cloudflare Worker or custom backend is required for these UI changes.
 ## Included assets
 
 The official index uses `assets/winter-aurora.webp` as its cinematic background. Other legacy assets and documentation from the supplied V19 archive are retained, but the official page is self-contained for CSS and application JavaScript.
+
+
+## V21 wordmark update
+
+- Replaced only the header's static LILAX text with the five-letter `fx-smear` Whiplash wordmark; the circular logo and `回路 / LABS` subtitle remain unchanged.
+- The wordmark uses the supplied staggered 2.9-second CSS keyframes, pink/cyan accent tokens, and `prefers-reduced-motion` fallback.
+- No JavaScript or external animation library was added for the effect. The 16px wordmark sizing keeps the existing compact header layout.
+- Bumped the service-worker shell cache to v21 so the new index is fetched after deployment.

@@ -25,6 +25,8 @@
   --panel-2: rgba(22, 24, 42, 0.8);
   --panel-3: rgba(12, 13, 24, 0.9);
   --ink: #f5f2ff;
+  --ink-2: #FF4FD8;
+  --ink-3: #4FF8FF;
   --muted: #9d9ab8;
   --muted-2: #6b6885;
   --line: rgba(180, 160, 255, 0.12);
@@ -81,6 +83,34 @@ svg{display:block}
 .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .brand-logo{width:32px;height:32px;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(181,140,255,.5))}
 .brand strong{display:block;font:700 16px "Space Grotesk",sans-serif;letter-spacing:.18em;line-height:1.1}
+/* LILAX Whiplash wordmark — CSS-only, staggered letter motion. */
+.fx-smear{
+  --ink: currentColor;
+  font:700 16px/1.1 "JetBrains Mono",monospace;
+  letter-spacing:.08em;
+  color:inherit;
+  display:inline-flex;
+}
+.fx-smear b{
+  font-weight:inherit;
+  display:inline-block;
+  color:var(--ink);
+  animation:fx-smear 2.9s cubic-bezier(.16,.9,.3,1) infinite;
+  animation-delay:calc(var(--i) * .07s);
+}
+.fx-smear b:nth-child(3n){color:var(--ink-3)}
+.fx-smear b:nth-child(3n+2){color:var(--ink-2)}
+@keyframes fx-smear{
+  0%{transform:translateX(-120px) scale(3.4,.68) skewX(-16deg);filter:blur(5px);opacity:0}
+  17%{transform:translateX(0) scale(1,1) skewX(0deg);filter:blur(0);opacity:1}
+  25%{transform:scale(.84,1.14)}
+  33%{transform:scale(1.06,.95)}
+  41%,72%{transform:scale(1,1);filter:blur(0);opacity:1}
+  92%,100%{transform:translateX(120px) scale(3.4,.68) skewX(16deg);filter:blur(5px);opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .fx-smear b{animation:none;transform:none;filter:none;opacity:1}
+}
 .brand small{display:block;font:8px "DM Mono",monospace;letter-spacing:.2em;color:var(--muted-2)}
 .nav-links{display:flex;align-items:center;gap:4px;margin:0 auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .nav-links::-webkit-scrollbar{display:none}
@@ -265,7 +295,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
           </linearGradient>
         </defs>
       </svg>
-      <span><strong>LILAX</strong><small>回路 / LABS</small></span>
+      <span><strong><span class="fx-smear" role="img" aria-label="L I L A X"><b aria-hidden="true" style="--i:0">L</b><b aria-hidden="true" style="--i:1">I</b><b aria-hidden="true" style="--i:2">L</b><b aria-hidden="true" style="--i:3">A</b><b aria-hidden="true" style="--i:4">X</b></span></strong><small>回路 / LABS</small></span>
     </a>
     <div class="nav-links" id="navLinks">
       <a href="#/home">Home</a>
