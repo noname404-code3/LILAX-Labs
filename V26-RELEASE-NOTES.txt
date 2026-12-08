@@ -1,0 +1,3 @@
+LILAX Labs V26 — Still-Water descriptions
+
+Replaced the five homepage tool-card Pendulum descriptions with the CSS-only Still-Water / fx-mirror reflection and floating effect. Preserved original description wording and accessible labels. Added reduced-motion support and advanced the service-worker shell cache to v26. All other V25 features and download workflows are retained.
