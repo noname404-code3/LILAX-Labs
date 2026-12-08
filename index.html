@@ -14,7 +14,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.17/bundle/libphonenumber-max.js" crossorigin="anonymous"></script>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
-   LILAX V28 — Apple beta/archive downloads, mobile navigation and About policies
+   LILAX V30 — Speedtest-inspired live meter, multi-stream tests and readable typography
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   color-scheme: dark;
@@ -749,6 +749,111 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
   .mobile-menu-toggle span { transition:none; }
 }
 
+
+/* V30 — LILAX Speedtest-inspired console and more readable typography. */
+body{font-size:16.5px}
+.nav-links a{font-size:10.5px;padding:9px 11px;letter-spacing:.08em}
+.nav-links a .fx-glitch{font-size:10.5px}
+.tool-head .tag,.section-index,.kicker{font-size:11px}
+.tool-sub{font-size:1rem;line-height:1.7}
+.hero-copy p{font-size:1.05rem}
+.btn,.outline-btn{font-size:11px}
+#page-home .tool-grid p{font-size:.9rem!important;line-height:1.7}
+.about-policy-block p,.about-policy-list{font-size:14px}
+.about-contact{font-size:13px}
+.footer-info{font-size:11px}
+input,select,textarea{font-size:14px!important}
+
+.speedtest-panel{padding:clamp(18px,3vw,30px);border:1px solid rgba(181,140,255,.22);border-radius:22px;background:linear-gradient(145deg,rgba(20,18,38,.94),rgba(8,9,18,.96));box-shadow:0 22px 70px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.025)}
+.speedtest-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:19px;border-bottom:1px solid var(--line)}
+.speedtest-server{display:flex;align-items:center;gap:11px;min-width:0}
+.speedtest-live-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:var(--green);box-shadow:0 0 13px rgba(133,235,192,.7)}
+.speedtest-server div{display:grid;gap:4px;min-width:0}
+.speedtest-server b,.speedtest-side-heading{font:700 10px "DM Mono",monospace;letter-spacing:.15em;color:#e9e3f5}
+.speedtest-server small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.speedtest-state{padding:7px 10px;border:1px solid rgba(133,235,192,.23);border-radius:99px;background:rgba(133,235,192,.055);color:var(--green);font:700 9px "DM Mono",monospace;letter-spacing:.12em;white-space:nowrap}
+.speedtest-state[data-state="running"]{color:var(--cyan);border-color:rgba(105,220,247,.26);background:rgba(105,220,247,.07)}
+.speedtest-state[data-state="error"]{color:var(--danger);border-color:rgba(255,141,158,.3);background:rgba(255,141,158,.07)}
+.speedtest-main-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(230px,.75fr);gap:clamp(15px,3vw,36px);align-items:center;padding:18px 0 8px}
+.speedtest-meter-column{min-width:0;display:flex;flex-direction:column;align-items:center}
+.speedtest-meter{position:relative;width:min(100%,520px);height:312px;margin:0 auto}
+.speedtest-gauge{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.speedtest-track,.speedtest-arc{fill:none;stroke-width:15;stroke-linecap:round}
+.speedtest-track{stroke:rgba(220,211,255,.12);stroke-dasharray:1000 1000}
+.speedtest-arc{stroke:url(#lilaxSpeedGradient);stroke-dasharray:1000 1000;stroke-dashoffset:1000;filter:url(#lilaxSpeedGlow);transition:stroke-dashoffset .22s ease-out}
+.speedtest-ticks line{stroke:rgba(218,208,244,.46);stroke-width:3;stroke-linecap:round}
+.speedtest-needle{stroke:#fff;stroke-width:4;stroke-linecap:round;transform-origin:210px 220px;transform:rotate(-90deg);filter:drop-shadow(0 0 7px rgba(181,140,255,.65));transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+.speedtest-pivot{fill:#121020;stroke:var(--violet);stroke-width:4;filter:drop-shadow(0 0 8px rgba(181,140,255,.65))}
+.speedtest-scale-label{fill:#8d86a2;font:10px "DM Mono",monospace}
+.speedtest-reading{position:absolute;left:50%;top:46%;display:flex;align-items:baseline;gap:9px;transform:translate(-50%,-50%);white-space:nowrap}
+.speedtest-reading strong{color:#fff;font:700 clamp(46px,6vw,68px)/1 "Space Grotesk",sans-serif;letter-spacing:-.07em;text-shadow:0 0 32px rgba(181,140,255,.25);font-variant-numeric:tabular-nums}
+.speedtest-reading span{color:#a9a1bb;font:12px "DM Mono",monospace}
+.speedtest-go{position:absolute;left:50%;top:73%;width:82px;height:82px;display:grid;place-items:center;transform:translate(-50%,-50%);border:2px solid rgba(222,210,255,.72);border-radius:50%;background:radial-gradient(circle at 35% 28%,#c7a8ff 0%,#9470ef 42%,#6243bb 100%);color:#fff;font:800 22px "Space Grotesk",sans-serif;letter-spacing:.08em;box-shadow:0 0 0 7px rgba(181,140,255,.08),0 8px 32px rgba(112,78,200,.4),inset 0 1px 0 rgba(255,255,255,.35);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.speedtest-go:hover{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 0 0 10px rgba(181,140,255,.1),0 12px 38px rgba(112,78,200,.5),inset 0 1px 0 rgba(255,255,255,.4);filter:brightness(1.08)}
+.speedtest-go:disabled{cursor:progress;opacity:.72;filter:saturate(.8)}
+.speedtest-go:focus-visible{outline:3px solid var(--cyan);outline-offset:8px}
+.speedtest-phase{position:absolute;left:0;right:0;top:94%;text-align:center;color:var(--cyan);font:700 9px "DM Mono",monospace;letter-spacing:.18em}
+.speedtest-progress{width:min(480px,92%);height:6px;margin:2px auto 0;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08)}
+.speedtest-progress span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--cyan));box-shadow:0 0 12px rgba(105,220,247,.32);transition:width .2s ease}
+.speedtest-status{min-height:24px;max-width:620px;margin:12px auto 0;text-align:center;color:#aaa3ba;font-size:13px;line-height:1.55}
+.speedtest-side{padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.022)}
+.speedtest-side-heading{padding-bottom:14px;margin-bottom:5px;border-bottom:1px solid var(--line)}
+.speedtest-side-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(220,211,255,.07);color:#a59db5;font-size:13px}
+.speedtest-side-row b{color:#f3edff;font:600 15px "Space Grotesk",sans-serif;white-space:nowrap}
+.speedtest-side-row em{color:#948ba5;font:10px "DM Mono",monospace;font-style:normal}
+.speedtest-side-note{display:flex;align-items:flex-start;gap:10px;margin-top:17px;padding:12px;border:1px solid rgba(105,220,247,.12);border-radius:10px;background:rgba(105,220,247,.035);color:var(--cyan)}
+.speedtest-side-note>span{font-size:17px;line-height:1.2}
+.speedtest-side-note p{margin:0;color:#a8a2b5;font-size:11px;line-height:1.65}
+.speedtest-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:16px}
+.speedtest-result{min-width:0;padding:16px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,rgba(26,23,47,.78),rgba(12,12,22,.9))}
+.speedtest-result-icon{display:grid;place-items:center;width:31px;height:31px;margin-bottom:11px;border:1px solid rgba(181,140,255,.2);border-radius:9px;background:rgba(181,140,255,.07);color:var(--cyan);font:700 18px "Space Grotesk",sans-serif}
+.speedtest-result small{display:block;color:#8e87a5;font:700 9px "DM Mono",monospace;letter-spacing:.14em}
+.speedtest-result b{display:block;margin:7px 0 4px;color:#f4efff;font:700 clamp(18px,2.3vw,24px) "Space Grotesk",sans-serif;letter-spacing:-.04em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.speedtest-result b em{color:#9d95ad;font:10px "DM Mono",monospace;font-style:normal;letter-spacing:0}
+.speedtest-result>span:last-child{color:#817b92;font-size:11px}
+.speedtest-footnote{display:flex;gap:13px;margin:15px 4px 0;color:#8f89a2;font-size:11px;line-height:1.7}
+.speedtest-footnote b{flex:0 0 auto;color:#bba8e6;font:700 9px "DM Mono",monospace;letter-spacing:.12em}
+
+@media(max-width:760px){
+  body{font-size:16px}
+  .nav-links a{font-size:10px}
+  .nav-links a .fx-glitch{font-size:10px}
+  .speedtest-panel{padding:15px 12px;border-radius:16px}
+  .speedtest-topbar{align-items:flex-start;padding-bottom:13px}
+  .speedtest-server small{font-size:11px}
+  .speedtest-main-grid{grid-template-columns:1fr;gap:12px;padding-top:10px}
+  .speedtest-meter{width:min(100%,460px);height:285px}
+  .speedtest-reading{top:45%}
+  .speedtest-go{top:72%;width:76px;height:76px;font-size:20px}
+  .speedtest-phase{top:94%}
+  .speedtest-side{padding:14px}
+  .speedtest-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+  .speedtest-result{padding:12px}
+  .speedtest-result b{font-size:21px}
+  .speedtest-footnote{font-size:10px;flex-direction:column;gap:4px}
+  .tool-sub{font-size:.98rem}
+  .about-policy-block p,.about-policy-list{font-size:13.5px}
+}
+@media(max-width:430px){
+  .speedtest-meter{height:252px}
+  .speedtest-reading strong{font-size:44px}
+  .speedtest-reading span{font-size:10px}
+  .speedtest-go{width:68px;height:68px;font-size:18px}
+  .speedtest-result{padding:10px}
+  .speedtest-result-icon{width:27px;height:27px;margin-bottom:8px}
+  .speedtest-result b{font-size:19px}
+  .speedtest-result small{font-size:8px}
+  .speedtest-status{font-size:12px}
+  .speedtest-state{font-size:8px;padding:6px 8px}
+  .nav-links a .fx-glitch{font-size:9.5px}
+}
+
+
+@media(prefers-reduced-motion:reduce){
+  .speedtest-arc,.speedtest-needle,.speedtest-progress span,.speedtest-go{transition:none!important}
+  .speedtest-go:hover{transform:translate(-50%,-50%)}
+}
+
 </style>
 </head>
 <body>
@@ -933,41 +1038,79 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
 
   <!-- SPEED TEST -->
   <section class="page" id="page-speed-test">
-    <div class="tool-head"><span class="tag">Performance</span><h2><span class="fx-pewpew" role="img" aria-label="Internet Speed Test"><b aria-hidden="true" style="--i:0">I</b><b aria-hidden="true" style="--i:1">n</b><b aria-hidden="true" style="--i:2">t</b><b aria-hidden="true" style="--i:3">e</b><b aria-hidden="true" style="--i:4">r</b><b aria-hidden="true" style="--i:5">n</b><b aria-hidden="true" style="--i:6">e</b><b aria-hidden="true" style="--i:7">t</b><b aria-hidden="true" style="--i:8"> </b><b aria-hidden="true" style="--i:9">S</b><b aria-hidden="true" style="--i:10">p</b><b aria-hidden="true" style="--i:11">e</b><b aria-hidden="true" style="--i:12">e</b><b aria-hidden="true" style="--i:13">d</b><b aria-hidden="true" style="--i:14"> </b><b aria-hidden="true" style="--i:15">T</b><b aria-hidden="true" style="--i:16">e</b><b aria-hidden="true" style="--i:17">s</b><b aria-hidden="true" style="--i:18">t</b></span></h2></div>
-    <p class="tool-sub">Measure latency, jitter, download and upload with a live gauge powered by Cloudflare.</p>
-    <div class="panel">
-      <div class="speed-wrap">
-        <div class="speed-gauge-box">
-          <svg class="speed-svg" viewBox="0 0 280 220">
-            <defs>
-              <linearGradient id="speedGrad" x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0%" stop-color="#8d69f2"/><stop offset="100%" stop-color="#69dcf7"/>
-              </linearGradient>
-            </defs>
-            <circle class="gauge-track" cx="140" cy="140" r="100"/>
-            <circle class="gauge-arc" id="gArc" cx="140" cy="140" r="100"/>
-            <line class="gauge-needle" id="gNeedle" x1="140" x2="140" y1="140" y2="50"/>
-            <circle class="gauge-center" cx="140" cy="140" r="8"/>
-          </svg>
-          <div class="speed-readout">
-            <div class="speed-val" id="sVal">0.0</div>
-            <span class="speed-unit">Mbps</span>
-          </div>
-          <div class="speed-phase" id="sPhase">READY</div>
+    <div class="tool-head">
+      <span class="tag">Performance</span>
+      <h2><span class="fx-pewpew" role="img" aria-label="Internet Speed Test"><b aria-hidden="true" style="--i:0">I</b><b aria-hidden="true" style="--i:1">n</b><b aria-hidden="true" style="--i:2">t</b><b aria-hidden="true" style="--i:3">e</b><b aria-hidden="true" style="--i:4">r</b><b aria-hidden="true" style="--i:5">n</b><b aria-hidden="true" style="--i:6">e</b><b aria-hidden="true" style="--i:7">t</b><b aria-hidden="true" style="--i:8"> </b><b aria-hidden="true" style="--i:9">S</b><b aria-hidden="true" style="--i:10">p</b><b aria-hidden="true" style="--i:11">e</b><b aria-hidden="true" style="--i:12">e</b><b aria-hidden="true" style="--i:13">d</b><b aria-hidden="true" style="--i:14"> </b><b aria-hidden="true" style="--i:15">T</b><b aria-hidden="true" style="--i:16">e</b><b aria-hidden="true" style="--i:17">s</b><b aria-hidden="true" style="--i:18">t</b></span></h2>
+    </div>
+    <p class="tool-sub">Check your connection with live latency, jitter, download and upload measurements. The test automatically uses Cloudflare's edge network.</p>
+
+    <div class="speedtest-panel">
+      <div class="speedtest-topbar">
+        <div class="speedtest-server">
+          <span class="speedtest-live-dot" aria-hidden="true"></span>
+          <div><b>TEST SERVER</b><small>Cloudflare Edge Network · Automatically routed</small></div>
         </div>
-        <div class="speed-controls">
-          <button class="btn btn-primary" id="startSpeed">Start test</button>
-          <div class="speed-bar"><div class="speed-bar-fill" id="sProg"></div></div>
-          <p style="font:10px DM Mono;color:var(--muted-2);margin:0" id="sStatus">Close other downloads for accurate results.</p>
-        </div>
+        <span class="speedtest-state" id="speedState">READY</span>
       </div>
-      <div class="speed-results">
-        <div class="speed-res"><small>PING</small><b id="rPing">— <em>ms</em></b></div>
-        <div class="speed-res"><small>JITTER</small><b id="rJitter">— <em>ms</em></b></div>
-        <div class="speed-res"><small>DOWNLOAD</small><b id="rDown">— <em>Mbps</em></b></div>
-        <div class="speed-res"><small>UPLOAD</small><b id="rUp">— <em>Mbps</em></b></div>
+
+      <div class="speedtest-main-grid">
+        <div class="speedtest-meter-column">
+          <div class="speedtest-meter" aria-label="Live speedometer">
+            <svg class="speedtest-gauge" viewBox="0 0 420 270" role="img" aria-label="Speed meter from zero to one thousand megabits per second">
+              <defs>
+                <linearGradient id="lilaxSpeedGradient" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#8d69f2"/>
+                  <stop offset="55%" stop-color="#b58cff"/>
+                  <stop offset="100%" stop-color="#69dcf7"/>
+                </linearGradient>
+                <filter id="lilaxSpeedGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <path class="speedtest-track" d="M 45 220 A 165 165 0 0 1 375 220" pathLength="1000"/>
+              <path class="speedtest-arc" id="speedGaugeArc" d="M 45 220 A 165 165 0 0 1 375 220" pathLength="1000"/>
+              <g class="speedtest-ticks" aria-hidden="true">
+                <line x1="45" y1="220" x2="60" y2="220"/>
+                <line x1="210" y1="55" x2="210" y2="73"/>
+                <line x1="375" y1="220" x2="360" y2="220"/>
+                <line x1="90" y1="105" x2="103" y2="118"/>
+                <line x1="330" y1="105" x2="317" y2="118"/>
+              </g>
+              <line class="speedtest-needle" id="speedNeedle" x1="210" y1="220" x2="210" y2="88"/>
+              <circle class="speedtest-pivot" cx="210" cy="220" r="9"/>
+              <text class="speedtest-scale-label" x="38" y="244">0</text>
+              <text class="speedtest-scale-label" x="210" y="34" text-anchor="middle">500</text>
+              <text class="speedtest-scale-label" x="382" y="244" text-anchor="end">1000+ Mbps</text>
+            </svg>
+            <div class="speedtest-reading" aria-live="polite" aria-atomic="true">
+              <strong id="speedValue">—</strong><span id="speedUnit">Mbps</span>
+            </div>
+            <button class="speedtest-go" id="speedStart" type="button" aria-label="Start internet speed test">GO</button>
+            <div class="speedtest-phase" id="speedPhase">READY TO TEST</div>
+          </div>
+          <div class="speedtest-progress" role="progressbar" aria-label="Speed test progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="speedProgressTrack">
+            <span id="speedProgress"></span>
+          </div>
+          <p class="speedtest-status" id="speedStatus" role="status" aria-live="polite">Press GO to measure your connection. Close other downloads for a more consistent result.</p>
+        </div>
+
+        <aside class="speedtest-side" aria-label="Test information">
+          <div class="speedtest-side-heading">CONNECTION QUALITY</div>
+          <div class="speedtest-side-row"><span>Idle latency</span><b id="speedSidePing">— <em>ms</em></b></div>
+          <div class="speedtest-side-row"><span>Jitter</span><b id="speedSideJitter">— <em>ms</em></b></div>
+          <div class="speedtest-side-row"><span>Current phase</span><b id="speedSidePhase">Ready</b></div>
+          <div class="speedtest-side-note"><span aria-hidden="true">ⓘ</span><p>For best results, pause downloads, VPNs and streaming on other devices while the test is running.</p></div>
+        </aside>
+      </div>
+
+      <div class="speedtest-results" aria-live="polite">
+        <div class="speedtest-result"><span class="speedtest-result-icon" aria-hidden="true">↘</span><small>DOWNLOAD</small><b id="speedDownload">— <em>Mbps</em></b><span>Receiving data</span></div>
+        <div class="speedtest-result"><span class="speedtest-result-icon" aria-hidden="true">↗</span><small>UPLOAD</small><b id="speedUpload">— <em>Mbps</em></b><span>Sending data</span></div>
+        <div class="speedtest-result"><span class="speedtest-result-icon" aria-hidden="true">◷</span><small>PING</small><b id="speedPing">— <em>ms</em></b><span>Idle response time</span></div>
+        <div class="speedtest-result"><span class="speedtest-result-icon" aria-hidden="true">≈</span><small>JITTER</small><b id="speedJitter">— <em>ms</em></b><span>Latency variation</span></div>
       </div>
     </div>
+    <div class="speedtest-footnote"><b>TEST METHOD</b><span>Multiple parallel data transfers to Cloudflare's edge network. Network routing automatically directs each request to a nearby edge location. Cloudflare may use completed measurements for aggregated connectivity insights; LILAX does not store your test results.</span></div>
   </section>
 
   <!-- WINDOWS / OFFICE DOWNLOAD CENTER -->
@@ -1489,70 +1632,268 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
   };
   if($('#ipAddr')) { loadIP(); $('#refreshIp')?.addEventListener('click', loadIP); }
 
-  /* ── Speed Test (Live Stream) ───────────────────────────────────────── */
-  (function() {
-    const start = $('#startSpeed'); if(!start) return;
-    const gArc = $('#gArc'), gNeedle = $('#gNeedle'), sVal = $('#sVal'), sPhase = $('#sPhase'), sProg = $('#sProg');
-    const rPing = $('#rPing'), rJitter = $('#rJitter'), rDown = $('#rDown'), rUp = $('#rUp');
+  /* ── LILAX Speed Test — multi-stream Cloudflare edge measurement ──────── */
+  (function initLilaxSpeedTest() {
+    const startButton = $('#speedStart');
+    if (!startButton) return;
 
-    const setGauge = (val, max) => {
-      const pct = Math.min(1, Math.max(0, val/max));
-      gArc.style.strokeDasharray = `${pct * 471} 999`;
-      gNeedle.style.transform = `rotate(${-135 + pct * 270}deg)`;
-      sVal.textContent = val.toFixed(1);
+    const speedTargets = [
+      'https://t0.speed.cloudflare.com',
+      'https://t1.speed.cloudflare.com',
+      'https://t2.speed.cloudflare.com',
+      'https://t3.speed.cloudflare.com'
+    ];
+    const pingTarget = 'https://speed.cloudflare.com';
+    const TEST_WINDOW_MS = 7000;
+    const DOWNLOAD_CHUNK_BYTES = 4 * 1024 * 1024;
+    const UPLOAD_CHUNK_BYTES = 2 * 1024 * 1024;
+    const speedState = $('#speedState');
+    const speedValue = $('#speedValue');
+    const speedUnit = $('#speedUnit');
+    const speedPhase = $('#speedPhase');
+    const progressBar = $('#speedProgress');
+    const progressTrack = $('#speedProgressTrack');
+    const speedStatus = $('#speedStatus');
+    const speedSidePing = $('#speedSidePing');
+    const speedSideJitter = $('#speedSideJitter');
+    const speedSidePhase = $('#speedSidePhase');
+    const speedArc = $('#speedGaugeArc');
+    const speedNeedle = $('#speedNeedle');
+    const metricNodes = {
+      ping: $('#speedPing'), jitter: $('#speedJitter'),
+      download: $('#speedDownload'), upload: $('#speedUpload')
+    };
+    let isRunning = false;
+
+    const fmt = (value) => Number.isFinite(value)
+      ? (value < 10 ? value.toFixed(2) : value.toFixed(1)) : '—';
+    const setMetric = (node, value, unit) => {
+      if (node) node.innerHTML = `${fmt(value)} <em>${unit}</em>`;
+    };
+    const setPhase = (label, percent, state = 'running') => {
+      if (speedPhase) speedPhase.textContent = label.toUpperCase();
+      if (speedSidePhase) speedSidePhase.textContent = label;
+      if (speedState) {
+        speedState.textContent = state === 'running' ? 'TEST RUNNING' : state === 'error' ? 'TEST ERROR' : state === 'done' ? 'COMPLETE' : 'READY';
+        speedState.dataset.state = state;
+      }
+      if (progressBar) progressBar.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+      if (progressTrack) progressTrack.setAttribute('aria-valuenow', String(Math.round(Math.max(0, Math.min(100, percent)))));
+    };
+    const setGauge = (value, unit, mode) => {
+      if (speedValue) speedValue.textContent = Number.isFinite(value) ? fmt(value) : '—';
+      if (speedUnit) speedUnit.textContent = unit;
+      let ratio = 0;
+      if (Number.isFinite(value)) {
+        ratio = mode === 'ping'
+          ? 1 - Math.min(Math.max(value, 0), 200) / 200
+          : Math.log1p(Math.max(value, 0)) / Math.log1p(1000);
+      }
+      ratio = Math.max(0, Math.min(1, ratio));
+      if (speedArc) speedArc.style.strokeDashoffset = String(1000 * (1 - ratio));
+      if (speedNeedle) speedNeedle.style.transform = `rotate(${-90 + ratio * 180}deg)`;
+    };
+    const makeNonce = () => `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+    const median = (values) => {
+      const sorted = [...values].sort((a, b) => a - b);
+      const middle = Math.floor(sorted.length / 2);
+      return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+    };
+    const cloudflareError = (status) => {
+      if (status === 401 || status === 403) {
+        return `The Cloudflare measurement endpoint rejected this request (HTTP ${status}). The newer Network Quality API may require an authorized server-side token service. No secret is embedded in this public website.`;
+      }
+      if (status === 429) return 'The Cloudflare measurement endpoint is temporarily rate-limiting requests. Please try again later.';
+      return `The Cloudflare measurement endpoint returned HTTP ${status}. Please retry in a moment.`;
     };
 
-    start.addEventListener('click', async () => {
-      start.disabled = true; start.textContent = 'Testing…';
-      sPhase.textContent = 'LATENCY'; sProg.style.width = '10%';
-      setGauge(0, 1);
-      
-      const samples = [];
-      for(let i=0; i<5; i++) {
-        const t = performance.now();
-        try { await fetch('https://speed.cloudflare.com/__down?bytes=0', {mode:'cors'}); samples.push(performance.now()-t); } catch {}
-      }
-      const ping = samples.reduce((a,b)=>a+b,0)/samples.length || 0;
-      const jitter = samples.slice(1).reduce((a,v,i)=>a+Math.abs(v-samples[i]),0)/(samples.length-1) || 0;
-      rPing.innerHTML = `${ping.toFixed(1)} <em>ms</em>`;
-      rJitter.innerHTML = `${jitter.toFixed(1)} <em>ms</em>`;
-      sProg.style.width = '30%';
-
-      sPhase.textContent = 'DOWNLOAD';
-      try {
-        const res = await fetch('https://speed.cloudflare.com/__down?bytes=25000000', {mode:'cors'});
-        const reader = res.body.getReader();
-        let received = 0;
-        const startTime = performance.now();
-        while(true) {
-          const {done, value} = await reader.read();
-          if(done) break;
-          received += value.length;
-          const elapsed = (performance.now() - startTime) / 1000;
-          const mbps = (received * 8) / elapsed / 1000000;
-          setGauge(mbps, 200);
-          sVal.textContent = mbps.toFixed(1);
+    function transferRequest({ url, method = 'GET', body = null, direction, signal, onBytes }) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        let settled = false;
+        let lastLoaded = 0;
+        const track = (loaded) => {
+          const current = Math.max(0, Number(loaded) || 0);
+          const delta = Math.max(0, current - lastLoaded);
+          lastLoaded = Math.max(lastLoaded, current);
+          if (delta > 0) onBytes(delta);
+        };
+        const cleanup = () => {
+          signal?.removeEventListener('abort', abortRequest);
+        };
+        const finishError = (error) => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          reject(error);
+        };
+        const abortRequest = () => {
+          try { xhr.abort(); } catch {}
+          finishError(new Error('Measurement request aborted.'));
+        };
+        if (signal?.aborted) {
+          reject(new Error('Measurement request aborted.'));
+          return;
         }
-        const totalElapsed = (performance.now() - startTime) / 1000;
-        const finalDown = (received * 8) / totalElapsed / 1000000;
-        rDown.innerHTML = `${finalDown.toFixed(1)} <em>Mbps</em>`;
-        setGauge(finalDown, 200);
-      } catch { rDown.innerHTML = `— <em>Mbps</em>`; }
-      sProg.style.width = '80%';
+        try {
+          xhr.open(method, url, true);
+          xhr.timeout = 30000;
+          xhr.responseType = direction === 'download' ? 'arraybuffer' : 'text';
+          if (direction === 'upload') xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+          if (direction === 'download') xhr.addEventListener('progress', (event) => track(event.loaded));
+          if (direction === 'upload') xhr.upload.addEventListener('progress', (event) => track(event.loaded));
+          xhr.addEventListener('load', () => {
+            if (settled) return;
+            if (xhr.status < 200 || xhr.status >= 300) {
+              finishError(new Error(cloudflareError(xhr.status)));
+              return;
+            }
+            if (direction === 'download') track(xhr.response?.byteLength || lastLoaded);
+            else track(body?.byteLength || body?.size || lastLoaded);
+            settled = true;
+            cleanup();
+            resolve();
+          });
+          xhr.addEventListener('error', () => finishError(new Error('Network or CORS error while reaching the Cloudflare test server. Check your connection or browser extensions.')));
+          xhr.addEventListener('timeout', () => finishError(new Error('A transfer timed out because the server stopped sending or receiving data.')));
+          xhr.addEventListener('abort', () => finishError(new Error('Measurement request aborted.')));
+          signal?.addEventListener('abort', abortRequest, { once: true });
+          xhr.send(body);
+        } catch (error) {
+          finishError(new Error(error?.message || 'Could not start a measurement request.'));
+        }
+      });
+    }
 
-      sPhase.textContent = 'UPLOAD';
+    async function measureLatency() {
+      const samples = [];
+      for (let index = 0; index < 8; index += 1) {
+        const started = performance.now();
+        const response = await fetch(`${pingTarget}/__down?bytes=0&lilax=${makeNonce()}`, {
+          method: 'GET', cache: 'no-store', mode: 'cors', credentials: 'omit'
+        });
+        if (!response.ok) throw new Error(cloudflareError(response.status));
+        await response.arrayBuffer();
+        const elapsed = Math.max(0.1, performance.now() - started);
+        samples.push(elapsed);
+        setGauge(median(samples), 'ms', 'ping');
+        setPhase('Ping + jitter', 4 + ((index + 1) / 8) * 18);
+        if (speedStatus) speedStatus.textContent = `Latency sample ${index + 1} of 8 · ${fmt(elapsed)} ms`;
+        if (index < 7) await wait(110);
+      }
+      const ping = median(samples);
+      const differences = samples.slice(1).map((value, index) => Math.abs(value - samples[index]));
+      const jitter = differences.reduce((sum, value) => sum + value, 0) / Math.max(1, differences.length);
+      setMetric(metricNodes.ping, ping, 'ms');
+      setMetric(metricNodes.jitter, jitter, 'ms');
+      if (speedSidePing) speedSidePing.innerHTML = `${fmt(ping)} <em>ms</em>`;
+      if (speedSideJitter) speedSideJitter.innerHTML = `${fmt(jitter)} <em>ms</em>`;
+      return { ping, jitter };
+    }
+
+    function createRandomPayload(size) {
+      const payload = new Uint8Array(size);
+      if (window.crypto?.getRandomValues) {
+        for (let offset = 0; offset < size; offset += 65536) {
+          window.crypto.getRandomValues(payload.subarray(offset, Math.min(offset + 65536, size)));
+        }
+      } else {
+        for (let index = 0; index < size; index += 1) payload[index] = Math.floor(Math.random() * 256);
+      }
+      return payload;
+    }
+
+    async function measureBandwidth(direction, baseProgress) {
+      const controller = new AbortController();
+      const started = performance.now();
+      const isDownload = direction === 'download';
+      const chunkSize = isDownload ? DOWNLOAD_CHUNK_BYTES : UPLOAD_CHUNK_BYTES;
+      const payload = isDownload ? null : createRandomPayload(chunkSize);
+      let totalBytes = 0;
+      let active = true;
+      const failures = [];
+      const addBytes = (amount) => { totalBytes += amount; };
+      const workers = speedTargets.map(async (host) => {
+        while (active && !controller.signal.aborted) {
+          const endpoint = isDownload ? '__down' : '__up';
+          const url = `https://${host}/${endpoint}?bytes=${chunkSize}&lilax=${makeNonce()}`;
+          try {
+            await transferRequest({
+              url,
+              method: isDownload ? 'GET' : 'POST',
+              body: payload,
+              direction,
+              signal: controller.signal,
+              onBytes: addBytes
+            });
+          } catch (error) {
+            if (active && !controller.signal.aborted && !/aborted/i.test(error.message)) failures.push(error);
+            break;
+          }
+        }
+      });
+
+      const timer = setInterval(() => {
+        const elapsed = Math.max((performance.now() - started) / 1000, 0.05);
+        const currentMbps = (totalBytes * 8) / elapsed / 1_000_000;
+        if (totalBytes > 0) setGauge(currentMbps, 'Mbps', direction);
+        const phaseProgress = Math.min(1, (performance.now() - started) / TEST_WINDOW_MS);
+        setPhase(isDownload ? 'Download test' : 'Upload test', baseProgress + phaseProgress * 28);
+        if (speedStatus) speedStatus.textContent = `${isDownload ? 'Receiving' : 'Sending'} data across ${speedTargets.length} parallel connections · ${fmt(currentMbps)} Mbps`;
+      }, 180);
+
+      await Promise.race([wait(TEST_WINDOW_MS), Promise.all(workers)]);
+      active = false;
+      controller.abort();
+      clearInterval(timer);
+      await Promise.allSettled(workers);
+      const elapsed = Math.max((performance.now() - started) / 1000, 0.1);
+      if (!totalBytes) {
+        throw failures[0] || new Error('No transfer data was received. The test endpoint may be unavailable or blocked by the network.');
+      }
+      return (totalBytes * 8) / elapsed / 1_000_000;
+    }
+
+    async function runSpeedTest() {
+      if (isRunning) return;
+      isRunning = true;
+      startButton.disabled = true;
+      startButton.textContent = '…';
+      startButton.setAttribute('aria-label', 'Speed test running');
+      Object.values(metricNodes).forEach((node, index) => setMetric(node, NaN, index < 2 ? 'ms' : 'Mbps'));
+      if (speedSidePing) speedSidePing.innerHTML = '— <em>ms</em>';
+      if (speedSideJitter) speedSideJitter.innerHTML = '— <em>ms</em>';
+      setGauge(0, 'Mbps', 'download');
+      setPhase('Connecting', 0);
+      if (speedStatus) speedStatus.textContent = 'Connecting to Cloudflare edge measurement servers…';
+      let pingComplete = false;
+      let downloadComplete = false;
       try {
-        const payload = new Blob([new Uint8Array(5*1024*1024)]);
-        const t = performance.now();
-        await fetch('https://speed.cloudflare.com/__up', {method:'POST', body:payload, mode:'cors'});
-        const up = (payload.size * 8) / ((performance.now()-t)/1000) / 1000000;
-        rUp.innerHTML = `${up.toFixed(1)} <em>Mbps</em>`;
-        setGauge(up, 200);
-      } catch { rUp.innerHTML = `— <em>Mbps</em>`; }
+        await measureLatency();
+        pingComplete = true;
+        const download = await measureBandwidth('download', 24);
+        setMetric(metricNodes.download, download, 'Mbps');
+        setGauge(download, 'Mbps', 'download');
+        downloadComplete = true;
+        const upload = await measureBandwidth('upload', 54);
+        setMetric(metricNodes.upload, upload, 'Mbps');
+        setGauge(upload, 'Mbps', 'upload');
+        setPhase('Test complete', 100, 'done');
+        if (speedStatus) speedStatus.textContent = `Complete · Download ${fmt(download)} Mbps · Upload ${fmt(upload)} Mbps · Ping ${fmt(Number((metricNodes.ping?.textContent || '').split(' ')[0]))} ms.`;
+      } catch (error) {
+        setPhase('Test stopped', 100, 'error');
+        if (speedStatus) speedStatus.textContent = `${error.message} ${pingComplete ? (downloadComplete ? 'Your completed measurements are kept above.' : 'Latency results are available above.') : 'No complete test result was recorded.'}`;
+        console.warn('LILAX speed test stopped:', error);
+      } finally {
+        isRunning = false;
+        startButton.disabled = false;
+        startButton.textContent = 'GO';
+        startButton.setAttribute('aria-label', 'Run speed test again');
+      }
+    }
 
-      sProg.style.width = '100%'; sPhase.textContent = 'COMPLETE';
-      start.disabled = false; start.textContent = 'Run again';
-    });
+    startButton.addEventListener('click', runSpeedTest);
   })();
 
   /* Footer wordmark animation is CSS-only (fx-topographic). */
@@ -1570,6 +1911,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
 })();
 </script>
 
-<script src="downloads.js?v=26"></script>
+<script src="downloads.js?v=30"></script>
 </body>
 </html>
