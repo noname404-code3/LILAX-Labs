@@ -129,44 +129,6 @@ createWinterSnow();
   }
 })();
 
-/* Seasonal Santa flyby: a five-second horizontal pass at a randomized screen height. */
-(function initSantaFlyby() {
-  const sleigh = $("#santaFlyby");
-  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  if (!sleigh || reducedMotion || Date.now() >= NEW_YEAR_AT) return;
-
-  const flyDuration = 5000;
-  function launchSanta() {
-    if (Date.now() >= NEW_YEAR_AT || document.visibilityState !== "visible") return;
-    sleigh.classList.remove("is-flying", "fly-left", "fly-right");
-
-    // Keep the entire sleigh in view and vary its flight lane from near the top to near the bottom.
-    const safeTop = 76;
-    const safeBottom = 152;
-    const maxTop = Math.max(safeTop, window.innerHeight - safeBottom);
-    const randomTop = safeTop + Math.random() * Math.max(0, maxTop - safeTop);
-    sleigh.style.top = `${Math.round(randomTop)}px`;
-
-    const direction = Math.random() < 0.5 ? "fly-left" : "fly-right";
-    void sleigh.offsetWidth; // Restart the transform-only CSS animation.
-    sleigh.classList.add("is-flying", direction);
-    window.setTimeout(() => sleigh.classList.remove("is-flying", direction), flyDuration + 150);
-  }
-
-  function scheduleNextFlight() {
-    // Vary the interval around ten seconds; Santa remains visible for five seconds per pass.
-    const nextDelay = 8000 + Math.random() * 4000;
-    window.setTimeout(() => {
-      launchSanta();
-      if (Date.now() < NEW_YEAR_AT) scheduleNextFlight();
-    }, nextDelay);
-  }
-
-  window.setTimeout(() => {
-    launchSanta();
-    scheduleNextFlight();
-  }, 1600 + Math.random() * 4200);
-})();
 
 /* Ottawa clock: fixed to America/Toronto, 12-hour digital matrix display. */
 function matrixClockMarkup(now) {

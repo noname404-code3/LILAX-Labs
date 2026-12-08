@@ -31,3 +31,8 @@ The official index uses `assets/winter-aurora.webp` as its cinematic background.
 - The wordmark uses the supplied staggered 2.9-second CSS keyframes, pink/cyan accent tokens, and `prefers-reduced-motion` fallback.
 - No JavaScript or external animation library was added for the effect. The 16px wordmark sizing keeps the existing compact header layout.
 - Bumped the service-worker shell cache to v21 so the new index is fetched after deployment.
+
+
+## Latest update — V22
+
+V22 adds the CSS-only Limelight nav animation, removes Santa, and restores the Windows/Office and Apple firmware selection/download panels. See `docs/CHANGELOG-V22.md`.

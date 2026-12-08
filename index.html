@@ -60,11 +60,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 img{display:block;max-width:100%}
 svg{display:block}
 
-/* ── Snow & Santa: viewport overlays ──────────────────────────────────── */
+/* ── Snow: viewport overlay ─────────────────────────────────────────── */
 #snow-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;opacity:.72}
-.santa-flyby{position:fixed;top:0;left:0;width:clamp(210px,26vw,360px);max-width:calc(100vw - 24px);height:auto;pointer-events:none;z-index:90;opacity:0;visibility:hidden;filter:drop-shadow(0 7px 14px rgba(181,140,255,.22));contain:layout paint;will-change:transform,opacity}
-.santa-flyby svg{display:block;width:100%;height:auto;overflow:visible}
-.santa-flyby.is-flying{visibility:visible}
 
 /* ── Loader ───────────────────────────────────────────────────────────── */
 .site-loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;align-content:center;gap:0;background:#05050a;overflow:hidden;transition:opacity .8s ease,visibility .8s ease}
@@ -247,6 +244,110 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
   .weather-current { flex-direction: column; text-align: center; }
   .weather-details { grid-template-columns: 1fr 1fr; }
 }
+
+
+/* ── Limelight navigation sweep: CSS-only, theme-aware ─────────────────── */
+.fx-spotlight{
+  --ink:var(--nav-ink,currentColor);
+  --ink-2:var(--violet);
+  --ink-3:var(--cyan);
+  display:inline-block;
+  font:inherit;
+  line-height:1.2;
+  letter-spacing:.08em;
+  white-space:nowrap;
+  background:radial-gradient(3.5ch 100% at 50% 50%,var(--ink) 20%,color-mix(in srgb,var(--ink) 14%,transparent) 75%) 0 0 / 300% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:fx-spotlight 3.4s ease-in-out infinite alternate;
+}
+@keyframes fx-spotlight{0%{background-position:100% 0}100%{background-position:0% 0}}
+.nav-links a{--nav-ink:var(--muted)}
+.nav-links a:hover{--nav-ink:var(--ink)}
+.nav-links a.active{--nav-ink:var(--cyan)}
+@media(prefers-reduced-motion:reduce){
+  .fx-spotlight{animation:none;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--nav-ink,currentColor)}
+}
+
+/* ── Windows / Office and Apple firmware download workspaces ──────────── */
+.download-toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.download-toolbar p{margin:5px 0 0;color:var(--muted);font-size:.86rem;max-width:66ch}
+.feed-status{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025);font:10px "DM Mono",monospace;color:var(--muted);margin-bottom:16px}
+.feed-status small{margin-left:auto;color:var(--muted-2)}
+.feed-dot{width:7px;height:7px;border-radius:50%;background:var(--warm);box-shadow:0 0 8px currentColor;flex:0 0 auto}
+.feed-dot.good{background:var(--green)}.feed-dot.bad{background:var(--danger)}
+.resource-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:0 0 18px;padding-bottom:9px}
+.resource-tab{padding:9px 13px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font:10px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.025)}
+.resource-tab:hover{border-color:var(--line-strong);color:var(--ink)}
+.resource-tab.active{border-color:rgba(105,220,247,.42);color:var(--cyan);background:rgba(105,220,247,.08)}
+.resource-panel[hidden]{display:none!important}
+.resource-panel{animation:panelIn .3s var(--ease-out) both}
+.resource-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}
+.resource-controls label,.firmware-field{display:grid;gap:7px;color:var(--muted);font:9px "DM Mono",monospace;letter-spacing:.09em;text-transform:uppercase}
+.resource-controls select,.firmware-field select,.firmware-field input,.firmware-version-select{width:100%;min-width:0;min-height:42px;padding:9px 11px;border:1px solid var(--line-strong);border-radius:9px;background:#111220;color:var(--ink);font:11px "DM Mono",monospace;letter-spacing:0;text-transform:none}
+.download-resource-card{padding:17px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,rgba(181,140,255,.07),rgba(105,220,247,.035));min-width:0}
+.resource-kicker{display:block;color:var(--violet);font:9px "DM Mono",monospace;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.download-resource-card h4{font:600 1.12rem "Space Grotesk",sans-serif;color:var(--ink);margin:0 0 7px;overflow-wrap:anywhere}
+.download-resource-card p{font-size:.84rem;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.resource-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.resource-download,.resource-secondary,.small-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border-radius:9px;text-decoration:none;font:10px "DM Mono",monospace;letter-spacing:.06em}
+.resource-download{color:#070711;background:linear-gradient(115deg,var(--violet),var(--cyan));font-weight:700;border:1px solid transparent}
+.resource-secondary{color:var(--ink);border:1px solid var(--line-strong);background:rgba(255,255,255,.025)}
+.resource-download:hover,.resource-secondary:hover,.small-btn:hover{filter:brightness(1.12)}
+.source-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:13px}
+.source-links a,.firmware-source-actions a{font:9px "DM Mono",monospace;color:var(--cyan);text-decoration:none}
+.source-links a:hover,.firmware-source-actions a:hover{text-decoration:underline}
+.resource-warning,.downloads-disclaimer,.firmware-safety-note{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);color:var(--muted);font-size:.78rem;line-height:1.65}
+.office-intro{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.office-badge{width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:rgba(181,140,255,.14);border:1px solid var(--line-strong);font:700 16px "Space Grotesk",sans-serif;color:var(--violet)}
+.office-intro b{font-size:1rem}.office-intro p{margin:4px 0 0;color:var(--muted);font-size:.82rem}
+.office-link-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.office-link-row:last-child{border-bottom:0}.office-link-row b{display:block;font:11px "DM Mono",monospace;color:var(--ink)}
+.office-link-row small{display:block;color:var(--muted);font-size:.78rem;margin-top:4px}
+.office-buttons{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.office-buttons a{padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;color:var(--cyan);font:9px "DM Mono",monospace;text-decoration:none}
+.office-buttons a:hover{background:rgba(105,220,247,.08)}
+.firmware-source-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.firmware-source-badges span{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font:8px "DM Mono",monospace;letter-spacing:.08em}
+.firmware-search-card{padding:16px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.02)}
+.firmware-search-title{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.firmware-search-title b{display:block;font:600 1rem "Space Grotesk",sans-serif}
+.firmware-search-title small{display:block;color:var(--muted);font-size:.78rem;margin-top:3px}
+.firmware-search-icon{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:10px;color:var(--violet);font-size:19px}
+.firmware-search-controls{display:grid;grid-template-columns:minmax(160px,.8fr) minmax(220px,1.3fr) auto;gap:10px;align-items:end}
+.firmware-search-controls .btn{min-height:42px}
+.firmware-inline-status{margin:12px 0;color:var(--muted);font:10px "DM Mono",monospace;line-height:1.6}
+.firmware-inline-status[data-state="error"]{color:var(--danger)}.firmware-inline-status[data-state="success"]{color:var(--green)}.firmware-inline-status[data-state="warning"]{color:var(--warm)}
+.firmware-device-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.firmware-device-option{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025);min-width:0}
+.firmware-device-option:hover{border-color:var(--violet);background:rgba(181,140,255,.06)}
+.firmware-device-option-main{min-width:0}.firmware-device-option b{display:block;font-size:.88rem;overflow-wrap:anywhere}
+.firmware-device-option small{display:block;color:var(--muted);font:9px "DM Mono",monospace;margin-top:4px;overflow-wrap:anywhere}
+.firmware-device-arrow{color:var(--cyan);font-size:17px}
+.firmware-selected-device{margin-top:16px;padding:16px;border:1px solid var(--line-strong);border-radius:13px;background:rgba(181,140,255,.035)}
+.selected-device-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:14px}
+.selected-device-heading h4{font:600 1.15rem "Space Grotesk",sans-serif}.selected-device-heading p{margin:4px 0 0;color:var(--muted);font:9px "DM Mono",monospace;overflow-wrap:anywhere}
+.firmware-filter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0;padding:11px 0;border-block:1px solid var(--line)}
+.firmware-check{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.8rem}.firmware-check input{accent-color:var(--violet)}
+.firmware-filter-hint{color:var(--muted-2);font-size:.72rem}
+.firmware-version-filter{display:flex;align-items:center;gap:8px;color:var(--muted);font:9px "DM Mono",monospace}
+.firmware-version-filter select{min-width:110px;max-width:180px}
+.firmware-list-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:17px 0 9px;font:10px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.firmware-list-heading span{color:var(--muted-2);font-size:9px}
+.firmware-download-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.firmware-download-card{display:flex;flex-direction:column;gap:7px;padding:13px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.12);min-width:0}
+.firmware-download-card h5{font:600 .94rem "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.firmware-download-card p,.firmware-download-card small{margin:0;color:var(--muted);font:9px "DM Mono",monospace;line-height:1.6;overflow-wrap:anywhere}
+.firmware-state{display:inline-flex;align-self:flex-start;padding:4px 7px;border-radius:6px;font:8px "DM Mono",monospace;letter-spacing:.08em;background:rgba(255,255,255,.05);color:var(--muted)}
+.firmware-state.signed{color:var(--green);background:rgba(133,235,192,.08)}.firmware-state.unsigned{color:var(--warm);background:rgba(244,193,109,.08)}
+.firmware-download-button{display:inline-flex;align-items:center;justify-content:center;margin-top:4px;padding:9px 11px;border-radius:8px;background:linear-gradient(115deg,var(--violet),var(--cyan));color:#05050a;font:700 9px "DM Mono",monospace;text-decoration:none;align-self:flex-start}
+.firmware-download-button:hover{filter:brightness(1.12)}
+.firmware-empty-state{grid-column:1/-1;margin:0;padding:13px;color:var(--muted);font-size:.82rem;border:1px dashed var(--line);border-radius:9px}
+.firmware-source-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;color:var(--muted-2);font:9px "DM Mono",monospace}
+.firmware-source-actions{display:flex;gap:13px;flex-wrap:wrap}
+@media(max-width:800px){.resource-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.firmware-search-controls{grid-template-columns:1fr 1fr}.firmware-search-controls .btn{grid-column:1/-1}}
+@media(max-width:560px){.download-toolbar{align-items:flex-start}.resource-controls{grid-template-columns:1fr 1fr}.firmware-device-results,.firmware-download-list{grid-template-columns:1fr}.office-link-row{grid-template-columns:1fr}.office-buttons{justify-content:flex-start}.firmware-search-controls{grid-template-columns:1fr}.firmware-search-controls .btn{grid-column:auto}.selected-device-heading{flex-direction:column}.firmware-version-filter{width:100%;justify-content:space-between}.firmware-version-filter select{max-width:none;flex:1}}
+
 </style>
 </head>
 <body>
@@ -263,23 +364,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
 </div>
 
 <canvas id="snow-canvas" aria-hidden="true"></canvas>
-
-<div class="santa-flyby" id="santa" aria-hidden="true">
-  <svg viewBox="0 0 360 142" xmlns="http://www.w3.org/2000/svg">
-    <g fill="none" stroke="#5d3b2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <g transform="translate(16 39)"><ellipse cx="29" cy="34" rx="22" ry="10" fill="#9a6949"/><path d="M43 31 53 18l13 1 5 9-8 7-13-1" fill="#9a6949"/><ellipse cx="67" cy="28" rx="8" ry="6" fill="#a87550"/><circle cx="70" cy="26" r="1.6" fill="#fff"/><path d="m58 19-1-11m1 4-7-5m8 6 7-7m-2 1 6 1M17 39 13 57m13-16 2 17m20-18 4 17m-2-23 8 4"/><path d="M74 28h5" stroke="#f0b8ac" stroke-width="3"/></g>
-      <g transform="translate(92 47) scale(.82)"><ellipse cx="29" cy="34" rx="22" ry="10" fill="#8c6045"/><path d="M43 31 53 18l13 1 5 9-8 7-13-1" fill="#8c6045"/><ellipse cx="67" cy="28" rx="8" ry="6" fill="#9c704d"/><circle cx="70" cy="26" r="1.6" fill="#fff"/><path d="m58 19-1-11m1 4-7-5m8 6 7-7m-2 1 6 1M17 39 13 57m13-16 2 17m20-18 4 17m-2-23 8 4"/></g>
-    </g>
-    <path d="M78 69Q151 43 232 69" stroke="#d3a85c" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
-    <g>
-      <path d="M222 82q20 20 71 16l25-9-4 13q-43 20-88 3-13-5-18-17" fill="#a91f38" stroke="#f4c16d" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M216 111q42 15 88 0 11-4 17-14" fill="none" stroke="#d6b26c" stroke-width="4" stroke-linecap="round"/>
-      <path d="M250 47q-9-9 1-18 12-8 23 1l7 8-12-2-4 11Z" fill="#d62845" stroke="#8d1a30" stroke-width="2"/>
-      <circle cx="282" cy="38" r="5" fill="#fff"/>
-      <rect x="221" y="55" width="22" height="19" rx="3" fill="#4f9b78" stroke="#d8c28e" stroke-width="1.4"/><path d="M232 55v19m-11-10h22" stroke="#f5d88d" stroke-width="3"/>
-    </g>
-  </svg>
-</div>
 
 <!-- Nav -->
 <div class="nav-wrap">
@@ -298,15 +382,15 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
       <span><strong><span class="fx-smear" role="img" aria-label="L I L A X"><b aria-hidden="true" style="--i:0">L</b><b aria-hidden="true" style="--i:1">I</b><b aria-hidden="true" style="--i:2">L</b><b aria-hidden="true" style="--i:3">A</b><b aria-hidden="true" style="--i:4">X</b></span></strong><small>回路 / LABS</small></span>
     </a>
     <div class="nav-links" id="navLinks">
-      <a href="#/home">Home</a>
-      <a href="#/products">Products</a>
-      <a href="#/ip-check">IP Check</a>
-      <a href="#/speed-test">Speed Test</a>
-      <a href="#/windows">Windows</a>
-      <a href="#/apple">Apple</a>
-      <a href="#/phone">Number</a>
-      <a href="#/downloads">Downloads</a>
-      <a href="#/about">About</a>
+      <a href="#/home"><span class="fx-spotlight">Home</span></a>
+      <a href="#/products"><span class="fx-spotlight">Products</span></a>
+      <a href="#/ip-check"><span class="fx-spotlight">IP Check</span></a>
+      <a href="#/speed-test"><span class="fx-spotlight">Speed Test</span></a>
+      <a href="#/windows"><span class="fx-spotlight">Windows</span></a>
+      <a href="#/apple"><span class="fx-spotlight">Apple</span></a>
+      <a href="#/phone"><span class="fx-spotlight">Number</span></a>
+      <a href="#/downloads"><span class="fx-spotlight">Downloads</span></a>
+      <a href="#/about"><span class="fx-spotlight">About</span></a>
     </div>
     <div class="nav-right">
       <div class="nav-system"><i></i><span>ONLINE</span></div>
@@ -481,38 +565,80 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
     </div>
   </section>
 
-  <!-- WINDOWS -->
+  <!-- WINDOWS / OFFICE DOWNLOAD CENTER -->
   <section class="page" id="page-windows">
     <div class="tool-head"><span class="tag">Download Center</span><h2>Windows &amp; Office</h2></div>
-    <p class="tool-sub">Upstream links from Massgrave documentation.</p>
+    <p class="tool-sub">Choose a Windows edition, release, language and architecture, then open the source download. Office installers are loaded from the upstream project feed.</p>
     <div class="panel">
-      <div class="tabs">
-        <button class="tab active" data-tab="win11">Windows 11</button>
-        <button class="tab" data-tab="win10">Windows 10</button>
-        <button class="tab" data-tab="office">Office</button>
+      <div class="download-toolbar">
+        <div><span class="kicker">LIVE UPSTREAM CATALOG</span><p>Download links are refreshed from Massgrave's public documentation. LILAX does not host or proxy ISO files.</p></div>
+        <button class="outline-btn" id="refreshDownloads" type="button">↻ Sync now</button>
       </div>
-      <div class="tab-panel active" id="tab-win11">
-        <div id="win11Card" style="font:12px DM Mono;color:var(--muted)">Loading links…</div>
+      <div class="feed-status"><span class="feed-dot" id="feedDot"></span><span id="feedStatus" aria-live="polite">Waiting for upstream sync…</span><small id="feedUpdated">—</small></div>
+      <div class="resource-tabs" role="tablist" aria-label="Download category">
+        <button class="resource-tab active" data-resource="win11" type="button" role="tab" aria-selected="true">Windows 11</button>
+        <button class="resource-tab" data-resource="win10" type="button" role="tab" aria-selected="false">Windows 10</button>
+        <button class="resource-tab" data-resource="office" type="button" role="tab" aria-selected="false">Microsoft Office</button>
       </div>
-      <div class="tab-panel" id="tab-win10">
-        <div id="win10Card" style="font:12px DM Mono;color:var(--muted)">Loading links…</div>
+      <div class="resource-panel" id="resource-win11" role="tabpanel">
+        <div class="resource-controls">
+          <label>Edition<select id="win11Edition"><option value="consumer">Consumer (Home / Pro)</option><option value="business">Business (Pro / Enterprise)</option><option value="iot">IoT Enterprise</option></select></label>
+          <label>Version<select id="win11Version"><option value="">Loading versions…</option></select></label>
+          <label>Language<select id="win11Language"><option value="English">English</option></select></label>
+          <label>Architecture<select id="win11Arch"><option value="x64">x64</option></select></label>
+        </div>
+        <div class="download-resource-card" id="win11ResourceCard"><span class="resource-kicker">UPSTREAM LIVE</span><h4>Loading Windows 11 releases…</h4><p>Retrieving release rows from the public source table.</p></div>
+        <div class="source-links"><a href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_11_links.md" target="_blank" rel="noopener noreferrer">Windows 11 source ↗</a><a href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_ltsc_links.md" target="_blank" rel="noopener noreferrer">Windows / IoT LTSC resources ↗</a></div>
       </div>
-      <div class="tab-panel" id="tab-office">
-        <div id="officeCard" style="font:12px DM Mono;color:var(--muted)">Loading links…</div>
+      <div class="resource-panel" id="resource-win10" role="tabpanel" hidden>
+        <div class="resource-controls">
+          <label>Edition<select id="win10Edition"><option value="consumer">Consumer (Home / Pro)</option><option value="business">Business (Pro / Enterprise)</option><option value="iot">IoT Enterprise</option></select></label>
+          <label>Version<select id="win10Version"><option value="">Loading versions…</option></select></label>
+          <label>Language<select id="win10Language"><option value="English">English</option></select></label>
+          <label>Architecture<select id="win10Arch"><option value="x64">x64</option></select></label>
+        </div>
+        <div class="download-resource-card" id="win10ResourceCard"><span class="resource-kicker">ARCHIVED RELEASE</span><h4>Loading Windows 10 releases…</h4><p>Retrieving archived release rows from the public source table.</p></div>
+        <div class="resource-warning"><b>Support notice:</b> Windows 10 reached end of support on October 14, 2025. Check Microsoft's ESU guidance before using it online.</div>
+        <div class="source-links"><a href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_10_links.md" target="_blank" rel="noopener noreferrer">Windows 10 source ↗</a><a href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_ltsc_links.md" target="_blank" rel="noopener noreferrer">Windows LTSC resources ↗</a></div>
       </div>
+      <div class="resource-panel" id="resource-office" role="tabpanel" hidden>
+        <div class="office-intro"><div class="office-badge">365</div><div><b>Microsoft 365 / Office Click-to-Run</b><p>Choose the product line and use Microsoft's current online installer or upstream offline image.</p></div></div>
+        <div id="officeLinks"><span style="color:var(--muted);font-size:.84rem">Loading Office installer options…</span></div>
+        <div class="source-links"><a href="https://officecdn.microsoft.com/pr/wsus/setup.exe" target="_blank" rel="noopener noreferrer">Office Deployment Tool ↗</a><a href="https://config.office.com/deploymentsettings" target="_blank" rel="noopener noreferrer">Office customization tool ↗</a><a href="https://github.com/massgravel/massgrave.dev/blob/main/docs/office_c2r_links.md" target="_blank" rel="noopener noreferrer">Office source ↗</a></div>
+      </div>
+      <div class="downloads-disclaimer">LILAX is an independent directory and is not affiliated with Microsoft or Massgrave. Links are fetched from upstream documentation and open at the source host. Verify the edition, release, language, architecture and file integrity before installing.</div>
     </div>
   </section>
 
-  <!-- APPLE -->
+  <!-- APPLE FIRMWARE -->
   <section class="page" id="page-apple">
     <div class="tool-head"><span class="tag">Firmware</span><h2>Apple Firmware</h2></div>
-    <p class="tool-sub">Search device, check signing status and download from Apple CDN.</p>
+    <p class="tool-sub">Search your exact Apple device, select a firmware version, check signing status and open the original Apple CDN download.</p>
     <div class="panel">
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem">
-        <input id="appleQuery" placeholder="Device name or identifier (e.g. iPhone18,1)" style="flex:1;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem;font:12px DM Mono;color:var(--ink);outline:none">
-        <button class="btn" id="appleSearch">Find</button>
+      <div class="firmware-source-badges"><span>Live metadata · IPSW.info</span><span>Apple CDN download links</span><span>No API key required</span></div>
+      <div class="firmware-search-card">
+        <div class="firmware-search-title"><span class="firmware-search-icon" aria-hidden="true">⌕</span><div><b>Find Apple firmware</b><small>Search by device name, model number or identifier</small></div></div>
+        <div class="firmware-search-controls">
+          <label class="firmware-field"><span>Device family</span><select id="appleFamily"><option value="">All families</option><option value="iPhone">iPhone · iOS</option><option value="iPad">iPad · iPadOS</option><option value="Mac">Mac · macOS</option><option value="Watch">Apple Watch · watchOS</option><option value="AppleTV">Apple TV · tvOS</option><option value="AudioAccessory">HomePod</option><option value="iPod">iPod touch</option><option value="RealityDevice">Apple Vision</option></select></label>
+          <label class="firmware-field"><span>Device name / identifier</span><input id="appleDeviceQuery" type="search" autocomplete="off" placeholder="e.g. iPhone 17 Pro or iPhone18,1"/></label>
+          <button class="btn btn-primary" id="appleSearchButton" type="button">Find device ↗</button>
+        </div>
+        <div class="firmware-inline-status" id="appleFirmwareStatus" role="status" aria-live="polite">Enter at least two characters or choose a device family.</div>
+        <div class="firmware-device-results" id="appleDeviceResults"></div>
       </div>
-      <div id="appleResults" style="font:12px DM Mono;color:var(--muted)">Enter at least 2 characters.</div>
+      <div class="firmware-selected-device" id="appleSelectedDevice" hidden>
+        <div class="selected-device-heading"><div><span class="resource-kicker">SELECTED DEVICE</span><h4 id="appleSelectedName">—</h4><p id="appleSelectedMeta">—</p></div><button class="outline-btn" id="appleClearSelection" type="button">Change device</button></div>
+        <div class="firmware-filter-row">
+          <label class="firmware-check"><input checked id="appleSignedOnly" type="checkbox"/><span>Show signed firmware only</span></label>
+          <label class="firmware-version-filter">VERSION <select class="firmware-version-select" id="appleVersionFilter"><option value="">All versions</option></select></label>
+        </div>
+        <div class="firmware-list-heading"><b>Full firmware (IPSW)</b><span id="appleIpswCount">—</span></div>
+        <div class="firmware-download-list" id="appleIpswList"></div>
+        <div class="firmware-list-heading"><b>OTA update packages</b><span id="appleOtaCount">—</span></div>
+        <div class="firmware-download-list" id="appleOtaList"></div>
+      </div>
+      <div class="firmware-safety-note"><b>Download information:</b> firmware files are linked directly from Apple's CDN. LILAX does not proxy or host multi-gigabyte firmware. A signed build is normally required for a standard restore. Confirm the exact hardware model and back up your data before restoring.</div>
+      <div class="firmware-source-row"><span>Metadata API · CORS enabled · maximum 60 requests/minute per IP</span><span class="firmware-source-actions"><a href="https://ipsw.me/" target="_blank" rel="noopener noreferrer">IPSW.me ↗</a><a href="https://ipswbeta.dev/" target="_blank" rel="noopener noreferrer">IPSW Beta ↗</a><a href="https://ipsw.info/api/docs" target="_blank" rel="noopener noreferrer">API docs ↗</a></span></div>
     </div>
   </section>
 
@@ -687,78 +813,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
     start();
   })();
 
-  /* ── Santa sleigh: randomized five-second pass across the full viewport ─ */
-  (function initSantaFlyby() {
-    const sleigh = $('#santa');
-    if (!sleigh || reduceMotion || typeof sleigh.animate !== 'function') return;
-
-    const flyDuration = 5000;
-    let nextTimer = 0;
-    let flight = null;
-    const randomBetween = (min, max) => min + Math.random() * Math.max(0, max - min);
-
-    const hideSanta = () => {
-      if (flight) {
-        flight.onfinish = null;
-        flight.cancel();
-        flight = null;
-      }
-      sleigh.style.visibility = 'hidden';
-      sleigh.style.opacity = '0';
-      sleigh.style.transform = 'translate3d(-500px,0,0)';
-    };
-
-    const scheduleNext = (delay) => {
-      window.clearTimeout(nextTimer);
-      if (!document.hidden) nextTimer = window.setTimeout(launch, delay);
-    };
-
-    function launch() {
-      if (document.hidden) return;
-      hideSanta();
-
-      const headerHeight = Math.ceil($('.nav-wrap')?.getBoundingClientRect().height || 0);
-      const box = sleigh.getBoundingClientRect();
-      const santaWidth = Math.max(170, box.width || 340);
-      const santaHeight = Math.max(70, box.height || santaWidth * 0.4);
-      const safeTop = Math.min(headerHeight + 10, Math.max(10, window.innerHeight - santaHeight - 12));
-      const maxTop = Math.max(safeTop, window.innerHeight - santaHeight - 12);
-      sleigh.style.top = `${Math.round(randomBetween(safeTop, maxTop))}px`;
-
-      const leftToRight = Math.random() < 0.5;
-      const startX = leftToRight ? -santaWidth - 28 : window.innerWidth + 28;
-      const endX = leftToRight ? window.innerWidth + 28 : -santaWidth - 28;
-      const mirror = leftToRight ? 1 : -1;
-      const xAt = (progress) => startX + (endX - startX) * progress;
-
-      sleigh.style.visibility = 'visible';
-      flight = sleigh.animate([
-        { offset: 0, transform: `translate3d(${startX}px,0,0) scaleX(${mirror}) rotate(-2deg)`, opacity: 0 },
-        { offset: 0.08, transform: `translate3d(${xAt(0.08)}px,-7px,0) scaleX(${mirror}) rotate(0deg)`, opacity: 1 },
-        { offset: 0.5, transform: `translate3d(${xAt(0.5)}px,4px,0) scaleX(${mirror}) rotate(1deg)`, opacity: 1 },
-        { offset: 0.92, transform: `translate3d(${xAt(0.92)}px,-5px,0) scaleX(${mirror}) rotate(0deg)`, opacity: 1 },
-        { offset: 1, transform: `translate3d(${endX}px,0,0) scaleX(${mirror}) rotate(2deg)`, opacity: 0 }
-      ], { duration: flyDuration, easing: 'linear', fill: 'forwards' });
-
-      flight.onfinish = () => {
-        const finishedFlight = flight;
-        flight = null;
-        sleigh.style.opacity = '0';
-        sleigh.style.visibility = 'hidden';
-        sleigh.style.transform = 'translate3d(-500px,0,0)';
-        finishedFlight?.cancel();
-        // 3–7 seconds hidden after a 5-second flight: roughly 8–12 seconds start-to-start.
-        scheduleNext(randomBetween(3000, 7000));
-      };
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      window.clearTimeout(nextTimer);
-      if (document.hidden) hideSanta();
-      else scheduleNext(randomBetween(1200, 3200));
-    });
-    scheduleNext(randomBetween(2500, 7000));
-  })();
 
   /* ── Router ─────────────────────────────────────────────────────────── */
   const routes = { '/home':'page-home','/products':'page-products','/ip-check':'page-ip-check','/speed-test':'page-speed-test','/windows':'page-windows','/apple':'page-apple','/phone':'page-phone','/downloads':'page-downloads','/about':'page-about' };
@@ -948,35 +1002,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
     }, 6000);
   })();
 
-  /* ── Fast fallbacks for external tools ──────────────────────────────── */
-  // Windows Fetch
-  const masBase = 'https://raw.githubusercontent.com/massgravel/massgrave.dev/main/docs/';
-  const fetchMas = async (file, target) => {
-    try {
-      const res = await fetch(masBase+file); if(!res.ok) throw 0;
-      const text = await res.text();
-      const rows = text.split('\n').filter(l=>l.startsWith('|') && !l.includes('---')).slice(0,6);
-      document.getElementById(target).innerHTML = rows.map(r=>`<div style="padding:.4rem 0;border-bottom:1px solid var(--line);font:11px DM Mono;color:var(--muted)">${r.replace(/\|/g,'').trim()}</div>`).join('');
-    } catch { document.getElementById(target).textContent = 'Upstream unavailable.'; }
-  };
-  if($('#win11Card')) { fetchMas('windows_11_links.md','win11Card'); fetchMas('windows_10_links.md','win10Card'); fetchMas('office_c2r_links.md','officeCard'); }
-  $$('.tab').forEach(t => t.addEventListener('click', () => {
-    $$('.tab').forEach(x=>x.classList.remove('active')); $$('.tab-panel').forEach(x=>x.classList.remove('active'));
-    t.classList.add('active'); document.getElementById('tab-'+t.dataset.tab).classList.add('active');
-  }));
-
-  // Apple Search
-  $('#appleSearch')?.addEventListener('click', async () => {
-    const q = $('#appleQuery').value.toLowerCase();
-    const out = $('#appleResults'); if(q.length<2) { out.textContent = 'Enter at least 2 chars.'; return; }
-    out.textContent = 'Searching…';
-    try {
-      const d = await (await fetch('https://api.ipsw.me/v4/devices')).json();
-      const m = d.filter(x => x.name.toLowerCase().includes(q) || x.identifier.toLowerCase().includes(q)).slice(0,8);
-      out.innerHTML = m.length ? m.map(x=>`<div style="padding:.6rem 0;border-bottom:1px solid var(--line);font:11px DM Mono"><b>${x.name}</b> (${x.identifier})</div>`).join('') : 'No matches.';
-    } catch { out.textContent = 'Catalog unavailable.'; }
-  });
-
   // Phone Analyze
   $('#phoneSearch')?.addEventListener('click', () => {
     const raw = $('#phoneInput').value.trim(); const out = $('#phoneResult');
@@ -989,5 +1014,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
   });
 })();
 </script>
+
+<script src="downloads.js?v=22"></script>
 </body>
 </html>

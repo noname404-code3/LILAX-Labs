@@ -1125,7 +1125,7 @@ body.motion-ready .reveal.delay { transition-delay: 80ms; }
 @media (prefers-reduced-motion:reduce) { .ip-flag-fallback { animation:none !important; } }
 
 
-/* V18 seasonal snowfall and Santa flyby. */
+/* V18 site-wide snowfall. */
 
 /* Increased visibility without adding a canvas or continuous JavaScript loop. */
 .snow-layer { z-index:80 !important; }
@@ -1134,7 +1134,7 @@ body.motion-ready .reveal.delay { transition-delay: 80ms; }
 
 
 
-/* V19 — fixed navigation, roaming Santa and persistent site-wide snowfall. */
+/* V19 — fixed navigation and persistent site-wide snowfall. */
 :root { --lilax-nav-offset: 88px; }
 html { scroll-padding-top: calc(var(--lilax-nav-offset) + 12px) !important; }
 body { padding-top: var(--lilax-nav-offset) !important; }
@@ -1178,40 +1178,11 @@ body > .snow-layer .snowflake {
   from { transform: translate3d(0,-14px,0); opacity: .62; }
   to { transform: translate3d(var(--snow-drift,12px),105vh,0); opacity: .12; }
 }
-body > .santa-flyby {
-  position: fixed !important;
-  z-index: 95 !important;
-  top: 76px;
-  left: 0;
-  width: clamp(178px,26vw,330px);
-  height: auto;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  contain: layout paint;
-}
-.santa-flyby svg { display: block; width: 100%; height: auto; overflow: visible; }
-.santa-flyby.is-flying { visibility: visible; }
-.santa-flyby.fly-right { animation: santaAcrossRight 5s linear forwards; }
-.santa-flyby.fly-left { animation: santaAcrossLeft 5s linear forwards; }
-@keyframes santaAcrossRight {
-  0% { transform: translate3d(-360px,0,0) rotate(-2deg); opacity: 0; }
-  7% { opacity: 1; }
-  92% { opacity: 1; }
-  100% { transform: translate3d(calc(100vw + 360px),0,0) rotate(2deg); opacity: 0; }
-}
-@keyframes santaAcrossLeft {
-  0% { transform: translate3d(calc(100vw + 360px),0,0) scaleX(-1) rotate(-2deg); opacity: 0; }
-  7% { opacity: 1; }
-  92% { opacity: 1; }
-  100% { transform: translate3d(-360px,0,0) scaleX(-1) rotate(2deg); opacity: 0; }
-}
 @media (max-width: 760px) {
   :root { --lilax-nav-offset: 74px; }
   body > .nav-wrap { padding: 7px 10px 0 !important; }
   body > .nav-wrap .nav { min-height: 58px; }
   body > .snow-layer .snowflake { opacity: .56 !important; }
-  body > .santa-flyby { width: clamp(160px,42vw,230px); }
 }
 @media (max-width: 430px) {
   body > .nav-wrap { padding: 7px 8px 0 !important; }
@@ -1219,5 +1190,4 @@ body > .santa-flyby {
 }
 @media (prefers-reduced-motion: reduce) {
   body > .snow-layer { display: none !important; }
-  body > .santa-flyby { display: none !important; }
 }
