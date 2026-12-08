@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Official supplied LILAX index; styles and application scripts are maintained in this file. -->
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
@@ -38,13 +39,14 @@
   --shadow: 0 24px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(180,160,255,.05) inset;
   --radius: 20px;
   --page-width: 1260px;
+  --nav-height: 84px;
   --ease-out: cubic-bezier(.2,.75,.2,1);
   --ease-in-out: cubic-bezier(.65,0,.35,1);
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:100px;background:var(--bg)}
-body{margin:0;min-width:320px;overflow-x:hidden;color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.55;isolation:isolate;background:var(--bg)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-height, 84px) + 12px);background:var(--bg)}
+body{margin:0;min-width:320px;padding-top:var(--nav-height, 84px);overflow-x:hidden;color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.55;isolation:isolate;background:var(--bg)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(5,5,10,.6) 0%,rgba(5,5,10,.85) 60%,rgba(5,5,10,.98) 100%),url("assets/winter-aurora.webp") center 30%/cover no-repeat;transform:translateZ(0)}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.3),transparent 80%);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.3),transparent 80%)}
 ::selection{background:rgba(181,140,255,.4);color:#fff}
@@ -56,12 +58,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 img{display:block;max-width:100%}
 svg{display:block}
 
-/* ── Snow & Santa ─────────────────────────────────────────────────────── */
-#snow-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80;opacity:.6}
-.santa-flyby{position:fixed;top:15vh;left:-400px;width:380px;pointer-events:none;z-index:75;opacity:0;filter:drop-shadow(0 10px 30px rgba(181,140,255,.3))}
-.santa-flyby svg{width:100%;height:auto}
-.santa-flyby.go{animation:santaSweep 20s linear forwards}
-@keyframes santaSweep{0%{opacity:0;transform:translate(0,40px) rotate(-4deg)}5%{opacity:1}95%{opacity:1}100%{opacity:0;transform:translate(calc(100vw + 500px),-30px) rotate(3deg)}}
+/* ── Snow & Santa: viewport overlays ──────────────────────────────────── */
+#snow-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60;opacity:.72}
+.santa-flyby{position:fixed;top:0;left:0;width:clamp(210px,26vw,360px);max-width:calc(100vw - 24px);height:auto;pointer-events:none;z-index:90;opacity:0;visibility:hidden;filter:drop-shadow(0 7px 14px rgba(181,140,255,.22));contain:layout paint;will-change:transform,opacity}
+.santa-flyby svg{display:block;width:100%;height:auto;overflow:visible}
+.santa-flyby.is-flying{visibility:visible}
 
 /* ── Loader ───────────────────────────────────────────────────────────── */
 .site-loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;align-content:center;gap:0;background:#05050a;overflow:hidden;transition:opacity .8s ease,visibility .8s ease}
@@ -75,7 +76,7 @@ svg{display:block}
 .loader-rail i{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px var(--violet)}
 
 /* ── Nav (Fixed one-line, glassy) ─────────────────────────────────────── */
-.nav-wrap{position:sticky;top:0;z-index:70;padding:12px 20px 0;background:linear-gradient(180deg,rgba(5,5,10,.95),rgba(5,5,10,.6) 80%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.nav-wrap{position:fixed;top:0;left:0;right:0;width:100%;z-index:120;box-sizing:border-box;padding:12px 20px 0;background:rgba(5,5,10,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .nav{width:min(1400px,100%);margin:auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid var(--line);border-radius:14px;background:rgba(16,17,30,.85);box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
 .brand-logo{width:32px;height:32px;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(181,140,255,.5))}
@@ -208,6 +209,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
   .nav-links { justify-content: flex-start; }
 }
 @media (max-width: 700px) {
+  :root { --nav-height: 122px; }
   .nav { flex-wrap: wrap; padding: 10px; }
   .nav-links { order: 3; width: 100%; justify-content: center; padding-top: 10px; border-top: 1px solid var(--line); margin-top: 8px; }
   .nav-right { margin-left: auto; }
@@ -551,6 +553,19 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
   const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Keep the header fixed without covering the page, including its wrapped mobile layout. */
+  (function initFixedHeaderOffset() {
+    const header = $('.nav-wrap');
+    if (!header) return;
+    const updateOffset = () => {
+      const height = Math.ceil(header.getBoundingClientRect().height);
+      document.documentElement.style.setProperty('--nav-height', `${Math.max(64, height)}px`);
+    };
+    updateOffset();
+    if ('ResizeObserver' in window) new ResizeObserver(updateOffset).observe(header);
+    addEventListener('resize', updateOffset, { passive: true });
+  })();
+
   /* ── Loader ─────────────────────────────────────────────────────────── */
   (function() {
     const loader = $('#siteLoader'); if (!loader) return;
@@ -568,40 +583,151 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
     }, 1200);
   })();
 
-  /* ── Snow ───────────────────────────────────────────────────────────── */
-  (function() {
-    const canvas = $('#snow-canvas'); if (!canvas || reduceMotion) return;
-    const ctx = canvas.getContext('2d');
-    let W, H, DPR; const flakes = []; const N = 90;
+  /* ── Snowfall: lightweight, full-viewport overlay ─────────────────────── */
+  (function initSnowfall() {
+    const canvas = $('#snow-canvas');
+    if (!canvas || reduceMotion) return;
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    let width = 0, height = 0, dpr = 1, rafId = 0, running = false;
+    const flakes = [];
+    const isLowPower = (navigator.deviceMemory && navigator.deviceMemory <= 4) || navigator.connection?.saveData;
+
+    const spawnFlake = (startAbove = false) => ({
+      x: Math.random() * width,
+      y: startAbove ? -8 : Math.random() * height,
+      radius: 0.7 + Math.random() * 1.25,
+      speed: 0.55 + Math.random() * 0.85,
+      drift: -0.22 + Math.random() * 0.44,
+      alpha: 0.28 + Math.random() * 0.42,
+      phase: Math.random() * Math.PI * 2,
+      sway: 0.35 + Math.random() * 0.65
+    });
+
     const resize = () => {
-      DPR = Math.min(devicePixelRatio || 1, 2);
-      W = innerWidth; H = innerHeight;
-      canvas.width = W * DPR; canvas.height = H * DPR;
-      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
-      ctx.setTransform(DPR,0,0,DPR,0,0);
+      width = Math.max(1, window.innerWidth);
+      height = Math.max(1, window.innerHeight);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const targetCount = Math.max(24, Math.min(isLowPower ? 38 : 64, Math.round(width / 24)));
       flakes.length = 0;
-      for(let i=0;i<N;i++) flakes.push(spawn(false));
+      for (let i = 0; i < targetCount; i++) flakes.push(spawnFlake(false));
     };
-    const spawn = (r) => ({ x: Math.random()*W, y: r ? -10 : Math.random()*H, r: 1+Math.random()*2.5, vy: .5+Math.random()*1.2, vx: -.3+Math.random()*.6, a: .3+Math.random()*.5, phase: Math.random()*Math.PI*2, sway: .3+Math.random()*.5 });
-    const frame = () => {
-      ctx.clearRect(0,0,W,H);
-      for(const f of flakes) {
-        f.phase += .01*f.sway; f.x += f.vx + Math.sin(f.phase)*.4; f.y += f.vy;
-        if (f.y - f.r > H + 10) Object.assign(f, spawn(true));
-        if (f.x < -20) f.x = W+20; if (f.x > W+20) f.x = -20;
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
-        ctx.fillStyle = `rgba(220,235,255,${f.a})`; ctx.fill();
+
+    const draw = () => {
+      if (!running || document.hidden) { rafId = 0; return; }
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = '#edf6ff';
+      for (const flake of flakes) {
+        flake.phase += 0.012 * flake.sway;
+        flake.x += flake.drift + Math.sin(flake.phase) * 0.28;
+        flake.y += flake.speed;
+        if (flake.y - flake.radius > height + 8) Object.assign(flake, spawnFlake(true));
+        if (flake.x < -8) flake.x = width + 8;
+        if (flake.x > width + 8) flake.x = -8;
+        ctx.globalAlpha = flake.alpha;
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        ctx.fill();
       }
-      requestAnimationFrame(frame);
+      ctx.globalAlpha = 1;
+      rafId = requestAnimationFrame(draw);
     };
-    addEventListener('resize', resize, {passive:true});
-    resize(); requestAnimationFrame(frame);
+
+    const start = () => {
+      if (running || document.hidden) return;
+      running = true;
+      rafId = requestAnimationFrame(draw);
+    };
+    const stop = () => {
+      running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+      ctx.clearRect(0, 0, width, height);
+    };
+
+    addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+    resize();
+    start();
   })();
 
-  /* ── Santa ──────────────────────────────────────────────────────────── */
-  (function() {
-    const s = $('#santa'); if (!s || reduceMotion) return;
-    setTimeout(() => { s.classList.add('go'); }, 5000);
+  /* ── Santa sleigh: randomized five-second pass across the full viewport ─ */
+  (function initSantaFlyby() {
+    const sleigh = $('#santa');
+    if (!sleigh || reduceMotion || typeof sleigh.animate !== 'function') return;
+
+    const flyDuration = 5000;
+    let nextTimer = 0;
+    let flight = null;
+    const randomBetween = (min, max) => min + Math.random() * Math.max(0, max - min);
+
+    const hideSanta = () => {
+      if (flight) {
+        flight.onfinish = null;
+        flight.cancel();
+        flight = null;
+      }
+      sleigh.style.visibility = 'hidden';
+      sleigh.style.opacity = '0';
+      sleigh.style.transform = 'translate3d(-500px,0,0)';
+    };
+
+    const scheduleNext = (delay) => {
+      window.clearTimeout(nextTimer);
+      if (!document.hidden) nextTimer = window.setTimeout(launch, delay);
+    };
+
+    function launch() {
+      if (document.hidden) return;
+      hideSanta();
+
+      const headerHeight = Math.ceil($('.nav-wrap')?.getBoundingClientRect().height || 0);
+      const box = sleigh.getBoundingClientRect();
+      const santaWidth = Math.max(170, box.width || 340);
+      const santaHeight = Math.max(70, box.height || santaWidth * 0.4);
+      const safeTop = Math.min(headerHeight + 10, Math.max(10, window.innerHeight - santaHeight - 12));
+      const maxTop = Math.max(safeTop, window.innerHeight - santaHeight - 12);
+      sleigh.style.top = `${Math.round(randomBetween(safeTop, maxTop))}px`;
+
+      const leftToRight = Math.random() < 0.5;
+      const startX = leftToRight ? -santaWidth - 28 : window.innerWidth + 28;
+      const endX = leftToRight ? window.innerWidth + 28 : -santaWidth - 28;
+      const mirror = leftToRight ? 1 : -1;
+      const xAt = (progress) => startX + (endX - startX) * progress;
+
+      sleigh.style.visibility = 'visible';
+      flight = sleigh.animate([
+        { offset: 0, transform: `translate3d(${startX}px,0,0) scaleX(${mirror}) rotate(-2deg)`, opacity: 0 },
+        { offset: 0.08, transform: `translate3d(${xAt(0.08)}px,-7px,0) scaleX(${mirror}) rotate(0deg)`, opacity: 1 },
+        { offset: 0.5, transform: `translate3d(${xAt(0.5)}px,4px,0) scaleX(${mirror}) rotate(1deg)`, opacity: 1 },
+        { offset: 0.92, transform: `translate3d(${xAt(0.92)}px,-5px,0) scaleX(${mirror}) rotate(0deg)`, opacity: 1 },
+        { offset: 1, transform: `translate3d(${endX}px,0,0) scaleX(${mirror}) rotate(2deg)`, opacity: 0 }
+      ], { duration: flyDuration, easing: 'linear', fill: 'forwards' });
+
+      flight.onfinish = () => {
+        const finishedFlight = flight;
+        flight = null;
+        sleigh.style.opacity = '0';
+        sleigh.style.visibility = 'hidden';
+        sleigh.style.transform = 'translate3d(-500px,0,0)';
+        finishedFlight?.cancel();
+        // 3–7 seconds hidden after a 5-second flight: roughly 8–12 seconds start-to-start.
+        scheduleNext(randomBetween(3000, 7000));
+      };
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      window.clearTimeout(nextTimer);
+      if (document.hidden) hideSanta();
+      else scheduleNext(randomBetween(1200, 3200));
+    });
+    scheduleNext(randomBetween(2500, 7000));
   })();
 
   /* ── Router ─────────────────────────────────────────────────────────── */

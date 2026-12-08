@@ -1,10 +1,9 @@
 const CACHE_PREFIX = 'lilax-labs-';
-const SHELL_CACHE = `${CACHE_PREFIX}shell-v19`;
+const SHELL_CACHE = `${CACHE_PREFIX}shell-v20`;
 const WEATHER_CACHE = `${CACHE_PREFIX}weather-v2`;
 const scopeURL = new URL(self.registration.scope);
 const SHELL_FILES = [
-  './', './index.html', './style.css?v=19', './script.js?v=19', './config.js',
-  './assets/lilax-mark.svg', './assets/winter-aurora.webp'
+  './', './index.html', './assets/winter-aurora.webp'
 ];
 
 self.addEventListener('install', (event) => {
