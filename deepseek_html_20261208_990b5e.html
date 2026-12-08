@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LILAX Labs — A signal that never sleeps</title>
+<style>
+  /* ── Tokens ─────────────────────────────────────────────────────────── */
+  :root {
+    --bg: #07090c;
+    --bg-elev: #0d1117;
+    --bg-card: #11161e;
+    --border: #1f2937;
+    --border-lit: #2d3b4f;
+    --text: #e6edf3;
+    --text-dim: #8b98a9;
+    --text-faint: #4b5563;
+    --accent: #58a6ff;
+    --accent-soft: #1f6feb22;
+    --green: #3fb950;
+    --amber: #d29922;
+    --red: #f85149;
+    --radius: 14px;
+    --radius-sm: 9px;
+    --font: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+    --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* ── Reset ──────────────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Snow canvas layer ──────────────────────────────────────────────── */
+  #snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.55;
+  }
+
+  /* ── App shell ──────────────────────────────────────────────────────── */
+  #app {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Top bar ────────────────────────────────────────────────────────── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.75rem 1.5rem;
+    background: rgba(7, 9, 12, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .brand {
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  .brand::before {
+    content: "";
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.35; transform: scale(0.7); }
+  }
+  .topnav {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+    margin-left: auto;
+  }
+  .topnav a {
+    font-family: var(--font);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    white-space: nowrap;
+  }
+  .topnav a:hover,
+  .topnav a.active {
+    color: var(--text);
+    border-color: var(--border-lit);
+    background: var(--bg-elev);
+  }
+
+  /* ── Main / page transitions ────────────────────────────────────────── */
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    position: relative;
+  }
+  .page {
+    display: none;
+    animation: pageIn 0.45s var(--ease-out) both;
+  }
+  .page.active { display: block; }
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.995); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .page.leaving {
+    animation: pageOut 0.22s var(--ease-in-out) both;
+  }
+  @keyframes pageOut {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-10px); }
+  }
+
+  /* ── Hero ───────────────────────────────────────────────────────────── */
+  .hero { padding: 2rem 0 3rem; }
+  .hero .kicker {
+    font-family: var(--font);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.1rem, 6vw, 3.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-weight: 750;
+    max-width: 18ch;
+  }
+  .hero p {
+    margin-top: 1.1rem;
+    color: var(--text-dim);
+    font-size: 0.98rem;
+    line-height: 1.65;
+    max-width: 52ch;
+  }
+
+  /* ── Tool grid ──────────────────────────────────────────────────────── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .tool-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.3rem 1.3rem 1.2rem;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    transition: border-color 0.25s, transform 0.25s var(--ease-out),
+                box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .tool-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      var(--accent-soft), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s;
+    pointer-events: none;
+  }
+  .tool-card:hover {
+    border-color: var(--border-lit);
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -22px #000;
+  }
+  .tool-card:hover::after { opacity: 1; }
+  .tool-card .num {
+    font-family: var(--font);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    color: var(--text-faint);
+  }
+  .tool-card h3 {
+    font-size: 1.02rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .tool-card p {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+  .tool-card .go {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    font-family: var(--font);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ── Tool page shell ────────────────────────────────────────────────── */
+  .tool-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.4rem;
+  }
+  .tool-head .tag {
+    font-family: var(--font);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .tool-head h2 {
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    letter-spacing: -0.02em;
+  }
+  .tool-sub {
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    max-width: 62ch;
+    margin-bottom: 1.8rem;
+  }
+
+  /* ── Panel ──────────────────────────────────────────────────────────── */
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    margin-bottom: 1.2rem;
+    animation: panelIn 0.5s var(--ease-out) both;
+  }
+  .panel:nth-of-type(2) { animation-delay: 0.06s; }
+  .panel:nth-of-type(3) { animation-delay: 0.12s; }
+  .panel:nth-of-type(4) { animation-delay: 0.18s; }
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .panel h3 {
+    font-family: var(--font);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 1rem;
+  }
+
+  /* ── Stats / data rows ──────────────────────────────────────────────── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.75rem;
+  }
+  .stat {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem 0.9rem;
+  }
+  .stat .k {
+    font-family: var(--font);
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 0.35rem;
+  }
+  .stat .v {
+    font-family: var(--font);
+    font-size: 0.92rem;
+    color: var(--text);
+    word-break: break-all;
+  }
+
+  /* ── Buttons / inputs ───────────────────────────────────────────────── */
+  .btn {
+    font-family: var(--font);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.7rem 1.3rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-lit);
+    background: var(--bg-elev);
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  }
+  .btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .field {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .field input {
+    flex: 1;
+    min-width: 180px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.7rem 0.9rem;
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 0.82rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .field input:focus { border-color: var(--accent); }
+  .field input::placeholder { color: var(--text-faint); }
+
+  /* ── Speed-test meter ───────────────────────────────────────────────── */
+  .speed-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+  .speed-cell {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    text-align: center;
+  }
+  .speed-cell .label {
+    font-family: var(--font);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .speed-cell .value {
+    font-family: var(--font);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0.4rem 0 0.2rem;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .speed-cell .unit {
+    font-family: var(--font);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+  }
+  .meter-track {
+    height: 6px;
+    background: var(--bg-elev);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    border-radius: 999px;
+    transition: width 0.4s var(--ease-out);
+  }
+
+  /* ── Download tables ────────────────────────────────────────────────── */
+  .dl-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  .dl-table th {
+    text-align: left;
+    font-family: var(--font);
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .dl-table td {
+    padding: 0.6rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+  .dl-table tr:last-child td { border-bottom: none; }
+  .dl-table a { color: var(--accent); text-decoration: none; }
+  .dl-table a:hover { text-decoration: underline; }
+
+  /* ── Footer ─────────────────────────────────────────────────────────── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 1.5rem;
+    text-align: center;
+    font-family: var(--font);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+  }
+
+  /* ── Reduced motion ─────────────────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    #snow-canvas { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .topbar { padding: 0.6rem 1rem; gap: 0.6rem; }
+    .topnav a { font-size: 0.6rem; padding: 0.35rem 0.6rem; }
+    main { padding: 1.4rem 1rem 3rem; }
+    .hero { padding: 1rem 0 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+<div id="app">
+  <header class="topbar">
+    <a class="brand" href="#/home">LILAX LABS</a>
+    <nav class="topnav" id="topnav">
+      <a href="#/home">Home</a>
+      <a href="#/ip-check">IP Check</a>
+      <a href="#/speed-test">Speed Test</a>
+      <a href="#/windows">Windows</a>
+      <a href="#/apple">Apple</a>
+      <a href="#/phone">Phone</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ── HOME ──────────────────────────────────────────────────────── -->
+    <section class="page" id="page-home">
+      <div class="hero">
+        <div class="kicker">00 — Arrival / Digital District</div>
+        <h1>A signal that never sleeps.</h1>
+        <p>Network intelligence, internet performance, Windows resources,
+           Apple firmware and number analysis — connected in one carefully
+           built digital district.</p>
+      </div>
+
+      <div class="grid" id="tool-grid">
+        <a class="tool-card" href="#/ip-check">
+          <span class="num">02.1</span>
+          <h3>IP &amp; Privacy Check</h3>
+          <p>Public network information and browser signals visible to
+             websites.</p>
+          <span class="go">Open workspace →</span>
+        </a>
+        <a class="tool-card" href="#/speed-test">
+          <span class="num">02.2</span>
+          <h3>Internet Speed Test</h3>
+          <p>Latency, jitter, download and upload through a live meter.</p>
+          <span class="go">Open workspace →</span>
+        </a>
+        <a class="tool-card" href="#/windows">
+          <span class="num">02.3</span>
+          <h3>Windows &amp; Office</h3>
+          <p>ISO and installer links sourced from upstream documentation.</p>
+          <span class="go">Open workspace →</span>
+        </a>
+        <a class="tool-card" href="#/apple">
+          <span class="num">02.4</span>
+          <h3>Apple Firmware</h3>
+          <p>Find exact Apple device, firmware build and signing status.</p>
+          <span class="go">Open workspace →</span>
+        </a>
+        <a class="tool-card" href="#/phone">
+          <span class="num">02.5</span>
+          <h3>Phone Number Intelligence</h3>
+          <p>Analyze numbering-plan metadata locally, no identity guessed.</p>
+          <span class="go">Open workspace →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── IP CHECK ──────────────────────────────────────────────────── -->
+    <section class="page" id="page-ip-check">
+      <div class="tool-head">
+        <span class="tag">Network Identity</span>
+        <h2>IP &amp; Privacy Check</h2>
+      </div>
+      <p class="tool-sub">See the public network information and browser
+         signals visible to websites. Approximate location is supplied by
+         IPWho.is.</p>
+
+      <div class="panel">
+        <h3>Public network</h3>
+        <div class="stat-grid" id="ip-stats">
+          <div class="stat"><div class="k">IP Address</div>
+            <div class="v" id="ip-addr">—</div></div>
+          <div class="stat"><div class="k">Country</div>
+            <div class="v" id="ip-country">—</div></div>
+          <div class="stat"><div class="k">Provider</div>
+            <div class="v" id="ip-isp">—</div></div>
+          <div class="stat"><div class="k">Timezone</div>
+            <div class="v" id="ip-tz">—</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Browser signals</h3>
+        <div class="stat-grid" id="browser-stats">
+          <div class="stat"><div class="k">Platform</div>
+            <div class="v" id="br-platform">—</div></div>
+          <div class="stat"><div class="k">Language</div>
+            <div class="v" id="br-lang">—</div></div>
+          <div class="stat"><div class="k">Screen</div>
+            <div class="v" id="br-screen">—</div></div>
+          <div class="stat"><div class="k">CPU Threads</div>
+            <div class="v" id="br-cores">—</div></div>
+        </div>
+      </div>
+
+      <button class="btn" id="ip-refresh">Refresh lookup</button>
+    </section>
+
+    <!-- ── SPEED TEST ────────────────────────────────────────────────── -->
+    <section class="page" id="page-speed-test">
+      <div class="tool-head">
+        <span class="tag">Connection Performance</span>
+        <h2>Internet Speed Test</h2>
+      </div>
+      <p class="tool-sub">Measure latency, jitter, download and upload with a
+         timeout-protected live meter. Results depend on device load, Wi-Fi,
+         and routing.</p>
+
+      <div class="speed-row">
+        <div class="speed-cell">
+          <div class="label">Ping</div>
+          <div class="value" id="st-ping">—</div>
+          <div class="unit">ms</div>
+        </div>
+        <div class="speed-cell">
+          <div class="label">Jitter</div>
+          <div class="value" id="st-jitter">—</div>
+          <div class="unit">ms</div>
+        </div>
+        <div class="speed-cell">
+          <div class="label">Download</div>
+          <div class="value" id="st-down">—</div>
+          <div class="unit">Mbps</div>
+        </div>
+        <div class="speed-cell">
+          <div class="label">Upload</div>
+          <div class="value" id="st-up">—</div>
+          <div class="unit">Mbps</div>
+        </div>
+      </div>
+
+      <div class="meter-track">
+        <div class="meter-fill" id="st-meter"></div>
+      </div>
+
+      <div style="margin-top:1.2rem">
+        <button class="btn" id="st-start">Start test</button>
+      </div>
+    </section>
+
+    <!-- ── WINDOWS ───────────────────────────────────────────────────── -->
+    <section class="page" id="page-windows">
+      <div class="tool-head">
+        <span class="tag">Upstream Download Center</span>
+        <h2>Windows &amp; Office</h2>
+      </div>
+      <p class="tool-sub">ISO and installer links sourced from the Massgrave
+         documentation repository. Download links are retrieved from upstream
+         at page load.</p>
+
+      <div class="panel">
+        <h3>Windows 11</h3>
+        <table class="dl-table">
+          <thead><tr><th>Edition</th><th>Arch</th><th>Link</th></tr></thead>
+          <tbody id="win11-body">
+            <tr><td colspan="3">Loading upstream link table…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3>Windows 10 (archived)</h3>
+        <table class="dl-table">
+          <thead><tr><th>Edition</th><th>Arch</th><th>Link</th></tr></thead>
+          <tbody id="win10-body">
+            <tr><td colspan="3">Loading upstream link table…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3>Microsoft 365 / Office C2R</h3>
+        <table class="dl-table">
+          <thead><tr><th>Product</th><th>Type</th><th>Link</th></tr></thead>
+          <tbody id="office-body">
+            <tr><td colspan="3">Loading current Office installer links…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── APPLE ─────────────────────────────────────────────────────── -->
+    <section class="page" id="page-apple">
+      <div class="tool-head">
+        <span class="tag">Live Apple Catalog</span>
+        <h2>Apple Firmware</h2>
+      </div>
+      <p class="tool-sub">Find your exact Apple device, choose a firmware build,
+         check signing status and download the firmware directly from Apple's
+         CDN.</p>
+
+      <div class="panel">
+        <h3>Find firmware</h3>
+        <div class="field">
+          <input id="apple-search" type="text"
+                 placeholder="Device name, model or identifier (min 2 chars)" />
+          <button class="btn" id="apple-go">Search</button>
+        </div>
+        <div id="apple-results" style="margin-top:1rem">
+          <p style="color:var(--text-dim);font-size:0.82rem">
+            Enter at least two characters or choose a device family to browse.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PHONE ─────────────────────────────────────────────────────── -->
+    <section class="page" id="page-phone">
+      <div class="tool-head">
+        <span class="tag">Number Analysis</span>
+        <h2>Phone Number Intelligence</h2>
+      </div>
+      <p class="tool-sub">Analyze one phone number locally using international
+         numbering-plan metadata. No caller identity is guessed or invented.</p>
+
+      <div class="panel">
+        <h3>Number</h3>
+        <div class="field">
+          <input id="phone-input" type="tel"
+                 placeholder="+1 555 123 4567" />
+          <button class="btn" id="phone-go">Analyze number</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Numbering-plan result</h3>
+        <div class="stat-grid" id="phone-stats">
+          <div class="stat"><div class="k">International format</div>
+            <div class="v" id="ph-intl">—</div></div>
+          <div class="stat"><div class="k">National format</div>
+            <div class="v" id="ph-natl">—</div></div>
+          <div class="stat"><div class="k">Line type</div>
+            <div class="v" id="ph-type">—</div></div>
+          <div class="stat"><div class="k">Valid pattern</div>
+            <div class="v" id="ph-valid">—</div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    LILAX LABS · A SIGNAL THAT NEVER SLEEPS · BUILT IN THE DISTRICT
+  </footer>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════════════
+   1. SNOWFALL ENGINE — canvas, DPR-aware, reduced-motion safe
+   ════════════════════════════════════════════════════════════════════════ */
+(function snowEngine() {
+  const canvas = document.getElementById('snow-canvas');
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { canvas.style.display = 'none'; return; }
+
+  let W = 0, H = 0, DPR = 1;
+  const flakes = [];
+  const FLAKE_COUNT = 90;
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.floor(W * DPR);
+    canvas.height = Math.floor(H * DPR);
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seed();
+  }
+
+  function makeFlake(reset) {
+    return {
+      x: Math.random() * W,
+      y: reset ? -10 - Math.random() * H : Math.random() * H,
+      r: 0.8 + Math.random() * 2.6,
+      vy: 0.35 + Math.random() * 1.25,
+      vx: -0.35 + Math.random() * 0.7,
+      a: 0.25 + Math.random() * 0.55,
+      phase: Math.random() * Math.PI * 2,
+      sway: 0.25 + Math.random() * 0.65,
+    };
+  }
+
+  function seed() {
+    flakes.length = 0;
+    for (let i = 0; i < FLAKE_COUNT; i++) flakes.push(makeFlake(false));
+  }
+
+  let t = 0;
+  function frame() {
+    t += 0.016;
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.phase += 0.01 * f.sway;
+      f.x += f.vx + Math.sin(f.phase) * 0.45;
+      f.y += f.vy;
+
+      if (f.y - f.r > H + 10) Object.assign(f, makeFlake(true));
+      if (f.x < -20) f.x = W + 20;
+      if (f.x > W + 20) f.x = -20;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(220, 235, 255, ${f.a})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+  requestAnimationFrame(frame);
+})();
+
+/* ════════════════════════════════════════════════════════════════════════
+   2. HASH ROUTER — one visible page, animated handoff
+   ════════════════════════════════════════════════════════════════════════ */
+(function router() {
+  const routes = {
+    '/home': 'page-home',
+    '/ip-check': 'page-ip-check',
+    '/speed-test': 'page-speed-test',
+    '/windows': 'page-windows',
+    '/apple': 'page-apple',
+    '/phone': 'page-phone',
+  };
+  const DEFAULT = '/home';
+  const nav = document.getElementById('topnav');
+  let current = null;
+  let animating = false;
+
+  function targetId(hash) {
+    const path = (hash || '').replace(/^#/, '') || DEFAULT;
+    return routes[path] ? { path, id: routes[path] } : { path: DEFAULT, id: routes[DEFAULT] };
+  }
+
+  function setActiveLink(path) {
+    nav.querySelectorAll('a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + path);
+    });
+  }
+
+  function show(id, path) {
+    const next = document.getElementById(id);
+    if (!next || next === current) {
+      setActiveLink(path);
+      return;
+    }
+    if (animating) return;
+    animating = true;
+
+    const finish = () => {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      next.classList.add('active');
+      next.classList.remove('leaving');
+      // restart enter animation
+      next.style.animation = 'none';
+      void next.offsetHeight;
+      next.style.animation = '';
+      current = next;
+      setActiveLink(path);
+      window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+      animating = false;
+    };
+
+    if (current) {
+      current.classList.add('leaving');
+      current.addEventListener('animationend', function onOut(e) {
+        if (e.animationName !== 'pageOut') return;
+        current.removeEventListener('animationend', onOut);
+        finish();
+      });
+    } else {
+      finish();
+    }
+  }
+
+  function handle() {
+    const { path, id } = targetId(window.location.hash);
+    show(id, path);
+  }
+
+  window.addEventListener('hashchange', handle);
+  if (!window.location.hash) {
+    history.replaceState(null, '', '#' + DEFAULT);
+  }
+  handle();
+})();
+
+/* ════════════════════════════════════════════════════════════════════════
+   3. CARD SPOTLIGHT — subtle pointer-follow glow on home grid
+   ════════════════════════════════════════════════════════════════════════ */
+(function cardSpotlight() {
+  document.querySelectorAll('.tool-card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+})();
+
+/* ════════════════════════════════════════════════════════════════════════
+   4. IP & PRIVACY CHECK — IPWho.is free endpoint + browser signals
+   ════════════════════════════════════════════════════════════════════════ */
+(function ipCheck() {
+  const $ = id => document.getElementById(id);
+
+  async function lookup() {
+    $('ip-addr').textContent = '…';
+    $('ip-country').textContent = '…';
+    $('ip-isp').textContent = '…';
+    $('ip-tz').textContent = '…';
+    try {
+      const res = await fetch('https://ipwho.is/', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const d = await res.json();
+      if (d.success === false) throw new Error(d.message || 'lookup failed');
+      $('ip-addr').textContent = d.ip || '—';
+      $('ip-country').textContent = [d.country, d.city].filter(Boolean).join(', ') || '—';
+      $('ip-isp').textContent = (d.connection && d.connection.isp) || '—';
+      $('ip-tz').textContent = (d.timezone && d.timezone.id) || '—';
+    } catch (err) {
+      $('ip-addr').textContent = 'lookup unavailable';
+      $('ip-country').textContent = '—';
+      $('ip-isp').textContent = '—';
+      $('ip-tz').textContent = '—';
+    }
+  }
+
+  function browserSignals() {
+    $('br-platform').textContent =
+      (navigator.userAgentData && navigator.userAgentData.platform) ||
+      navigator.platform || '—';
+    $('br-lang').textContent = navigator.languages
+      ? navigator.languages.join(', ')
+      : navigator.language || '—';
+    $('br-screen').textContent =
+      `${screen.width} × ${screen.height} · ${screen.colorDepth}-bit`;
+    $('br-cores').textContent =
+      navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' logical' : '—';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    browserSignals();
+    lookup();
+    $('ip-refresh').addEventListener('click', lookup);
+  });
+})();
+
+/* ════════════════════════════════════════════════════════════════════════
+   5. SPEED TEST — Cloudflare endpoints, timeout-guarded
+   ════════════════════════════════════════════════════════════════════════ */
+(function speedTest() {
+  const $ = id => document.getElementById(id);
+  const PING_URL = 'https://speed.cloudflare.com/__down?bytes=0';
+  const DOWN_URL = 'https://speed.cloudflare.com/__down?bytes=10000000';
+  const UP_URL = 'https://speed.cloudflare.com/__up';
+  const TIMEOUT = 15000;
+
+  function withTimeout(promise, ms) {
+    return Promise.race([
+      promise,
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms)),
+    ]);
+  }
+
+  async function measurePing() {
+    const samples = [];
+    for (let i = 0; i < 5; i++) {
+      const t0 = performance.now();
+      try {
+        await withTimeout(
+          fetch(PING_URL, { cache: 'no-store', mode: 'cors' }), TIMEOUT);
+        samples.push(performance.now() - t0);
+      } catch { /* skip failed sample */ }
+    }
+    if (!samples.length) return { ping: null, jitter: null };
+    const ping = samples.reduce((a, b) => a + b, 0) / samples.length;
+    const jitter = samples.length > 1
+      ? samples.slice(1).reduce((acc, v, i) => acc + Math.abs(v - samples[i]), 0)
+        / (samples.length - 1)
+      : 0;
+    return { ping, jitter };
+  }
+
+  async function measureDownload() {
+    const t0 = performance.now();
+    const res = await withTimeout(
+      fetch(DOWN_URL, { cache: 'no-store', mode: 'cors' }), TIMEOUT);
+    const blob = await withTimeout(res.blob(), TIMEOUT);
+    const sec = (performance.now() - t0) / 1000;
+    return (blob.size * 8) / sec / 1e6; // Mbps
+  }
+
+  async function measureUpload() {
+    const payload = new Blob([new Uint8Array(5 * 1024 * 1024)]);
+    const t0 = performance.now();
+    await withTimeout(
+      fetch(UP_URL, { method: 'POST', body: payload, mode: 'cors' }), TIMEOUT);
+    const sec = (performance.now() - t0) / 1000;
+    return (payload.size * 8) / sec / 1e6;
+  }
+
+  function set(id, v) { $(id).textContent = v == null ? '—' : v.toFixed(1); }
+
+  async function run() {
+    const btn = $('st-start');
+    btn.disabled = true;
+    btn.textContent = 'Testing…';
+    $('st-meter').style.width = '5%';
+
+    const { ping, jitter } = await measurePing();
+    set('st-ping', ping);
+    set('st-jitter', jitter);
+    $('st-meter').style.width = '25%';
+
+    let down = null, up = null;
+    try { down = await measureDownload(); } catch { down = null; }
+    set('st-down', down);
+    $('st-meter').style.width = '65%';
+
+    try { up = await measureUpload(); } catch { up = null; }
+    set('st-up', up);
+    $('st-meter').style.width = '100%';
+
+    btn.disabled = false;
+    btn.textContent = 'Run again';
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    $('st-start').addEventListener('click', run);
+  });
+})();
+
+/* ════════════════════════════════════════════════════════════════════════
+   6. WINDOWS & OFFICE — upstream Massgrave markdown tables
+   ════════════════════════════════════════════════════════════════════════ */
+(function windowsCenter() {
+  const BASE = 'https://raw.githubusercontent.com/massgravel/massgrave.dev/main/docs/';
+  const SOURCES = {
+    win11: 'windows_11_links.md',
+    win10: 'windows_10_links.md',
+    office: 'office_c2r_links.md',
+  };
+
+  function parseMarkdownTable(md) {
+    const rows = [];
+    const lines = md.split('\n');
+    let headerSeen = false;
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line.startsWith('|')) continue;
+      if (/^\|[\s:|-]+\|$/.test(line)) { headerSeen = true; continue; }
+      const cells = line.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      if (!headerSeen || cells.length < 2) continue;
+      rows.push(cells);
+    }
+    return rows;
+  }
+
+  function linkify(cell) {
+    const m = cell.match(/\[([^\]]+)\]\(([^)]+)\)/);
+    if (m) {
+      return `<a href="${m[2]}" target="_blank" rel="noopener">${m[1]}</a>`;
+    }
+    return cell;
+  }
+
+  async function load(key, bodyId) {
+    const body = document.getElementById(bodyId);
+    try {
+      const res = await fetch(BASE + SOURCES[key], { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const md = await res.text();
+      const rows = parseMarkdownTable(md);
+      if (!rows.length) throw new Error('empty table');
+      body.innerHTML = rows.slice(0, 12).map(r => {
+        const cells = r.slice(0, 3).map(linkify);
+        while (cells.length < 3) cells.push('—');
+        return `<tr><td>${cells[0]}</td><td>${cells[1]}</td><td>${cells[2]}</td></tr>`;
+      }).join('');
+    } catch (err) {
+      body.innerHTML =
+        `<tr><td colspan="3" style="color:var(--text-faint)">
+          Upstream table unavailable (${err.message}). 
+          <a href="https://massgrave.dev/" target="_blank" rel="noopener">
+          Open docs</a>.</td></tr>`;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    load('win11', 'win11-body');
+    load('win10', 'win10-body');
+    load('office', 'office-body');
+  });
+})();
+
+/* ════════════════════════════════════════════════════════════════════════
+   7. APPLE FIRMWARE — IPSW.info API + CDN redirect
+   ════════════════════════════════════════════════════════════════════════ */
+(function appleFirmware() {
+  const $ = id => document.getElementById(id);
+  const API = 'https://api.ipsw.me/v4/';
+
+  async function search(query) {
+    const box = $('apple-results');
+    box.innerHTML = '<p style="color:var(--text-dim)">Searching…</p>';
+    try {
+      const res = await fetch(API + 'devices', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const devices = await res.json();
+      const q = query.toLowerCase();
+      const matches = devices.filter(d =>
+        (d.name || '').toLowerCase().includes(q) ||
+        (d.identifier || '').toLowerCase().includes(q)
+      ).slice(0, 8);
+
+      if (!matches.length) {
+        box.innerHTML = '<p style="color:var(--text-dim)">No devices matched.</p>';
+        return;
+      }
+
+      box.innerHTML = matches.map(d => `
+        <div class="stat" style="margin-bottom:0.5rem">
+          <div class="k">${d.identifier}</div>
+          <div class="v">${d.name}</div>
+          <div style="margin-top:0.5rem">
+            <a class="btn" style="font-size:0.6rem;padding:0.4rem 0.8rem"
+               href="https://ipsw.me/${d.identifier}" target="_blank"
+               rel="noopener">Firmware builds ↗</a>
+          </div>
+        </div>`).join('');
+    } catch (err) {
+      box.innerHTML =
+        `<p style="color:var(--text-faint)">Catalog unavailable (${err.message}).</p>`;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    $('apple-go').addEventListener('click', () => {
+      const q = $('apple-search').value.trim();
+      if (q.length >= 2) search(q);
+    });
+    $('apple-search').addEventListener('keydown', e => {
+      if (e.key === 'Enter') $('apple-go').click();
+    });
+  });
+})();
+
+/* ════════════════════════════════════════════════════════════════════════
+   8. PHONE NUMBER INTELLIGENCE — local metadata heuristics
+      (libphonenumber-js full build is heavy; this is a static, offline
+       numbering-plan pass that reports format/length plausibility)
+   ════════════════════════════════════════════════════════════════════════ */
+(function phoneIntel() {
+  const $ = id => document.getElementById(id);
+
+  // Minimal country dial-code map for common regions.
+  const DIAL_CODES = {
+    '1': 'North American Numbering Plan (US/CA)',
+    '7': 'Russia / Kazakhstan',
+    '20': 'Egypt', '27': 'South Africa', '30': 'Greece',
+    '31': 'Netherlands', '32': 'Belgium', '33': 'France',
+    '34': 'Spain', '36': 'Hungary', '39': 'Italy',
+    '40': 'Romania', '41': 'Switzerland', '43': 'Austria',
+    '44': 'United Kingdom', '45': 'Denmark', '46': 'Sweden',
+    '47': 'Norway', '48': 'Poland', '49': 'Germany',
+    '51': 'Peru', '52': 'Mexico', '53': 'Cuba',
+    '54': 'Argentina', '55': 'Brazil', '56': 'Chile',
+    '57': 'Colombia', '58': 'Venezuela', '60': 'Malaysia',
+    '61': 'Australia', '62': 'Indonesia', '63': 'Philippines',
+    '64': 'New Zealand', '65': 'Singapore', '66': 'Thailand',
+    '81': 'Japan', '82': 'South Korea', '84': 'Vietnam',
+    '86': 'China', '90': 'Turkey', '91': 'India',
+    '92': 'Pakistan', '93': 'Afghanistan', '94': 'Sri Lanka',
+    '95': 'Myanmar', '98': 'Iran',
+    '212': 'Morocco', '213': 'Algeria', '216': 'Tunisia',
+    '218': 'Libya', '220': 'Gambia', '221': 'Senegal',
+    '234': 'Nigeria', '254': 'Kenya', '255': 'Tanzania',
+    '256': 'Uganda', '260': 'Zambia', '263': 'Zimbabwe',
+    '351': 'Portugal', '352': 'Luxembourg', '353': 'Ireland',
+    '354': 'Iceland', '358': 'Finland', '370': 'Lithuania',
+    '371': 'Latvia', '372': 'Estonia', '380': 'Ukraine',
+    '381': 'Serbia', '385': 'Croatia', '420': 'Czechia',
+    '421': 'Slovakia', '503': 'El Salvador', '504': 'Honduras',
+    '505': 'Nicaragua', '506': 'Costa Rica', '507': 'Panama',
+    '852': 'Hong Kong', '853': 'Macau', '886': 'Taiwan',
+  };
+
+  function normalize(raw) {
+    const trimmed = raw.trim();
+    const plus = trimmed.startsWith('+');
+    const digits = trimmed.replace(/[^\d]/g, '');
+    return { digits, plus };
+  }
+
+  function detectCountry(digits) {
+    for (const len of [3, 2, 1]) {
+      const prefix = digits.slice(0, len);
+      if (DIAL_CODES[prefix]) return { prefix, country: DIAL_CODES[prefix] };
+    }
+    return null;
+  }
+
+  function formatInternational(digits) {
+    return '+' + digits.replace(/(\d{1,3})(\d{3})(\d{3,4})(\d*)/, (m, a, b, c, d) =>
+      ` ${a} ${b} ${c}${d ? ' ' + d : ''}`).trim();
+  }
+
+  function formatNational(digits, prefix) {
+    const national = digits.slice(prefix.length);
+    return national.replace(/(\d{3})(\d{3})(\d+)/, '$1 $2 $3');
+  }
+
+  function lineType(digits) {
+    // Length-based heuristic only — explicitly not a carrier lookup.
+    const n = digits.length;
+    if (n <= 7) return 'fixed-line / short';
+    if (n <= 10) return 'fixed-line or mobile (ambiguous)';
+    if (n <= 12) return 'mobile (length-consistent)';
+    return 'extended / possibly invalid';
+  }
+
+  function analyze() {
+    const raw = $('phone-input').value;
+    const { digits, plus } = normalize(raw);
+    if (digits.length < 5) {
+      $('ph-intl').textContent = '—';
+      $('ph-natl').textContent = '—';
+      $('ph-type').textContent = '—';
+      $('ph-valid').textContent = 'too short';
+      return;
+    }
+    const hit = detectCountry(digits);
+    const intl = hit ? formatInternational(digits) : '+' + digits;
+    const natl = hit ? formatNational(digits, hit.prefix) : digits;
+    const type = lineType(digits);
+    const valid = hit ? 'plausible numbering plan' : 'unknown dial code';
+
+    $('ph-intl').textContent = intl;
+    $('ph-natl').textContent = natl;
+    $('ph-type').textContent = type;
+    $('ph-valid').textContent = valid;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    $('phone-go').addEventListener('click', analyze);
+    $('phone-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') analyze();
+    });
+  });
+})();
+</script>
+</body>
+</html>
