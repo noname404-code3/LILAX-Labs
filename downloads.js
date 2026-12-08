@@ -10,11 +10,15 @@
     office: "https://raw.githubusercontent.com/massgravel/massgrave.dev/main/docs/office_c2r_links.md"
   };
   const IPSW_API = "https://ipsw.info/api/v1";
+  const IPSW_BETA_API = "https://beta-api.ipswdl.com/api";
+  const IPSWDL_API = "https://api.ipswdl.com";
   const downloadData = { win11: [], win10: [], office: [] };
   let downloadFeedLoaded = false;
   let downloadFeedBusy = false;
   let appleInitialized = false;
   let selectedAppleDevice = null;
+  let selectedAppleChannel = "all";
+  let selectedAppleIdentifier = "";
 
   const timeoutFetch = async (url, timeoutMs = 25000, options = {}) => {
     const controller = new AbortController();
@@ -273,13 +277,18 @@
   });
   $("#refreshDownloads")?.addEventListener("click", syncDownloadFeeds);
 
-  // Apple catalogue: CORS-enabled, no-key metadata API. File bytes remain on Apple's CDN.
+  // Apple catalogue: stable + archived history from IPSW.info, beta metadata from IPSWDL.
+  // Firmware binaries remain on Apple's CDN; LILAX does not proxy or host them.
   async function fetchAppleJson(url) {
-    const response = await timeoutFetch(url, 20000, { headers: { Accept: "application/json" } });
+    const response = await timeoutFetch(url, 25000, { headers: { Accept: "application/json" } });
     return response.json();
   }
   function appleStatus(message, state = "info") {
     const status = $("#appleFirmwareStatus");
+    if (status) { status.textContent = message; status.dataset.state = state; }
+  }
+  function appleBetaStatus(message, state = "info") {
+    const status = $("#appleBetaStatus");
     if (status) { status.textContent = message; status.dataset.state = state; }
   }
   function safeAppleDownloadUrl(raw) {
@@ -300,11 +309,22 @@
     $("#appleFamily")?.addEventListener("change", searchAppleDevices);
     $("#appleSignedOnly")?.addEventListener("change", renderSelectedAppleFirmwares);
     $("#appleVersionFilter")?.addEventListener("change", renderSelectedAppleFirmwares);
+    $$("[data-apple-channel]").forEach((button) => button.addEventListener("click", () => {
+      selectedAppleChannel = button.dataset.appleChannel || "all";
+      $$("[data-apple-channel]").forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      renderSelectedAppleFirmwares();
+    }));
     $("#appleClearSelection")?.addEventListener("click", () => {
       selectedAppleDevice = null;
+      selectedAppleIdentifier = "";
       $("#appleSelectedDevice").hidden = true;
       $("#appleDeviceQuery")?.focus();
       appleStatus("Search for another device or choose a family.");
+      appleBetaStatus("Beta catalogue loads after a device is selected.");
     });
   }
   async function searchAppleDevices() {
@@ -320,6 +340,8 @@
     appleStatus("Searching the live Apple device catalogue…");
     $("#appleDeviceResults")?.replaceChildren();
     $("#appleSelectedDevice").hidden = true;
+    selectedAppleDevice = null;
+    selectedAppleIdentifier = "";
     try {
       const endpoint = query.length >= 2
         ? `${IPSW_API}/search?q=${encodeURIComponent(query)}`
@@ -329,7 +351,7 @@
       if (family) devices = devices.filter((device) => device.product_type === family);
       devices = devices.slice(0, 40);
       renderAppleDeviceResults(devices);
-      appleStatus(devices.length ? `${devices.length} matching devices. Select your exact model to load firmware versions.` : "No matching devices were found. Try a model identifier, a shorter name, or another family.", devices.length ? "success" : "warning");
+      appleStatus(devices.length ? `${devices.length} matching devices. Select your exact model to load stable, beta and archived releases.` : "No matching devices were found. Try a model identifier, a shorter name, or another family.", devices.length ? "success" : "warning");
     } catch (error) {
       appleStatus(`Apple catalogue unavailable: ${error.message}`, "error");
     } finally {
@@ -356,24 +378,136 @@
       container.append(button);
     });
   }
+  function unwrapFirmwareArray(payload) {
+    if (Array.isArray(payload)) return payload;
+    if (!payload || typeof payload !== "object") return [];
+    for (const key of ["firmwares", "firmware", "releases", "results", "items", "builds", "data"]) {
+      const value = payload[key];
+      if (Array.isArray(value)) return value;
+      if (value && typeof value === "object") {
+        for (const nested of ["firmwares", "firmware", "releases", "results", "items", "builds"]) {
+          if (Array.isArray(value[nested])) return value[nested];
+        }
+      }
+    }
+    return [];
+  }
+  function normalizeBetaFirmware(item, identifier) {
+    if (!item || typeof item !== "object") return null;
+    const buildid = String(item.buildid || item.buildId || item.buildID || item.build_id || item.build || "").trim();
+    const version = String(item.version || item.osVersion || item.os_version || item.marketingVersion || item.marketing_version || item.firmwareVersion || "").trim();
+    if (!buildid || !version) return null;
+    const rawSigned = item.isSigned ?? item.signed;
+    const statusText = String(item.status || "").toLowerCase();
+    const signed = typeof rawSigned === "boolean" ? rawSigned : (typeof rawSigned === "string" ? (rawSigned.toLowerCase() === "signed" ? true : rawSigned.toLowerCase() === "unsigned" ? false : null) : (statusText === "signed" ? true : statusText === "unsigned" ? false : null));
+    return {
+      ...item,
+      version,
+      buildid,
+      signed,
+      url: item.downloadUrl || item.download_url || item.ipsw_link || item.ipsw_url || item.ipswLink || item.url || item.link || "",
+      filesize: item.filesize || item.fileSize || item.size || item.file_size,
+      releasedate: item.releaseDate || item.release_date || item.releasedate || item.uploadDate || item.createdAt || "",
+      releasetype: item.releaseType || item.release_type || item.releasetype || item.type || item.channel || "Beta",
+      _isBeta: true,
+      _betaSource: true,
+      _betaIdentifier: identifier
+    };
+  }
+  async function loadBetaFirmwares(identifier) {
+    const entries = [];
+    const maxPages = 5;
+    for (let page = 1; page <= maxPages; page += 1) {
+      const url = `${IPSW_BETA_API}/firmware/${encodeURIComponent(identifier)}?page=${page}&limit=100`;
+      const payload = await fetchAppleJson(url);
+      const batch = unwrapFirmwareArray(payload);
+      entries.push(...batch.map((item) => normalizeBetaFirmware(item, identifier)).filter(Boolean));
+      const pageInfo = payload?.pagination || payload?.meta?.pagination || payload?.meta || {};
+      const totalPages = Number(pageInfo.totalPages || pageInfo.total_pages || payload?.totalPages || payload?.pages || 0);
+      if (!batch.length || (totalPages && page >= Math.min(totalPages, maxPages)) || (!totalPages && batch.length < 100)) break;
+    }
+    const unique = new Map();
+    entries.forEach((entry) => unique.set(`${entry.version}|${entry.buildid}`, entry));
+    return [...unique.values()];
+  }
+  function normalizeIpswdlBetaOta(item, identifier) {
+    if (!item || typeof item !== "object") return null;
+    const releaseType = String(item.type || item.releasetype || item.releaseType || item.channel || "");
+    if (!/beta|developer|public seed|customer seed|release candidate/i.test(releaseType)) return null;
+    const buildid = String(item.buildid || item.buildId || item.build || "").trim();
+    const version = String(item.version || item.marketingversion || item.marketingVersion || "").trim();
+    if (!buildid || !version) return null;
+    const rawStatus = item.signed ?? item.status;
+    const signed = typeof rawStatus === "boolean" ? rawStatus : (typeof rawStatus === "string" ? rawStatus.toLowerCase() === "signed" ? true : rawStatus.toLowerCase() === "unsigned" ? false : null : null);
+    return {
+      ...item, version, buildid, signed,
+      url: item.url || item.downloadUrl || item.download_url || "",
+      filesize: item.filesize || item.fileSize || item.size,
+      releasedate: item.releasedate || item.releaseDate || item.release_date || item.uploaddate || "",
+      releasetype: releaseType || "Beta",
+      _isBeta: true, _ipswdlOta: true, _betaIdentifier: identifier
+    };
+  }
+  async function loadIpswdlBetaOta(identifier) {
+    const payload = await fetchAppleJson(`${IPSWDL_API}/ota/${encodeURIComponent(identifier)}`);
+    return unwrapFirmwareArray(payload).map((item) => normalizeIpswdlBetaOta(item, identifier)).filter(Boolean);
+  }
   async function loadAppleDevice(identifier, fallbackName) {
-    appleStatus(`Loading firmware catalogue for ${fallbackName}…`);
+    appleStatus(`Loading latest, historical and beta firmware for ${fallbackName}…`);
     $("#appleDeviceResults")?.replaceChildren();
+    selectedAppleIdentifier = identifier;
+    appleBetaStatus("Loading beta catalogues and archived firmware…");
     try {
-      const data = await fetchAppleJson(`${IPSW_API}/device/${encodeURIComponent(identifier)}`);
-      selectedAppleDevice = data;
-      $("#appleSelectedName").textContent = data.name || fallbackName;
-      const models = Array.isArray(data.models) && data.models.length ? ` · Models: ${data.models.join(", ")}` : "";
-      $("#appleSelectedMeta").textContent = `${productFamilyName(data.product_type)} · ${data.identifier || identifier}${models}`;
+      const [deviceResult, ipswArchiveResult, otaArchiveResult, betaIpswResult, betaOtaResult] = await Promise.allSettled([
+        fetchAppleJson(`${IPSW_API}/device/${encodeURIComponent(identifier)}`),
+        fetchAppleJson(`${IPSW_API}/firmware/${encodeURIComponent(identifier)}`),
+        fetchAppleJson(`${IPSW_API}/ota/${encodeURIComponent(identifier)}`),
+        loadBetaFirmwares(identifier),
+        loadIpswdlBetaOta(identifier)
+      ]);
+      if (deviceResult.status !== "fulfilled") throw deviceResult.reason;
+      selectedAppleDevice = deviceResult.value;
+
+      // The dedicated firmware and OTA endpoints return the complete history;
+      // keep the device payload as a fallback if either archive endpoint is down.
+      const ipswArchive = ipswArchiveResult.status === "fulfilled" ? unwrapFirmwareArray(ipswArchiveResult.value) : [];
+      const otaArchive = otaArchiveResult.status === "fulfilled" ? unwrapFirmwareArray(otaArchiveResult.value) : [];
+      selectedAppleDevice.firmwares = ipswArchive.length ? ipswArchive : (Array.isArray(selectedAppleDevice.firmwares) ? selectedAppleDevice.firmwares : []);
+      selectedAppleDevice.ota = otaArchive.length ? otaArchive : (Array.isArray(selectedAppleDevice.ota) ? selectedAppleDevice.ota : []);
+      selectedAppleDevice.betaFirmwares = betaIpswResult.status === "fulfilled" ? betaIpswResult.value : [];
+      selectedAppleDevice.betaOta = betaOtaResult.status === "fulfilled" ? betaOtaResult.value : [];
+
+      const betaIpswCount = selectedAppleDevice.betaFirmwares.length;
+      const betaOtaCount = selectedAppleDevice.betaOta.length;
+      const betaIssues = [];
+      if (betaIpswResult.status === "rejected") betaIssues.push("beta IPSW catalogue unavailable in this browser");
+      if (betaOtaResult.status === "rejected") betaIssues.push("beta OTA fallback unavailable");
+      if (betaIpswCount || betaOtaCount) {
+        const totalBeta = betaIpswCount + betaOtaCount;
+        appleBetaStatus(`${totalBeta} beta package records loaded (${betaIpswCount} full IPSW, ${betaOtaCount} OTA).${betaIssues.length ? ` ${betaIssues.join("; ")}.` : ""}`, betaIssues.length ? "warning" : "success");
+      } else {
+        appleBetaStatus(`${betaIssues.length ? betaIssues.join("; ") : "No beta records were listed"}. Stable and historical releases remain available; use the external beta browser link for additional builds.`, "warning");
+      }
+      const archiveUnavailable = ipswArchiveResult.status === "rejected" || otaArchiveResult.status === "rejected";
+      const failedArchives = [ipswArchiveResult.status === "rejected" ? "full IPSW archive" : "", otaArchiveResult.status === "rejected" ? "OTA archive" : ""].filter(Boolean).join(" and ");
+      $("#appleSelectedName").textContent = selectedAppleDevice.name || fallbackName;
+      const models = Array.isArray(selectedAppleDevice.models) && selectedAppleDevice.models.length ? ` · Models: ${selectedAppleDevice.models.join(", ")}` : "";
+      $("#appleSelectedMeta").textContent = `${productFamilyName(selectedAppleDevice.product_type)} · ${selectedAppleDevice.identifier || identifier}${models}`;
       $("#appleSelectedDevice").hidden = false;
       populateAppleVersionFilter();
       renderSelectedAppleFirmwares();
-      appleStatus("Firmware loaded. Choose a version and download IPSW or OTA packages from Apple's CDN.", "success");
+      appleStatus(archiveUnavailable
+        ? `Firmware loaded with the device summary fallback because the ${failedArchives} endpoint could not be reached. Older versions may be incomplete until the archive source is available.`
+        : "Firmware loaded. Choose All, Stable & older, or Beta releases. Older unsigned archives are included unless you enable Show signed only.", archiveUnavailable ? "warning" : "success");
     } catch (error) {
       appleStatus(`Could not load firmware for this device: ${error.message}`, "error");
     }
   }
   function formatFileSize(value) {
+    if (typeof value === "string") {
+      const human = value.trim().match(/^([0-9]+(?:\.[0-9]+)?)\s*(B|KB|MB|GB|TB)$/i);
+      if (human) return `${Number(human[1]).toFixed(2)} ${human[2].toUpperCase()}`;
+    }
     const bytes = Number(value);
     if (!Number.isFinite(bytes) || bytes <= 0) return "Size not supplied";
     const units = ["B", "KB", "MB", "GB", "TB"];
@@ -386,7 +520,9 @@
     const current = select.value;
     const entries = [
       ...(Array.isArray(selectedAppleDevice.firmwares) ? selectedAppleDevice.firmwares : []),
-      ...(Array.isArray(selectedAppleDevice.ota) ? selectedAppleDevice.ota : [])
+      ...(Array.isArray(selectedAppleDevice.ota) ? selectedAppleDevice.ota : []),
+      ...(Array.isArray(selectedAppleDevice.betaFirmwares) ? selectedAppleDevice.betaFirmwares : []),
+      ...(Array.isArray(selectedAppleDevice.betaOta) ? selectedAppleDevice.betaOta : [])
     ];
     const versions = [...new Set(entries.map((entry) => String(entry.version || "").trim()).filter(Boolean))]
       .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
@@ -395,32 +531,86 @@
     versions.forEach((version) => addOption(select, version, version));
     select.value = versions.includes(current) ? current : "";
   }
+  function isBetaFirmware(entry) {
+    if (entry?._isBeta) return true;
+    const releaseType = [entry?.releasetype, entry?.releaseType, entry?.release_type, entry?.type, entry?.channel, entry?.seed].filter(Boolean).join(" ").toLowerCase();
+    return /beta|developer|public seed|customer seed|rc\b|release candidate/.test(releaseType);
+  }
   function createFirmwareCard(entry, typeLabel) {
     const card = document.createElement("article"); card.className = "firmware-download-card";
     const heading = document.createElement("h5"); heading.textContent = `${entry.version || "Unknown version"}${entry.buildid ? ` · ${entry.buildid}` : ""}`;
     const signed = entry.signed === true ? "SIGNED" : entry.signed === false ? "UNSIGNED" : "SIGNING UNKNOWN";
     const state = document.createElement("span"); state.className = `firmware-state${entry.signed === true ? " signed" : entry.signed === false ? " unsigned" : ""}`; state.textContent = signed;
     const meta = document.createElement("p");
-    const date = entry.releasedate || entry.uploaddate || "Release date unavailable";
-    meta.textContent = `${typeLabel} · ${date} · ${formatFileSize(entry.filesize)}`;
+    const releaseDate = entry.releasedate || entry.uploaddate || entry.releaseDate || entry.release_date || "Release date unavailable";
+    const releaseLabel = isBetaFirmware(entry) ? (entry.releasetype || entry.releaseType || "Beta") : "Stable / archived";
+    meta.textContent = `${typeLabel} · ${releaseLabel} · ${releaseDate} · ${formatFileSize(entry.filesize || entry.fileSize || entry.size)}`;
     card.append(heading, state, meta);
-    const hash = entry.sha256sum || entry.sha1sum || entry.md5sum;
+    const hash = entry.sha256sum || entry.sha1sum || entry.md5sum || entry.sha256 || entry.sha1;
     if (hash) {
       const hashNode = document.createElement("small");
-      hashNode.textContent = `${entry.sha256sum ? "SHA-256" : entry.sha1sum ? "SHA-1" : "MD5"}: ${hash}`;
+      hashNode.textContent = `${entry.sha256sum || entry.sha256 ? "SHA-256" : entry.sha1sum || entry.sha1 ? "SHA-1" : "MD5"}: ${hash}`;
       card.append(hashNode);
     }
-    const url = safeAppleDownloadUrl(entry.url || entry.link || "");
-    if (url) card.append(makeAppleDownloadLink(url, typeLabel));
-    else { const unavailable = document.createElement("small"); unavailable.textContent = "No verified Apple CDN URL was supplied."; card.append(unavailable); }
+    const rawUrl = entry.url || entry.link || entry.downloadUrl || entry.ipsw_link || entry.download_url || "";
+    const url = safeAppleDownloadUrl(rawUrl);
+    if (url) {
+      const link = document.createElement("a");
+      link.className = "firmware-download-button";
+      link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.textContent = `Download ${typeLabel} ↓`;
+      card.append(link);
+    } else if (entry._betaSource && entry.buildid && entry._betaIdentifier) {
+      const button = document.createElement("button");
+      button.type = "button"; button.className = "firmware-beta-download"; button.textContent = "Resolve beta download ↓";
+      button.addEventListener("click", () => resolveBetaDownload(entry, button));
+      card.append(button);
+    } else if (entry._ipswdlOta && entry.buildid && entry._betaIdentifier) {
+      const link = document.createElement("a");
+      link.className = "firmware-download-button";
+      const params = new URLSearchParams();
+      if (entry.prerequisitebuildid) params.set("prerequisite", entry.prerequisitebuildid);
+      link.href = `${IPSWDL_API}/ota/download/${encodeURIComponent(entry._betaIdentifier)}/${encodeURIComponent(entry.buildid)}${params.size ? `?${params}` : ""}`;
+      link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.textContent = "Download via IPSWDL ↗";
+      card.append(link);
+    } else {
+      const unavailable = document.createElement("small"); unavailable.textContent = "No verified Apple CDN URL supplied by the catalogue."; card.append(unavailable);
+    }
+    if (entry._ipswdlOta && entry.buildid && entry._betaIdentifier) {
+      const fullIpsw = document.createElement("a");
+      fullIpsw.className = "firmware-download-button firmware-download-secondary";
+      fullIpsw.href = `${IPSWDL_API}/ipsw/download/${encodeURIComponent(entry._betaIdentifier)}/${encodeURIComponent(entry.buildid)}`;
+      fullIpsw.target = "_blank"; fullIpsw.rel = "noopener noreferrer";
+      fullIpsw.textContent = "Try matching full IPSW ↗";
+      card.append(fullIpsw);
+    }
     return card;
   }
-  function makeAppleDownloadLink(url, label) {
-    const link = document.createElement("a");
-    link.className = "firmware-download-button";
-    link.href = url; link.target = "_blank"; link.rel = "noopener noreferrer";
-    link.textContent = `Download ${label} ↓`;
-    return link;
+  async function resolveBetaDownload(entry, button) {
+    const oldLabel = button.textContent;
+    button.disabled = true; button.textContent = "Resolving Apple CDN link…";
+    try {
+      const url = `${IPSW_BETA_API}/firmware/${encodeURIComponent(entry._betaIdentifier)}/${encodeURIComponent(entry.buildid)}`;
+      const detail = await fetchAppleJson(url);
+      const direct = safeAppleDownloadUrl(detail.downloadUrl || detail.download_url || detail.ipsw_link || detail.url || detail.link || detail.firmware?.downloadUrl || detail.firmware?.url || "");
+      if (direct) {
+        window.location.assign(direct);
+      } else {
+        const fallback = `${IPSWDL_API}/ipsw/download/${encodeURIComponent(entry._betaIdentifier)}/${encodeURIComponent(entry.buildid)}`;
+        appleBetaStatus("Opening the IPSWDL build redirect. It should forward to the Apple CDN when that build is available there.", "warning");
+        window.location.assign(fallback);
+      }
+    } catch (error) {
+      if (entry._betaSource && entry._betaIdentifier && entry.buildid) {
+        const fallback = `${IPSWDL_API}/ipsw/download/${encodeURIComponent(entry._betaIdentifier)}/${encodeURIComponent(entry.buildid)}`;
+        appleBetaStatus(`The beta detail endpoint was unavailable (${error.message}). Opening the IPSWDL build redirect as a fallback.`, "warning");
+        window.location.assign(fallback);
+        return;
+      }
+      button.disabled = false; button.textContent = oldLabel;
+      appleBetaStatus(`Could not resolve this beta download: ${error.message}. Try the external beta browser link.`, "error");
+    }
   }
   function renderAppleList(containerSelector, countSelector, entries, label) {
     const container = $(containerSelector); const count = $(countSelector);
@@ -429,23 +619,36 @@
     if (count) count.textContent = `${entries.length} available`;
     if (!entries.length) {
       const empty = document.createElement("p"); empty.className = "firmware-empty-state";
-      empty.textContent = "No packages match the selected version and signing filters.";
+      empty.textContent = "No packages match this release channel, version and signing filter.";
       container.append(empty); return;
     }
     entries.forEach((entry) => container.append(createFirmwareCard(entry, label)));
   }
   function renderSelectedAppleFirmwares() {
     if (!selectedAppleDevice) return;
-    const signedOnly = $("#appleSignedOnly")?.checked !== false;
+    const signedOnly = $("#appleSignedOnly")?.checked === true;
     const version = $("#appleVersionFilter")?.value || "";
-    const filter = (items) => items.filter((item) => {
-      const url = safeAppleDownloadUrl(item.url || item.link || "");
-      return url && (!signedOnly || item.signed === true) && (!version || String(item.version || "") === version);
-    }).sort((a, b) => String(b.releasedate || b.uploaddate || "").localeCompare(String(a.releasedate || a.uploaddate || "")));
-    const firmwares = Array.isArray(selectedAppleDevice.firmwares) ? selectedAppleDevice.firmwares : [];
-    const ota = Array.isArray(selectedAppleDevice.ota) ? selectedAppleDevice.ota : [];
-    renderAppleList("#appleIpswList", "#appleIpswCount", filter(firmwares), "IPSW");
-    renderAppleList("#appleOtaList", "#appleOtaCount", filter(ota), "OTA");
+    const stableFirmwares = Array.isArray(selectedAppleDevice.firmwares) ? selectedAppleDevice.firmwares : [];
+    const betaFirmwares = Array.isArray(selectedAppleDevice.betaFirmwares) ? selectedAppleDevice.betaFirmwares : [];
+    const otas = Array.isArray(selectedAppleDevice.ota) ? selectedAppleDevice.ota : [];
+    const betaOta = Array.isArray(selectedAppleDevice.betaOta) ? selectedAppleDevice.betaOta : [];
+    const allIpsw = [...stableFirmwares, ...betaFirmwares];
+    const uniqueOta = new Map();
+    [...otas, ...betaOta].forEach((item) => uniqueOta.set(`${item.version || ""}|${item.buildid || ""}|${item.prerequisitebuildid || ""}`, item));
+    const allOta = [...uniqueOta.values()];
+    const channelFilter = (item) => selectedAppleChannel === "all" || (selectedAppleChannel === "beta" ? isBetaFirmware(item) : !isBetaFirmware(item));
+    const applyFilter = (list) => list.filter((item) => {
+      const raw = item.url || item.link || item.downloadUrl || item.ipsw_link || item.download_url || "";
+      const hasSafeUrl = safeAppleDownloadUrl(raw) || ((item._betaSource || item._ipswdlOta) && item.buildid && item._betaIdentifier);
+      return hasSafeUrl && (!signedOnly || item.signed === true) && (!version || String(item.version || "") === version) && channelFilter(item);
+    }).sort((a, b) => {
+      const dateA = Date.parse(a.releasedate || a.uploaddate || a.releaseDate || a.release_date || "") || 0;
+      const dateB = Date.parse(b.releasedate || b.uploaddate || b.releaseDate || b.release_date || "") || 0;
+      if (dateA !== dateB) return dateB - dateA;
+      return String(b.version || "").localeCompare(String(a.version || ""), undefined, { numeric: true });
+    });
+    renderAppleList("#appleIpswList", "#appleIpswCount", applyFilter(allIpsw), "IPSW");
+    renderAppleList("#appleOtaList", "#appleOtaCount", applyFilter(allOta), "OTA");
   }
 
   function routeCheck() {

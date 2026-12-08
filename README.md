@@ -51,3 +51,12 @@ V24 adds CSS-only Bisect, Teletype, Cipher, Pendulum and Topographic text treatm
 ## Latest update — V25
 
 V25 replaces the Cipher treatment on all tool headings with the CSS-only Pew-Pew effect, including per-letter impact sparks, LILAX lavender/cyan accents, responsive sizing, and reduced-motion support. The hero, navigation, footer and Windows/Apple download tools remain as in V24. See `docs/CHANGELOG-V25.md`.
+
+
+## V29 update
+
+- Apple firmware now loads full IPSW and OTA history from the dedicated IPSW.info archive endpoints, includes unsigned older packages by default, and provides separate beta IPSW and beta OTA catalogue paths through IPSWDL.
+- Beta lookup has a browser-safe OTA fallback and a documented external beta browser for unavailable beta builds. Direct Apple CDN links are validated as HTTPS.
+- Products page/navigation removed; the LILAX VPN installer remains under Downloads.
+- Added mobile collapsible navigation and responsive layouts, plus About, Privacy Policy and Terms & Conditions sections.
+- About headings use the CSS-only Gold-Foil treatment.

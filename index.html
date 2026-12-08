@@ -14,7 +14,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.17/bundle/libphonenumber-max.js" crossorigin="anonymous"></script>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
-   LILAX V27 — Ottawa clock label and Wikimedia animated flags
+   LILAX V28 — Apple beta/archive downloads, mobile navigation and About policies
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   color-scheme: dark;
@@ -632,6 +632,123 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
   .fx-topographic { animation: none !important; background-position: 0 0, 0 0; }
 }
 
+
+
+/* V28 — Gold-foil legal/about headings. Palette tokens remain overridable. */
+.fx-foil {
+  font: 600 36px/1.05 "JetBrains Mono", "DM Mono", monospace;
+  letter-spacing: .08em;
+  color: transparent;
+  background:
+    linear-gradient(108deg,
+      #7a4a08 0%,
+      #f2c15d 18%,
+      #fff4b8 24%,
+      #b87014 36%,
+      #f6d66d 51%,
+      #8e560b 68%,
+      #fff0a2 76%,
+      #c98218 100%
+    ) 0 0 / 230% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 1px 0 rgba(255,244,184,.45), 0 9px 20px rgba(0,0,0,.36);
+  animation: fx-foil 3.1s ease-in-out infinite;
+}
+@keyframes fx-foil {
+  0%,100% { background-position: 115% 0; filter: saturate(1.05); }
+  45% { background-position: -35% 0; filter: saturate(1.35) brightness(1.12); }
+}
+.about-page { max-width: 960px; margin-inline:auto; }
+.about-policy-block { scroll-margin-top: calc(var(--nav-height, 80px) + 18px); }
+.about-intro { max-width:none; padding:clamp(20px,4vw,38px); }
+.about-intro h2 { margin:0 0 14px; font-size:clamp(28px,5vw,42px); }
+.about-lead { max-width:70ch; color:var(--ink); font-size:clamp(14px,1.8vw,17px); line-height:1.75; margin:0 0 18px; }
+.about-meta-row { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0; }
+.about-meta-row span,.about-policy-kicker { color:var(--cyan); border:1px solid var(--line); background:rgba(105,220,247,.045); border-radius:7px; padding:7px 9px; font:8px "DM Mono",monospace; letter-spacing:.1em; }
+.about-contact { border-top:1px solid var(--line); padding-top:14px; color:var(--muted); font-size:12px; line-height:1.7; }
+.about-contact a,.about-bottom-links a { color:var(--cyan); }
+.about-policy-block { max-width:none; padding:clamp(18px,3vw,30px); margin-top:16px; }
+.about-policy-block h3 { font-size:clamp(25px,4vw,36px); margin:16px 0 8px; overflow-wrap:anywhere; }
+.about-policy-block h4 { font-size:clamp(17px,2.5vw,23px); margin:23px 0 9px; overflow-wrap:anywhere; }
+.about-policy-block p,.about-policy-list { color:var(--muted); font-size:13px; line-height:1.85; }
+.about-policy-block p { margin:10px 0; }
+.about-policy-block .about-updated { color:var(--violet); font:9px "DM Mono",monospace; letter-spacing:.1em; text-transform:uppercase; }
+.about-policy-list { margin:10px 0 15px; padding-left:20px; }
+.about-policy-list li { margin:8px 0; padding-left:4px; }
+.about-policy-list b { color:var(--ink); }
+.about-bottom-links { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; padding:12px 0 25px; font:9px "DM Mono",monospace; letter-spacing:.1em; }
+
+/* Mobile navigation: menu collapses instead of squeezing nine links into a row. */
+.mobile-menu-toggle { display:none; width:38px; height:36px; border:1px solid var(--line-strong); border-radius:8px; align-items:center; justify-content:center; flex-direction:column; gap:4px; background:rgba(181,140,255,.07); }
+.mobile-menu-toggle span { display:block; width:16px; height:1.5px; background:var(--ink); border-radius:2px; transition:transform .2s,opacity .2s; }
+.nav-wrap.is-menu-open .mobile-menu-toggle span:first-child { transform:translateY(5.5px) rotate(45deg); }
+.nav-wrap.is-menu-open .mobile-menu-toggle span:nth-child(2) { opacity:0; }
+.nav-wrap.is-menu-open .mobile-menu-toggle span:last-child { transform:translateY(-5.5px) rotate(-45deg); }
+.apple-release-filters { display:flex; flex-wrap:wrap; gap:7px; margin:14px 0 8px; }
+.apple-release-filter { min-height:36px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; color:var(--muted); background:rgba(255,255,255,.025); font:9px "DM Mono",monospace; letter-spacing:.07em; text-transform:uppercase; }
+.apple-release-filter.active { color:var(--cyan); border-color:rgba(105,220,247,.45); background:rgba(105,220,247,.09); }
+.apple-beta-status { margin:8px 0 12px; color:var(--muted-2); font:9px/1.6 "DM Mono",monospace; }
+.apple-beta-status[data-state="warning"] { color:var(--warm); }
+.apple-beta-status[data-state="error"] { color:var(--danger); }
+.firmware-release-type { color:var(--violet); font:8px "DM Mono",monospace; letter-spacing:.08em; text-transform:uppercase; }
+.firmware-beta-download { display:inline-flex; align-items:center; justify-content:center; margin-top:4px; padding:9px 11px; border:0; border-radius:8px; background:linear-gradient(115deg,var(--violet),var(--cyan)); color:#05050a; font:700 9px "DM Mono",monospace; cursor:pointer; align-self:flex-start; }
+.firmware-beta-download:disabled { opacity:.6; cursor:wait; }
+
+@media (max-width:760px) {
+  body { min-width:320px; }
+  main { padding:1.15rem 14px 3.5rem !important; }
+  .nav-wrap { padding:8px 10px 0 !important; background:rgba(5,5,10,.98) !important; }
+  .nav { display:flex; flex-wrap:wrap; min-height:54px; padding:7px 9px; gap:8px; }
+  .brand { min-width:0; gap:8px; }
+  .brand-logo { width:29px; height:29px; }
+  .brand strong { font-size:14px; }
+  .brand small { font-size:7px; }
+  .nav-right { display:flex; margin-left:auto; gap:6px; }
+  .nav-system { display:none !important; }
+  .mobile-menu-toggle { display:flex; }
+  .nav-links { display:none; order:4; width:100%; flex:0 0 100%; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; margin:5px 0 0; padding:10px 0 2px; border-top:1px solid var(--line); overflow:visible; }
+  .nav-wrap.is-menu-open .nav-links { display:grid; }
+  .nav-links a { display:flex; align-items:center; min-width:0; padding:10px 9px; border:1px solid rgba(180,160,255,.08); border-radius:8px; background:rgba(255,255,255,.02); font-size:9px; }
+  .nav-links a .fx-glitch { font-size:9px; }
+  .nav-links a.active { border-color:rgba(105,220,247,.25); }
+  .hero-wrap { grid-template-columns:1fr !important; gap:20px; }
+  .hero-copy h1 { font-size:clamp(34px,9vw,48px); }
+  .hero-side { width:100%; }
+  .clock-card,.weather-card,.panel { padding:16px; }
+  .weather-grid-main,.weather-forecast,.ip-grid,.speed-wrap { grid-template-columns:1fr !important; }
+  .weather-details { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tool-grid { grid-template-columns:1fr !important; }
+  .speed-gauge-box { width:min(100%,260px); }
+  .resource-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .firmware-search-controls { grid-template-columns:1fr !important; }
+  .firmware-search-controls .btn { width:100%; }
+  .firmware-device-results,.firmware-download-list { grid-template-columns:1fr !important; }
+  .selected-device-heading { align-items:flex-start; flex-direction:column; }
+  .firmware-version-filter { width:100%; justify-content:space-between; }
+  .firmware-version-filter select { min-width:0; max-width:none; flex:1; }
+  .firmware-filter-row { align-items:stretch; flex-direction:column; }
+  .about-policy-block h3 { font-size:clamp(22px,6vw,30px); }
+  .about-policy-block h4 { font-size:clamp(16px,4.2vw,20px); }
+  .footer-info { gap:10px 18px; font-size:8px; }
+}
+@media (max-width:430px) {
+  .nav-wrap { padding-inline:7px !important; }
+  .nav { padding:6px 7px; }
+  main { padding-inline:11px !important; }
+  .panel { padding:13px; border-radius:14px; }
+  .weather-card { padding:12px; }
+  .resource-controls { grid-template-columns:1fr !important; }
+  .apple-release-filter { flex:1 1 auto; font-size:8px; padding-inline:8px; }
+  .about-meta-row span { font-size:7px; }
+  .about-bottom-links { gap:10px; font-size:8px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .fx-foil { animation:none !important; background-position:115% 0; filter:saturate(1.05); }
+  .mobile-menu-toggle span { transition:none; }
+}
+
 </style>
 </head>
 <body>
@@ -667,7 +784,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
     </a>
     <div class="nav-links" id="navLinks">
       <a href="#/home"><div class="fx-glitch" data-text="Home">Home</div></a>
-      <a href="#/products"><div class="fx-glitch" data-text="Products">Products</div></a>
       <a href="#/ip-check"><div class="fx-glitch" data-text="IP Check">IP Check</div></a>
       <a href="#/speed-test"><div class="fx-glitch" data-text="Speed Test">Speed Test</div></a>
       <a href="#/windows"><div class="fx-glitch" data-text="Windows">Windows</div></a>
@@ -678,6 +794,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
     </div>
     <div class="nav-right">
       <div class="nav-system"><i></i><span>ONLINE</span></div>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
 </div>
@@ -692,7 +811,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
         <p class="hero-typewriter-copy" aria-label="Network intelligence, internet performance, Windows resources, Apple firmware and number analysis — connected in one carefully built digital district."><span class="fx-typewriter" style="--chars:30;--delay:0.00s">Network intelligence, internet</span><span class="fx-typewriter" style="--chars:31;--delay:0.12s">performance, Windows resources,</span><span class="fx-typewriter" style="--chars:34;--delay:0.24s">Apple firmware and number analysis</span><span class="fx-typewriter" style="--chars:34;--delay:0.36s">— connected in one carefully built</span><span class="fx-typewriter" style="--chars:17;--delay:0.48s">digital district.</span></p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#/ip-check">Enter toolkit <span>↓</span></a>
-          <a class="btn" href="#/products">Explore products <span>↗</span></a>
+          <a class="btn" href="#/ip-check">Explore toolkit <span>↗</span></a>
         </div>
       </div>
       <div class="hero-side">
@@ -901,7 +1020,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
     <div class="tool-head"><span class="tag">Firmware</span><h2><span class="fx-pewpew" role="img" aria-label="Apple Firmware"><b aria-hidden="true" style="--i:0">A</b><b aria-hidden="true" style="--i:1">p</b><b aria-hidden="true" style="--i:2">p</b><b aria-hidden="true" style="--i:3">l</b><b aria-hidden="true" style="--i:4">e</b><b aria-hidden="true" style="--i:5"> </b><b aria-hidden="true" style="--i:6">F</b><b aria-hidden="true" style="--i:7">i</b><b aria-hidden="true" style="--i:8">r</b><b aria-hidden="true" style="--i:9">m</b><b aria-hidden="true" style="--i:10">w</b><b aria-hidden="true" style="--i:11">a</b><b aria-hidden="true" style="--i:12">r</b><b aria-hidden="true" style="--i:13">e</b></span></h2></div>
     <p class="tool-sub">Search your exact Apple device, select a firmware version, check signing status and open the original Apple CDN download.</p>
     <div class="panel">
-      <div class="firmware-source-badges"><span>Live metadata · IPSW.info</span><span>Apple CDN download links</span><span>No API key required</span></div>
+      <div class="firmware-source-badges"><span>Stable &amp; archive · IPSW.info</span><span>Beta IPSW &amp; OTA · IPSWDL APIs</span><span>Direct Apple CDN links</span></div>
       <div class="firmware-search-card">
         <div class="firmware-search-title"><span class="firmware-search-icon" aria-hidden="true">⌕</span><div><b>Find Apple firmware</b><small>Search by device name, model number or identifier</small></div></div>
         <div class="firmware-search-controls">
@@ -914,17 +1033,23 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
       </div>
       <div class="firmware-selected-device" id="appleSelectedDevice" hidden>
         <div class="selected-device-heading"><div><span class="resource-kicker">SELECTED DEVICE</span><h4 id="appleSelectedName">—</h4><p id="appleSelectedMeta">—</p></div><button class="outline-btn" id="appleClearSelection" type="button">Change device</button></div>
+        <div class="apple-release-filters" role="group" aria-label="Firmware release channel">
+          <button class="apple-release-filter active" type="button" data-apple-channel="all" aria-pressed="true">All releases</button>
+          <button class="apple-release-filter" type="button" data-apple-channel="stable" aria-pressed="false">Stable &amp; older</button>
+          <button class="apple-release-filter" type="button" data-apple-channel="beta" aria-pressed="false">Beta releases</button>
+        </div>
         <div class="firmware-filter-row">
-          <label class="firmware-check"><input checked id="appleSignedOnly" type="checkbox"/><span>Show signed firmware only</span></label>
+          <label class="firmware-check"><input id="appleSignedOnly" type="checkbox"/><span>Show signed only</span></label>
           <label class="firmware-version-filter">VERSION <select class="firmware-version-select" id="appleVersionFilter"><option value="">All versions</option></select></label>
         </div>
+        <div class="apple-beta-status" id="appleBetaStatus" role="status" aria-live="polite">Beta catalogue loads after a device is selected.</div>
         <div class="firmware-list-heading"><b>Full firmware (IPSW)</b><span id="appleIpswCount">—</span></div>
         <div class="firmware-download-list" id="appleIpswList"></div>
         <div class="firmware-list-heading"><b>OTA update packages</b><span id="appleOtaCount">—</span></div>
         <div class="firmware-download-list" id="appleOtaList"></div>
       </div>
-      <div class="firmware-safety-note"><b>Download information:</b> firmware files are linked directly from Apple's CDN. LILAX does not proxy or host multi-gigabyte firmware. A signed build is normally required for a standard restore. Confirm the exact hardware model and back up your data before restoring.</div>
-      <div class="firmware-source-row"><span>Metadata API · CORS enabled · maximum 60 requests/minute per IP</span><span class="firmware-source-actions"><a href="https://ipsw.me/" target="_blank" rel="noopener noreferrer">IPSW.me ↗</a><a href="https://ipswbeta.dev/" target="_blank" rel="noopener noreferrer">IPSW Beta ↗</a><a href="https://ipsw.info/api/docs" target="_blank" rel="noopener noreferrer">API docs ↗</a></span></div>
+      <div class="firmware-safety-note"><b>Download information:</b> stable and historical IPSW/OTA files are listed when the catalogue has a verified Apple CDN URL. Beta builds are shown separately. Unsigned files may be downloadable but generally cannot be installed through Apple's standard restore process. Beta software can contain bugs and cause data loss; back up first and verify your exact model.</div>
+      <div class="firmware-source-row"><span>Live catalogues · no LILAX firmware hosting · Apple CDN downloads</span><span class="firmware-source-actions"><a href="https://ipsw.me/" target="_blank" rel="noopener noreferrer">IPSW.me ↗</a><a href="https://www.ipswdl.com/beta-firmware-downloader" target="_blank" rel="noopener noreferrer">Beta browser ↗</a><a href="https://ipsw.info/api/docs" target="_blank" rel="noopener noreferrer">Stable API docs ↗</a><a href="https://beta-api.ipswdl.com/" target="_blank" rel="noopener noreferrer">Beta IPSW API ↗</a><a href="https://api.ipswdl.com/" target="_blank" rel="noopener noreferrer">IPSWDL OTA API ↗</a></span></div>
     </div>
   </section>
 
@@ -941,15 +1066,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
     </div>
   </section>
 
-  <!-- PRODUCTS -->
-  <section class="page" id="page-products">
-    <div class="section-index">01 <span>—</span> PRODUCTS</div>
-    <div class="panel" style="max-width:600px">
-      <h3 style="font-size:1.5rem;margin-bottom:.5rem">LILAX VPN</h3>
-      <p style="color:var(--muted);font-size:.95rem;margin-bottom:1.2rem">Native Windows network software with a focused, modern experience.</p>
-      <a class="btn btn-primary" href="https://github.com/noname404-code3/LiLaX_VPN/releases/download/lilax-final/LILAX_v4.6.7_Setup.exe" target="_blank" rel="noopener">Download v4.6.7 <span>↓</span></a>
-    </div>
-  </section>
 
   <!-- DOWNLOADS -->
   <section class="page" id="page-downloads">
@@ -961,14 +1077,68 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="page" id="page-about">
-    <div class="section-index">04 <span>—</span> ABOUT</div>
-    <div class="panel" style="max-width:600px">
-      <h3 style="font-size:1.5rem;margin-bottom:.5rem">LILAX Labs</h3>
-      <p style="color:var(--muted);font-size:.95rem;margin-bottom:1rem">A small software workspace for tools that solve real problems. Focused on clarity and performance.</p>
-      <a href="https://github.com/noname404-code3/LILAX-Labs" target="_blank" rel="noopener" style="font:10px DM Mono;color:var(--cyan)">GITHUB ↗</a>
+  <!-- ABOUT / PRIVACY / TERMS -->
+  <section class="page about-page" id="page-about">
+    <div class="section-index">04 <span>—</span> ABOUT LILAX</div>
+    <div class="about-intro panel">
+      <h2 class="fx-foil">LILAX LABS</h2>
+      <p class="about-lead">A focused digital workspace for network tools, system resources and device firmware. Built around clear interfaces, direct source links and lightweight browser-based utilities.</p>
+      <div class="about-meta-row"><span>INDEPENDENT PROJECT</span><span>STATIC GITHUB PAGES SITE</span><span>UPDATED 09 DEC 2026</span></div>
+      <p class="about-contact">Project information and support: <a href="https://github.com/noname404-code3/LILAX-Labs" target="_blank" rel="noopener noreferrer">LILAX Labs on GitHub ↗</a>. Do not post private information in public issues.</p>
     </div>
+
+    <section class="about-policy-block panel" id="privacy-policy" aria-labelledby="privacy-title">
+      <div class="about-policy-kicker">01 / DATA &amp; TRANSPARENCY</div>
+      <h3 class="fx-foil" id="privacy-title">PRIVACY POLICY</h3>
+      <p class="about-updated">Effective date: 9 December 2026</p>
+      <p>LILAX Labs is currently a static website hosted through GitHub Pages. The site does not provide user accounts, a LILAX login, or a private LILAX database for storing the information entered into its tools. Some features send requests directly from your browser to the external providers described below.</p>
+
+      <h4 class="fx-foil">INFORMATION PROCESSED BY TOOLS</h4>
+      <ul class="about-policy-list">
+        <li><b>IP &amp; Privacy:</b> when you run the IP lookup, your browser requests public network details from the IP information provider (ipwho.is). That provider receives the request and can see the source IP address as part of serving it.</li>
+        <li><b>Speed Test:</b> when you start a test, your browser exchanges test traffic with Cloudflare's speed-test endpoint. Cloudflare receives those requests and may process technical request information under its own policies.</li>
+        <li><b>Phone number analysis:</b> the number-format check runs in your browser using the libphonenumber-js library loaded from jsDelivr. LILAX does not intentionally submit the entered number to a LILAX server. Avoid entering another person's number without a lawful reason.</li>
+        <li><b>Apple firmware:</b> device searches and firmware metadata requests are sent to IPSW.info and, for beta IPSW and OTA catalogue lookups, IPSWDL's beta API and CORS-enabled OTA API. Download links open directly from Apple's CDN where a verified Apple URL is supplied.</li>
+        <li><b>Windows and Office resources:</b> release metadata is retrieved from public Massgrave documentation hosted on GitHub. Selecting a download opens the linked upstream host.</li>
+        <li><b>Weather and flags:</b> the weather panel requests Ottawa forecast data from Open-Meteo. Country flag lookup uses Wikimedia Commons. These providers receive normal web-request information such as your IP address.</li>
+        <li><b>Fonts:</b> the site requests its typefaces from Google Fonts (fonts.googleapis.com and fonts.gstatic.com). Those hosts receive normal connection and browser request information when the font files load.</li>
+      </ul>
+
+      <h4 class="fx-foil">BROWSER STORAGE, LOGS &amp; THIRD PARTIES</h4>
+      <p>The site uses a service worker and browser Cache Storage to keep the app shell and selected weather responses available between visits. This is local browser storage, not a LILAX user profile. The site does not intentionally use advertising trackers or sell personal information. GitHub Pages and each external provider may keep server logs or use their own technologies under their respective privacy policies.</p>
+      <p>When you follow an external link or download a file, you leave the LILAX page and interact with that provider. LILAX does not control how GitHub, Apple, Wikimedia, Open-Meteo, Cloudflare, ipwho.is, IPSW.info, IPSWDL or other upstream services handle information. Review the relevant provider's privacy terms before using its service.</p>
+
+      <h4 class="fx-foil">YOUR CHOICES</h4>
+      <p>You can choose not to use a tool, close the page, clear this site's cached data in your browser, or use the external provider's own privacy controls. Because LILAX does not operate a private account database, it cannot retrieve or delete information held by an upstream provider on your behalf.</p>
+    </section>
+
+    <section class="about-policy-block panel" id="terms-conditions" aria-labelledby="terms-title">
+      <div class="about-policy-kicker">02 / RESPONSIBLE USE</div>
+      <h3 class="fx-foil" id="terms-title">TERMS &amp; CONDITIONS</h3>
+      <p class="about-updated">Effective date: 9 December 2026</p>
+      <p>By accessing LILAX Labs, you agree to use the site lawfully and responsibly. If you do not agree with these terms, stop using the site.</p>
+
+      <h4 class="fx-foil">TOOLS, SOURCES &amp; AVAILABILITY</h4>
+      <p>LILAX Labs is an independent directory and interface. It is not affiliated with, endorsed by, or an official representative of Apple, Microsoft, GitHub, Cloudflare, Wikimedia, IPSW.info, IPSWDL or the other third-party providers linked from the site. Names and trademarks belong to their respective owners.</p>
+      <p>Tool results and download metadata are provided by external sources and may be delayed, incomplete, changed or unavailable. Links, release catalogues and features may change or be removed without notice. LILAX does not host or proxy multi-gigabyte operating-system firmware files; the actual file transfer is handled by the linked provider or Apple's CDN.</p>
+
+      <h4 class="fx-foil">FIRMWARE &amp; SOFTWARE SAFETY</h4>
+      <ul class="about-policy-list">
+        <li>Check the exact device model, identifier, region, version and build before downloading or installing firmware.</li>
+        <li>A download being available does not mean the firmware is currently signed or installable. Unsigned firmware is generally not accepted for a standard Apple restore.</li>
+        <li>Beta operating systems are pre-release software and may contain defects, compatibility problems, instability or data-loss risks. Do not install beta software on a device you depend on without a verified backup and a recovery plan.</li>
+        <li>Keep independent backups and verify files and source links before installation. You are responsible for decisions to download, restore, flash or modify your device.</li>
+      </ul>
+
+      <h4 class="fx-foil">ACCEPTABLE USE &amp; INTELLECTUAL PROPERTY</h4>
+      <p>Do not use the site to violate laws, infringe rights, disrupt services, probe systems without permission, or submit unlawful or harmful content to third-party services. Do not attempt to overload or abuse upstream APIs. Unless a separate licence says otherwise, the LILAX site design and original project content remain with their respective owners; third-party libraries and assets remain subject to their own licences.</p>
+
+      <h4 class="fx-foil">NO WARRANTY &amp; LIMITATION</h4>
+      <p>The site and its tools are provided “as is” and “as available”, without a promise that every feature, result or download will be uninterrupted, error-free, accurate or suitable for a particular purpose. To the maximum extent permitted by applicable law, the LILAX project contributors are not liable for indirect loss, device damage, data loss, service interruption or consequences arising from third-party services or your use of downloaded software. Nothing in these terms excludes rights or liability that cannot legally be excluded.</p>
+      <p>These terms operate subject to the mandatory laws and consumer protections that apply to you and the project operator. If a provision is unenforceable, the remaining provisions continue to apply.</p>
+    </section>
+
+    <div class="about-bottom-links"><a href="https://github.com/noname404-code3/LILAX-Labs" target="_blank" rel="noopener noreferrer">GITHUB REPOSITORY ↗</a><a href="#/about#privacy-policy">PRIVACY POLICY ↑</a><a href="#/about#terms-conditions">TERMS &amp; CONDITIONS ↑</a></div>
   </section>
 </main>
 
@@ -1002,6 +1172,28 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
     updateOffset();
     if ('ResizeObserver' in window) new ResizeObserver(updateOffset).observe(header);
     addEventListener('resize', updateOffset, { passive: true });
+  })();
+
+  /* Mobile navigation: expandable menu sized by the existing header ResizeObserver. */
+  (function initMobileNavigation() {
+    const wrap = $('.nav-wrap');
+    const toggle = $('#mobileMenuToggle');
+    const links = $('#navLinks');
+    if (!wrap || !toggle || !links) return;
+    const closeMenu = () => {
+      wrap.classList.remove('is-menu-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation');
+    };
+    toggle.addEventListener('click', () => {
+      const opening = !wrap.classList.contains('is-menu-open');
+      wrap.classList.toggle('is-menu-open', opening);
+      toggle.setAttribute('aria-expanded', String(opening));
+      toggle.setAttribute('aria-label', opening ? 'Close navigation' : 'Open navigation');
+    });
+    links.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 760) closeMenu(); }, { passive: true });
   })();
 
   /* ── Loader ─────────────────────────────────────────────────────────── */
@@ -1097,19 +1289,28 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
 
 
   /* ── Router ─────────────────────────────────────────────────────────── */
-  const routes = { '/home':'page-home','/products':'page-products','/ip-check':'page-ip-check','/speed-test':'page-speed-test','/windows':'page-windows','/apple':'page-apple','/phone':'page-phone','/downloads':'page-downloads','/about':'page-about' };
+  const routes = { '/home':'page-home','/ip-check':'page-ip-check','/speed-test':'page-speed-test','/windows':'page-windows','/apple':'page-apple','/phone':'page-phone','/downloads':'page-downloads','/about':'page-about' };
   const nav = $('#navLinks');
   let current = null;
   const handleRoute = () => {
-    const path = (location.hash || '#/home').replace(/^#/, '');
+    const rawHash = location.hash || '#/home';
+    const hashParts = rawHash.replace(/^#/, '').split('#');
+    const path = hashParts[0] || '/home';
+    const anchorId = hashParts[1] || '';
     const id = routes[path] || routes['/home'];
     const next = document.getElementById(id);
-    if (!next || next === current) return;
-    $$('.page').forEach(p => p.classList.remove('active'));
-    next.classList.add('active');
-    current = next;
-    $$('a', nav).forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + (routes[path] ? path : '/home')));
-    scrollTo({top:0, behavior:'instant'});
+    if (!next) return;
+    if (next !== current) {
+      $$('.page').forEach(p => p.classList.remove('active'));
+      next.classList.add('active');
+      current = next;
+      $$('a', nav).forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + (routes[path] ? path : '/home')));
+      scrollTo({top:0, behavior:'instant'});
+    }
+    if (anchorId) requestAnimationFrame(() => {
+      const target = document.getElementById(anchorId);
+      if (target) target.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'start'});
+    });
   };
   addEventListener('hashchange', handleRoute);
   if (!location.hash) history.replaceState(null, '', '#/home');
@@ -1369,6 +1570,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem
 })();
 </script>
 
-<script src="downloads.js?v=24"></script>
+<script src="downloads.js?v=26"></script>
 </body>
 </html>
