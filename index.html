@@ -3,15 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090713">
-<meta name="description" content="LILAX Labs — a digital district of network, performance, software and firmware instruments. Persistent snowfall, Ottawa weather, live systems.">
-<title>LILAX Labs — A signal that never sleeps</title>
+<meta name="theme-color" content="#080811">
+<meta name="description" content="LILAX Labs — a cinematic, performance-first digital workspace with live Ottawa weather, internet tools, Windows resources and Apple firmware.">
+<title>LILAX Labs — Signal, Weather &amp; Digital Tools</title>
+<link rel="icon" type="image/svg+xml" href="assets/lilax-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<script defer src="https://cdn.jsdelivr.net/npm/libphonenumber-js@1.13.17/bundle/libphonenumber-max.js" crossorigin="anonymous"></script>
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
-   LILAX LABS V20 — tokens, reset, shell
+   LILAX V21 — tokens
    ═══════════════════════════════════════════════════════════════════════════ */
 :root {
   color-scheme: dark;
@@ -23,603 +26,533 @@
   --ink: #f5f2ff;
   --muted: #aaa6c0;
   --muted-2: #77748f;
-  --line: rgba(220, 211, 255, .13);
-  --line-strong: rgba(220, 211, 255, .22);
+  --line: rgba(220,211,255,.13);
+  --line-strong: rgba(220,211,255,.22);
   --violet: #b58cff;
   --violet-2: #8d69f2;
   --cyan: #69dcf7;
   --pink: #ec8bdb;
   --green: #85ebc0;
   --danger: #ff8d9e;
-  --shadow: 0 28px 90px rgba(0, 0, 0, .42);
-  --radius: 24px;
+  --warm: #f4c16d;
+  --shadow: 0 28px 90px rgba(0,0,0,.42);
+  --radius: 22px;
   --page-width: 1240px;
-  --ease-out: cubic-bezier(.2, .75, .2, 1);
-  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-out: cubic-bezier(.2,.75,.2,1);
+  --ease-in-out: cubic-bezier(.65,0,.35,1);
 }
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:110px;background:var(--bg)}
+body{margin:0;min-width:320px;overflow-x:hidden;color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.55;isolation:isolate;background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(6,6,15,.55) 0%,rgba(7,7,17,.79) 42%,rgba(7,7,17,.91) 100%),url("assets/winter-aurora.webp") center 38%/cover no-repeat;transform:translateZ(0)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.35),transparent 72%);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.35),transparent 72%)}
+::selection{background:rgba(181,140,255,.35);color:#fff}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+[hidden]{display:none !important}
+img{display:block;max-width:100%}
+svg{display:block}
 
-* { box-sizing: border-box; }
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 110px;
-  background: var(--bg);
-}
-body {
-  margin: 0;
-  min-width: 320px;
-  overflow-x: hidden;
-  background: transparent;
-  color: var(--ink);
-  font-family: Manrope, system-ui, sans-serif;
-  line-height: 1.55;
-  isolation: isolate;
-}
-body::before {
-  content: "";
-  position: fixed; inset: 0; z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(6, 6, 15, .55) 0%, rgba(7, 7, 17, .79) 42%, rgba(7, 7, 17, .91) 100%),
-    url("assets/winter-aurora.webp") center 38% / cover no-repeat;
-  opacity: 1;
-  transform: translateZ(0);
-}
-body::after {
-  content: "";
-  position: fixed; inset: 0; z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .35), transparent 72%);
-}
-::selection { background: rgba(181, 140, 255, .35); color: #fff; }
-a { color: inherit; text-decoration: none; }
-button, input, select { font: inherit; }
-button { color: inherit; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 3px;
-}
-[hidden] { display: none !important; }
+/* Snow + santa */
+#snow-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80;opacity:.55}
+.santa-flyby{position:fixed;top:18vh;left:-380px;width:360px;pointer-events:none;z-index:75;opacity:0;filter:drop-shadow(0 8px 24px rgba(181,140,255,.25))}
+.santa-flyby svg{width:100%;height:auto}
+.santa-flyby.go{animation:santaSweep 22s linear forwards}
+@keyframes santaSweep{0%{opacity:0;transform:translate(0,40px) rotate(-4deg)}6%{opacity:1}50%{opacity:1;transform:translate(calc(50vw + 180px),-30px) rotate(2deg)}94%{opacity:1}100%{opacity:0;transform:translate(calc(100vw + 420px),-50px) rotate(-3deg)}}
+.santa-sparkles{animation:sparklePulse 2s ease-in-out infinite}
+.santa-reindeer{animation:bob 1.6s ease-in-out infinite}
+.santa-sleigh{animation:bob 1.8s ease-in-out infinite reverse}
+@keyframes sparklePulse{0%,100%{opacity:.4}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 
-.section {
-  width: min(var(--page-width), calc(100% - 64px));
-  margin-inline: auto;
-}
+/* Loader */
+.site-loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;align-content:center;gap:0;background:#07070f;overflow:hidden;transition:opacity .7s ease,visibility .7s ease,transform .7s ease}
+.site-loader::before,.site-loader::after{content:"";position:absolute;width:70vw;height:70vw;border:1px solid rgba(181,140,255,.08);border-radius:50%;animation:loaderPulse 4s ease-in-out infinite}
+.site-loader::after{width:48vw;height:48vw;animation-delay:-1.7s}
+.loader-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(181,140,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(181,140,255,.045) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center,#000 0%,transparent 70%)}
+.loader-core{position:relative;display:grid;justify-items:center;gap:9px;margin-bottom:76px}
+.loader-core img{width:52px;height:52px;filter:drop-shadow(0 0 24px rgba(181,140,255,.5))}
+.loader-wordmark{font:700 32px "Space Grotesk",sans-serif;letter-spacing:.28em;padding-left:.28em;text-shadow:0 0 24px rgba(181,140,255,.42)}
+.loader-core small{font:10px "DM Mono",monospace;letter-spacing:.25em;color:var(--muted-2)}
+.loader-status{position:absolute;bottom:105px;width:min(420px,calc(100% - 48px));display:flex;justify-content:space-between;font:10px "DM Mono",monospace;letter-spacing:.18em;color:var(--muted)}
+.loader-rail{position:absolute;bottom:84px;width:min(420px,calc(100% - 48px));height:2px;background:rgba(255,255,255,.1);overflow:hidden}
+.loader-rail i{display:block;width:100%;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));transform:scaleX(0);transform-origin:left;box-shadow:0 0 12px var(--violet)}
+.site-loader > p{position:absolute;bottom:30px;margin:0;font:9px "DM Mono",monospace;letter-spacing:.2em;color:var(--muted-2)}
+.site-loader > p span{color:var(--violet);padding-left:8px}
+.site-loader.is-done{opacity:0;visibility:hidden;transform:translateY(-2%)}
+@keyframes loaderPulse{0%,100%{transform:scale(.92);opacity:.3}50%{transform:scale(1.04);opacity:.75}}
 
-/* ── Snow canvas ───────────────────────────────────────────────────────── */
-#snow-canvas {
-  position: fixed; inset: 0;
-  width: 100%; height: 100%;
-  pointer-events: none;
-  z-index: 80;
-  opacity: .55;
-}
+/* Nav */
+.nav-wrap{position:sticky;top:0;z-index:70;padding:13px 24px 0;background:linear-gradient(180deg,rgba(8,8,17,.96),rgba(8,8,17,.74) 74%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.nav{width:min(1360px,100%);min-height:70px;margin:auto;padding:10px 14px 10px 18px;display:flex;align-items:center;justify-content:space-between;gap:22px;border:1px solid var(--line);border-radius:16px;background:rgba(15,14,29,.82);box-shadow:0 14px 45px rgba(0,0,0,.24)}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{width:35px;height:35px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--violet),var(--violet-2) 55%,#1a1035);box-shadow:0 0 18px rgba(181,140,255,.45);display:grid;place-items:center;overflow:hidden}
+.brand-mark img{width:100%;height:100%;object-fit:cover}
+.brand strong{display:block;font:700 15px "Space Grotesk",sans-serif;letter-spacing:.2em}
+.brand small{display:block;margin-top:1px;font:9px "DM Mono",monospace;letter-spacing:.16em;color:var(--muted-2)}
+.nav-links{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,24px);margin-left:auto;flex-wrap:wrap}
+.nav-links a{font:10px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:6px 2px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);border-bottom-color:var(--violet)}
+.nav-system{display:flex;align-items:center;gap:6px;font:9px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted-2)}
+.nav-system i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2.4s ease-in-out infinite}
+.nav-cta{display:inline-flex;align-items:center;gap:.4rem;font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:.55rem 1rem;border-radius:10px;border:1px solid var(--line-strong);background:rgba(17,18,32,.7);white-space:nowrap;transition:border-color .2s,background .2s}
+.nav-cta:hover{border-color:var(--violet);background:rgba(181,140,255,.12)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
 
-/* ── Loader ────────────────────────────────────────────────────────────── */
-.site-loader {
-  position: fixed; inset: 0; z-index: 1000;
-  display: grid; place-items: center; align-content: center; gap: 0;
-  background: #07070f; overflow: hidden;
-  transition: opacity .7s ease, visibility .7s ease, transform .7s ease;
-}
-.site-loader::before, .site-loader::after {
-  content: "";
-  position: absolute;
-  width: 70vw; height: 70vw;
-  border: 1px solid rgba(181, 140, 255, .08);
-  border-radius: 50%;
-  animation: loaderPulse 4s ease-in-out infinite;
-}
-.site-loader::after { width: 48vw; height: 48vw; animation-delay: -1.7s; }
-.loader-grid {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(181, 140, 255, .045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(181, 140, 255, .045) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 70%);
-}
-.loader-core {
-  position: relative; display: grid; justify-items: center; gap: 9px;
-  margin-bottom: 76px;
-}
-.loader-wordmark {
-  font: 700 32px "Space Grotesk", sans-serif;
-  letter-spacing: .28em; padding-left: .28em;
-  text-shadow: 0 0 24px rgba(181, 140, 255, .42);
-}
-.loader-core small {
-  font: 10px "DM Mono", monospace;
-  letter-spacing: .25em; color: var(--muted-2);
-}
-.loader-status {
-  position: absolute; bottom: 105px;
-  width: min(420px, calc(100% - 48px));
-  display: flex; justify-content: space-between;
-  font: 10px "DM Mono", monospace;
-  letter-spacing: .18em; color: var(--muted);
-}
-.loader-rail {
-  position: absolute; bottom: 84px;
-  width: min(420px, calc(100% - 48px));
-  height: 2px; background: rgba(255, 255, 255, .1); overflow: hidden;
-}
-.loader-rail i {
-  display: block; width: 100%; height: 100%;
-  background: linear-gradient(90deg, var(--violet), var(--cyan));
-  transform: scaleX(0); transform-origin: left;
-  box-shadow: 0 0 12px var(--violet);
-}
-.site-loader > p {
-  position: absolute; bottom: 30px; margin: 0;
-  font: 9px "DM Mono", monospace;
-  letter-spacing: .2em; color: var(--muted-2);
-}
-.site-loader > p span { color: var(--violet); padding-left: 8px; }
-.site-loader.is-done {
-  opacity: 0; visibility: hidden; transform: translateY(-2%);
-}
-@keyframes loaderPulse {
-  0%, 100% { transform: scale(.92); opacity: .3; }
-  50% { transform: scale(1.04); opacity: .75; }
-}
+/* Main / page system */
+main{position:relative;z-index:1;width:100%;max-width:var(--page-width);margin:0 auto;padding:2.4rem 32px 5rem}
+.page{display:none;animation:pageIn .55s var(--ease-out) both}
+.page.active{display:block}
+.page.leaving{animation:pageOut .24s var(--ease-in-out) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(24px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pageOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-14px)}}
+.section-index{font:10px "DM Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--violet);margin-bottom:1rem}
+.section-index span{color:var(--muted-2);margin:0 .4rem}
+.section-heading-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:end;margin-bottom:2rem}
+.section-heading-grid h2{font-size:clamp(1.9rem,4.5vw,2.8rem);letter-spacing:-.03em;line-height:1.05;font-weight:750}
+.section-heading-grid h2 em{font-style:italic;color:var(--violet)}
+.section-heading-grid p{color:var(--muted);font-size:.94rem;line-height:1.7;max-width:50ch}
+.kicker{display:block;font:10px "DM Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin-bottom:.6rem}
 
-/* ── Nav ───────────────────────────────────────────────────────────────── */
-.nav-wrap {
-  position: sticky; top: 0; z-index: 70;
-  padding: 13px 24px 0;
-  background: linear-gradient(180deg, rgba(8, 8, 17, .96), rgba(8, 8, 17, .74) 74%, transparent);
-  backdrop-filter: blur(18px);
-}
-.nav {
-  width: min(1360px, 100%);
-  min-height: 70px;
-  margin: auto;
-  padding: 10px 14px 10px 18px;
-  display: flex; align-items: center; justify-content: space-between; gap: 22px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: rgba(15, 14, 29, .82);
-  box-shadow: 0 14px 45px rgba(0, 0, 0, .24);
-}
-.brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.brand-mark {
-  width: 35px; height: 35px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, var(--violet), var(--violet-2) 55%, #1a1035);
-  box-shadow: 0 0 18px rgba(181, 140, 255, .45);
-}
-.brand strong {
-  display: block;
-  font: 700 15px "Space Grotesk", sans-serif;
-  letter-spacing: .2em;
-}
-.brand small {
-  display: block; margin-top: 1px;
-  font: 9px "DM Mono", monospace;
-  letter-spacing: .16em; color: var(--muted-2);
-}
-.nav-links {
-  display: flex; align-items: center; justify-content: center;
-  gap: clamp(12px, 2vw, 30px);
-  margin-left: auto;
-  flex-wrap: wrap;
-}
-.nav-links a {
-  font: 10px "DM Mono", monospace;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding: 6px 2px;
-  border-bottom: 1px solid transparent;
-  transition: color .2s, border-color .2s;
-  white-space: nowrap;
-}
-.nav-links a:hover,
-.nav-links a.active {
-  color: var(--ink);
-  border-bottom-color: var(--violet);
-}
+/* Hero */
+.arrival-screen{padding:1rem 0 3rem}
+.arrival-layout{display:grid;grid-template-columns:1.3fr .9fr;gap:2rem;margin-top:1.8rem;align-items:start}
+.arrival-copy h1{font-size:clamp(2.4rem,6vw,4rem);line-height:1;letter-spacing:-.04em;font-weight:750;max-width:14ch}
+.arrival-copy h1 em{font-style:italic;color:var(--violet)}
+.hero-text{margin-top:1.2rem;color:var(--muted);font-size:1rem;line-height:1.7;max-width:52ch}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:.78rem 1.4rem;border-radius:10px;border:1px solid var(--line-strong);background:rgba(17,18,32,.7);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .15s;white-space:nowrap}
+.btn:hover{border-color:var(--violet);background:rgba(181,140,255,.12)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-primary{border-color:transparent;background:linear-gradient(120deg,var(--violet-2),var(--cyan));color:#0a0813;font-weight:700}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-ghost{background:transparent}
+.eyebrow{display:flex;align-items:center;gap:.5rem;font:10px "DM Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--violet);box-shadow:0 0 12px var(--violet);animation:pulse 2.4s ease-in-out infinite}
+.arrival-scroll{display:flex;align-items:center;gap:.7rem;margin-top:2rem;font:9px "DM Mono",monospace;letter-spacing:.16em;color:var(--muted-2)}
+.scroll-cue-line{width:40px;height:1px;background:var(--line-strong)}
+.arrival-side{display:flex;flex-direction:column;gap:1rem}
+.district-clock-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.4rem 1.5rem;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.district-card-label{display:flex;justify-content:space-between;align-items:center;font:9px "DM Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);margin-bottom:.8rem}
+.district-card-label i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2.4s ease-in-out infinite}
+.matrix-clock{font:700 2.1rem "Space Grotesk",sans-serif;letter-spacing:.04em;color:var(--cyan);font-variant-numeric:tabular-nums;display:block;text-shadow:0 0 16px rgba(105,220,247,.3)}
+.district-weather{margin-top:.4rem;font:9px "DM Mono",monospace;letter-spacing:.16em;color:var(--muted-2);display:block}
+.clock-card-line{height:1px;background:var(--line);margin:1rem 0}
+.clock-card-bottom{display:flex;justify-content:space-between;font:9px "DM Mono",monospace;letter-spacing:.16em;color:var(--muted-2)}
 
-/* ── Page system ───────────────────────────────────────────────────────── */
-main {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: var(--page-width);
-  margin: 0 auto;
-  padding: 2.4rem 32px 5rem;
-}
-.page {
-  display: none;
-  animation: pageIn .5s var(--ease-out) both;
-}
-.page.active { display: block; }
-.page.leaving { animation: pageOut .22s var(--ease-in-out) both; }
-@keyframes pageIn {
-  from { opacity: 0; transform: translateY(22px) scale(.995); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@keyframes pageOut {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-12px); }
-}
+/* Live systems */
+.arrival-topline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font:10px "DM Mono",monospace;letter-spacing:.2em;color:var(--muted-2)}
+.arrival-topline b{color:var(--violet);margin:0 .3rem}
+.live-systems-block{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.live-systems-line{display:flex;align-items:center;gap:6px;color:var(--muted)}
+.live-systems-line i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2.4s ease-in-out infinite}
+.system-ping{color:var(--cyan)}
 
-/* ── Shared primitives ─────────────────────────────────────────────────── */
-.kicker {
-  font: 10px "DM Mono", monospace;
-  letter-spacing: .24em;
-  text-transform: uppercase;
-  color: var(--violet);
-  margin-bottom: 1rem;
-}
-h1, h2, h3, h4 { margin: 0; }
-.hero h1 {
-  font-size: clamp(2.3rem, 6vw, 4rem);
-  line-height: 1.02;
-  letter-spacing: -.035em;
-  font-weight: 750;
-  max-width: 16ch;
-}
-.hero p {
-  margin-top: 1.2rem;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.7;
-  max-width: 56ch;
-}
-.hero-actions {
-  display: flex; gap: .8rem; flex-wrap: wrap;
-  margin-top: 1.8rem;
-}
-.btn {
-  display: inline-flex; align-items: center; gap: .5rem;
-  font: 10px "DM Mono", monospace;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  padding: .78rem 1.4rem;
-  border-radius: 10px;
-  border: 1px solid var(--line-strong);
-  background: rgba(17, 18, 32, .7);
-  color: var(--ink);
-  cursor: pointer;
-  transition: border-color .2s, background .2s, transform .15s;
-  white-space: nowrap;
-}
-.btn:hover { border-color: var(--violet); background: rgba(181, 140, 255, .12); }
-.btn:active { transform: scale(.97); }
-.btn:disabled { opacity: .4; cursor: not-allowed; }
-.btn-primary {
-  border-color: transparent;
-  background: linear-gradient(120deg, var(--violet-2), var(--cyan));
-  color: #0a0813;
-  font-weight: 700;
-}
-.btn-primary:hover { filter: brightness(1.1); }
+/* Weather card */
+.weather-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;margin-top:1.4rem;box-shadow:var(--shadow);animation:panelIn .6s var(--ease-out) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.weather-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.weather-kicker{display:block;font:9px "DM Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-2);margin-bottom:.35rem}
+.weather-card-title strong{display:block;font-size:1.3rem;letter-spacing:-.02em}
+.weather-card-title small{font:11px "DM Mono",monospace;color:var(--muted)}
+.weather-live-control{display:flex;align-items:center;gap:.7rem}
+.weather-live-indicator{display:flex;align-items:center;gap:.4rem;font:9px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted-2)}
+.weather-live-indicator i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2.4s ease-in-out infinite}
+.weather-refresh{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:9px;background:var(--panel-2);transition:border-color .2s,background .2s,transform .3s}
+.weather-refresh:hover{border-color:var(--violet);background:rgba(181,140,255,.1)}
+.weather-refresh:active{transform:rotate(180deg)}
+.weather-refresh svg{width:14px;height:14px;stroke:var(--ink);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.weather-dashboard-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:1.2rem}
+.weather-primary{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+.weather-current-row{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.weather-current-icon{width:64px;height:64px}
+.weather-current-icon svg{width:100%;height:100%;stroke:var(--cyan);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.weather-temperature{font:700 2.4rem "Space Grotesk",sans-serif;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+.weather-current-copy strong{display:block;margin-top:.2rem;font-size:.9rem;color:var(--muted)}
+.weather-current-copy span{display:block;margin-top:.15rem;font:11px "DM Mono",monospace;color:var(--muted-2)}
+.weather-today-range{text-align:right}
+.weather-today-range small{display:block;font:9px "DM Mono",monospace;letter-spacing:.16em;color:var(--muted-2);margin-bottom:.3rem}
+.weather-today-range b{font:500 12px "DM Mono",monospace;color:var(--ink)}
+.weather-sun-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;padding-top:1rem}
+.weather-sun-row > div{text-align:center}
+.weather-sun-row span{display:block;font:9px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted-2);margin-bottom:.3rem}
+.weather-sun-row b{font:500 12px "DM Mono",monospace;color:var(--ink)}
+.weather-metrics{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+.weather-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.weather-stat-grid > div{background:var(--panel-3);border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;text-align:center}
+.weather-stat-grid span{display:block;font:8px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted-2);margin-bottom:.3rem}
+.weather-stat-grid b{font:500 12px "DM Mono",monospace;color:var(--ink);display:block}
+.weather-forecasts{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.2rem}
+.weather-section-block{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+.weather-section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem}
+.weather-section-heading span{font:10px "DM Mono",monospace;letter-spacing:.16em;color:var(--ink)}
+.weather-section-heading small{font:8px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted-2)}
+.weather-hourly-list,.weather-daily-list{display:flex;flex-direction:column;gap:.5rem}
+.weather-loading-line{font:11px "DM Mono",monospace;color:var(--muted-2)}
+.weather-hourly-item,.weather-daily-item{display:flex;justify-content:space-between;gap:.5rem;padding:.4rem .2rem;border-bottom:1px solid var(--line);font:11px "DM Mono",monospace;color:var(--muted)}
+.weather-hourly-item:last-child,.weather-daily-item:last-child{border-bottom:none}
+.weather-hourly-item b,.weather-daily-item b{color:var(--ink);font-weight:500}
+.weather-card-footer{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line);font:9px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted-2)}
+.weather-card-footer a{color:var(--cyan)}
+.weather-card-footer a:hover{text-decoration:underline}
+.weather-attribution{margin-top:.7rem;font:9px "DM Mono",monospace;letter-spacing:.1em;color:var(--muted-2);text-align:center}
+.weather-attribution a{color:var(--cyan)}
 
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  margin-bottom: 1.2rem;
-  box-shadow: var(--shadow);
-  animation: panelIn .55s var(--ease-out) both;
-}
-.panel:nth-of-type(2) { animation-delay: .06s; }
-.panel:nth-of-type(3) { animation-delay: .12s; }
-.panel:nth-of-type(4) { animation-delay: .18s; }
-@keyframes panelIn {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.panel h3 {
-  font: 10px "DM Mono", monospace;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-  margin-bottom: 1rem;
-}
+/* Tool grid */
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem;margin-top:2.2rem}
+.tool-card{position:relative;display:flex;flex-direction:column;gap:.6rem;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;text-decoration:none;color:var(--ink);overflow:hidden;transition:border-color .25s,transform .25s var(--ease-out),box-shadow .25s}
+.tool-card::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(181,140,255,.14),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
+.tool-card:hover{border-color:var(--line-strong);transform:translateY(-5px);box-shadow:0 22px 48px -26px #000}
+.tool-card:hover::after{opacity:1}
+.tool-card .num{font:9px "DM Mono",monospace;letter-spacing:.2em;color:var(--muted-2)}
+.tool-card h3{font-size:1.1rem;font-weight:700;letter-spacing:-.01em}
+.tool-card p{font-size:.84rem;color:var(--muted);line-height:1.6}
+.tool-card .go{margin-top:auto;padding-top:.7rem;font:9px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
 
-.tool-head {
-  display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap;
-  margin-bottom: .4rem;
-}
-.tool-head .tag {
-  font: 10px "DM Mono", monospace;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--cyan);
-}
-.tool-head h2 {
-  font-size: clamp(1.7rem, 4vw, 2.6rem);
-  letter-spacing: -.025em;
-}
-.tool-sub {
-  color: var(--muted);
-  font-size: .92rem;
-  line-height: 1.65;
-  max-width: 64ch;
-  margin-bottom: 1.8rem;
-}
+/* Panels / shared */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.2rem;box-shadow:var(--shadow);animation:panelIn .55s var(--ease-out) both}
+.panel:nth-of-type(2){animation-delay:.06s}
+.panel:nth-of-type(3){animation-delay:.12s}
+.panel h3{font:10px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);margin:0 0 1rem}
+.tool-head{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:.4rem}
+.tool-head .tag{font:10px "DM Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan)}
+.tool-head h2{font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.025em;margin:0}
+.tool-sub{color:var(--muted);font-size:.92rem;line-height:1.65;max-width:66ch;margin-bottom:1.8rem}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem}
+.stat{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}
+.stat .k{font:9px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);margin-bottom:.4rem}
+.stat .v{font:13px "DM Mono",monospace;color:var(--ink);word-break:break-all;line-height:1.5}
+.stat .v.good{color:var(--green)}
+.stat .v.warn{color:var(--warm)}
+.stat .v.bad{color:var(--danger)}
+.field{display:flex;gap:.6rem;flex-wrap:wrap}
+.field input{flex:1;min-width:180px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:.78rem 1rem;color:var(--ink);font:12px "DM Mono",monospace;outline:none;transition:border-color .2s}
+.field input:focus{border-color:var(--violet)}
+.field input::placeholder{color:var(--muted-2)}
+.outline-btn{display:inline-flex;align-items:center;gap:.4rem;font:10px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:.55rem .9rem;border:1px solid var(--line-strong);border-radius:9px;background:var(--panel-2);transition:border-color .2s,background .2s}
+.outline-btn:hover{border-color:var(--violet);background:rgba(181,140,255,.1)}
+.outline-btn svg{width:12px;height:12px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.live-indicator{display:inline-flex;align-items:center;gap:.4rem;font:9px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted-2)}
+.live-indicator i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2.4s ease-in-out infinite}
 
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: .8rem;
-}
-.stat {
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: .9rem 1rem;
-}
-.stat .k {
-  font: 9px "DM Mono", monospace;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-  margin-bottom: .4rem;
-}
-.stat .v {
-  font: 13px "DM Mono", monospace;
-  color: var(--ink);
-  word-break: break-all;
-  line-height: 1.5;
-}
-.stat .v.good { color: var(--green); }
-.stat .v.warn { color: #f3c969; }
-.stat .v.bad { color: var(--danger); }
+/* IP tool */
+.panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.panel-heading h3{font-size:1.4rem;font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em;text-transform:none;color:var(--ink);margin:.2rem 0 .4rem}
+.panel-heading p{color:var(--muted);font-size:.9rem;margin:0;line-height:1.6;max-width:60ch}
+.ip-summary{display:grid;grid-template-columns:1.4fr .8fr;gap:1.2rem;margin-bottom:1.4rem}
+.ip-address-block{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.mini-label{display:block;font:9px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);margin-bottom:.5rem}
+.ip-address-line{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.ip-address-line strong{font:700 1.5rem "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--ink);word-break:break-all}
+.copy-btn{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel-3);transition:border-color .2s}
+.copy-btn:hover{border-color:var(--violet)}
+.copy-btn svg{width:13px;height:13px;stroke:var(--ink);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ip-location{margin-top:.5rem;font:11px "DM Mono",monospace;color:var(--muted);line-height:1.5}
+.ip-country{display:flex;align-items:center;gap:.9rem;background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:1.2rem;min-height:100%}
+.ip-flag-fallback{width:48px;height:48px;border-radius:50%;background:var(--panel-3);display:grid;place-items:center;font-size:1.6rem;flex-shrink:0}
+.ip-flag{width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px solid var(--line)}
+.ip-country-copy strong{display:block;font-size:.95rem;color:var(--ink)}
+.ip-country-copy small{font:9px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted-2)}
+.data-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-bottom:1.4rem}
+.data-cell{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+.data-cell span{display:block;font:9px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted-2);margin-bottom:.35rem}
+.data-cell b{font:12px "DM Mono",monospace;color:var(--ink);word-break:break-all;line-height:1.5;font-weight:500}
+.ip-lookup{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:1.1rem;margin-bottom:1.4rem}
+.ip-lookup > div:first-child b{display:block;font-size:.95rem;margin-bottom:.3rem}
+.ip-lookup > div:first-child small{font:11px "DM Mono",monospace;color:var(--muted)}
+.ip-lookup-controls{display:flex;gap:.6rem;margin-top:.9rem;flex-wrap:wrap}
+.ip-lookup-controls input{flex:1;min-width:180px;background:var(--panel-3);border:1px solid var(--line);border-radius:9px;padding:.6rem .9rem;color:var(--ink);font:11px "DM Mono",monospace;outline:none}
+.ip-lookup-controls input:focus{border-color:var(--violet)}
+.ip-lookup-controls button{font:10px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:.55rem 1rem;border:1px solid var(--line-strong);border-radius:9px;background:var(--panel-3);transition:border-color .2s,background .2s}
+.ip-lookup-controls button:hover{border-color:var(--violet);background:rgba(181,140,255,.1)}
+.lookup-result{margin-top:.9rem;padding:.9rem 1rem;background:var(--panel-3);border:1px solid var(--line);border-radius:10px;font:11px "DM Mono",monospace;color:var(--muted);line-height:1.7}
+.privacy-checks{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:1.1rem}
+.subheading{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.subheading b{display:block;font-size:.95rem}
+.subheading small{font:11px "DM Mono",monospace;color:var(--muted)}
+.status-pill{display:inline-block;padding:.25rem .6rem;border-radius:999px;border:1px solid var(--line-strong);font:9px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted);background:var(--panel-3)}
+.check-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line);font:12px "DM Mono",monospace}
+.check-row:last-of-type{border-bottom:none}
+.check-row > span{display:flex;align-items:center;gap:.5rem;color:var(--muted)}
+.check-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
+.check-row b{color:var(--ink);font-weight:500;text-align:right}
+.fingerprint-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem;margin-top:1rem}
+.fingerprint-grid > div{background:var(--panel-3);border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem}
+.fingerprint-grid span{display:block;font:8px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted-2);margin-bottom:.3rem}
+.fingerprint-grid b{font:11px "DM Mono",monospace;color:var(--ink);font-weight:500;word-break:break-all}
+.privacy-footnote{margin-top:1rem;font:10px "DM Mono",monospace;color:var(--muted-2);line-height:1.7}
+.external-checks{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.external-checks a{font:10px "DM Mono",monospace;letter-spacing:.1em;color:var(--cyan)}
+.external-checks a:hover{text-decoration:underline}
+.api-note{margin-top:1rem;padding:.9rem 1.1rem;background:var(--panel-3);border:1px solid var(--line);border-radius:10px;font:10px "DM Mono",monospace;color:var(--muted-2);line-height:1.7}
 
-.field {
-  display: flex; gap: .6rem; flex-wrap: wrap;
-}
-.field input {
-  flex: 1; min-width: 180px;
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: .78rem 1rem;
-  color: var(--ink);
-  font: 12px "DM Mono", monospace;
-  outline: none;
-  transition: border-color .2s;
-}
-.field input:focus { border-color: var(--violet); }
-.field input::placeholder { color: var(--muted-2); }
+/* Speed test */
+.speed-stage{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;padding:1rem 0 1.6rem}
+.speed-dial{position:relative;width:300px;height:230px;flex-shrink:0}
+.speed-gauge{width:100%;height:100%}
+.gauge-track{fill:none;stroke:var(--panel-3);stroke-width:14}
+.gauge-arc{fill:none;stroke:url(#gaugeGradient);stroke-width:14;stroke-linecap:round;stroke-dasharray:0 999;transform:rotate(135deg);transform-origin:150px 150px;transition:stroke-dasharray .6s var(--ease-out)}
+.gauge-needle{stroke:var(--violet);stroke-width:3;stroke-linecap:round;transform-origin:150px 150px;transform:rotate(0deg);transition:transform .5s var(--ease-out)}
+.gauge-pivot{fill:var(--violet)}
+.dial-readout{position:absolute;top:calc(50% - 8px);left:50%;transform:translate(-50%,-50%);text-align:center}
+.dial-readout span{display:block;font:700 2.2rem "Space Grotesk",sans-serif;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.dial-readout small{display:block;font:9px "DM Mono",monospace;letter-spacing:.18em;color:var(--muted-2);margin-top:.15rem}
+.dial-caption{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font:9px "DM Mono",monospace;letter-spacing:.16em;color:var(--muted-2);white-space:nowrap}
+.speed-start{display:inline-flex;align-items:center;gap:.5rem;font:11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;padding:.85rem 1.6rem;border-radius:10px;border:1px solid transparent;background:linear-gradient(120deg,var(--violet-2),var(--cyan));color:#0a0813;font-weight:700;cursor:pointer;transition:filter .2s,transform .15s}
+.speed-start:hover{filter:brightness(1.1)}
+.speed-start:active{transform:scale(.97)}
+.speed-start:disabled{opacity:.4;cursor:not-allowed}
+.speed-start svg{width:14px;height:14px;fill:currentColor}
+.speed-progress{margin-top:1.1rem;height:4px;background:var(--panel-3);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.speed-progress span{display:block;width:0%;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));transition:width .4s var(--ease-out)}
+.speed-status{margin:.9rem 0 0;font:10px "DM Mono",monospace;color:var(--muted-2);line-height:1.6}
+.speed-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.9rem}
+.speed-result{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:1rem;text-align:center}
+.result-icon{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:9px;background:var(--panel-3);margin-bottom:.6rem}
+.result-icon svg{width:15px;height:15px;stroke:var(--cyan);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.speed-result small{display:block;font:9px "DM Mono",monospace;letter-spacing:.16em;color:var(--muted-2);margin-bottom:.35rem}
+.speed-result b{display:block;font:700 1.5rem "Space Grotesk",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.speed-result b em{font:10px "DM Mono",monospace;font-style:normal;color:var(--muted);margin-left:.25rem}
+.speed-result > span{display:block;margin-top:.35rem;font:9px "DM Mono",monospace;letter-spacing:.1em;color:var(--muted-2)}
+.speed-note{margin-top:1.2rem;padding:.9rem 1.1rem;background:var(--panel-3);border:1px solid var(--line);border-radius:12px;font:11px "DM Mono",monospace;color:var(--muted);line-height:1.7}
+.speed-note b{display:block;color:var(--ink);margin-bottom:.4rem;font:600 11px "DM Mono",monospace}
 
-/* ── Home grid ─────────────────────────────────────────────────────────── */
-.tool-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1rem;
-  margin-top: 2.4rem;
-}
-.tool-card {
-  position: relative;
-  display: flex; flex-direction: column; gap: .6rem;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.4rem;
-  text-decoration: none;
-  color: var(--ink);
-  overflow: hidden;
-  transition: border-color .25s, transform .25s var(--ease-out), box-shadow .25s;
-}
-.tool-card::after {
-  content: "";
-  position: absolute; inset: 0;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(181, 140, 255, .12), transparent 60%);
-  opacity: 0;
-  transition: opacity .35s;
-  pointer-events: none;
-}
-.tool-card:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-5px);
-  box-shadow: 0 22px 48px -26px #000;
-}
-.tool-card:hover::after { opacity: 1; }
-.tool-card .num {
-  font: 9px "DM Mono", monospace;
-  letter-spacing: .2em;
-  color: var(--muted-2);
-}
-.tool-card h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: -.01em;
-}
-.tool-card p {
-  font-size: .84rem;
-  color: var(--muted);
-  line-height: 1.6;
-}
-.tool-card .go {
-  margin-top: auto;
-  padding-top: .7rem;
-  font: 9px "DM Mono", monospace;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--violet);
-}
+/* Downloads tool */
+.feed-status{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.1em}
+.feed-status small{margin-left:auto;color:var(--muted-2)}
+.feed-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2.4s ease-in-out infinite}
+.resource-tabs{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:1.1rem;border-bottom:1px solid var(--line)}
+.resource-tab{font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:.65rem 1rem;color:var(--muted);border-bottom:2px solid transparent;transition:color .2s,border-color .2s;background:transparent}
+.resource-tab:hover{color:var(--ink)}
+.resource-tab.active{color:var(--ink);border-bottom-color:var(--violet)}
+.resource-panel{display:none;animation:panelIn .4s var(--ease-out) both}
+.resource-panel.active{display:block}
+.resource-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem;margin-bottom:1rem}
+.resource-controls label{display:flex;flex-direction:column;gap:.35rem;font:9px "DM Mono",monospace;letter-spacing:.16em;color:var(--muted-2)}
+.resource-controls select{background:var(--panel-2);border:1px solid var(--line);border-radius:9px;padding:.6rem .8rem;color:var(--ink);font:12px "DM Mono",monospace;outline:none;transition:border-color .2s}
+.resource-controls select:focus{border-color:var(--violet)}
+.download-resource-card{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:1.1rem;margin-bottom:.9rem}
+.resource-kicker{display:block;font:9px "DM Mono",monospace;letter-spacing:.18em;color:var(--muted-2);margin-bottom:.5rem}
+.download-resource-card h4{font-size:1rem;margin:0 0 .4rem;color:var(--ink)}
+.download-resource-card p{font:11px "DM Mono",monospace;color:var(--muted);margin:0;line-height:1.6}
+.source-link{display:inline-block;margin-top:.6rem;font:10px "DM Mono",monospace;letter-spacing:.1em;color:var(--cyan);padding:.4rem 0}
+.source-link:hover{text-decoration:underline}
+.resource-warning{margin:.9rem 0;padding:.8rem 1rem;background:rgba(244,193,109,.08);border:1px solid rgba(244,193,109,.25);border-radius:10px;font:10px "DM Mono",monospace;color:var(--warm);line-height:1.7}
+.office-intro{display:flex;gap:1rem;align-items:center;margin-bottom:1.1rem}
+.office-badge{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--violet-2),var(--cyan));display:grid;place-items:center;font:700 1.1rem "Space Grotesk",sans-serif;color:#0a0813;flex-shrink:0}
+.office-intro b{display:block;font-size:1rem;margin-bottom:.2rem}
+.office-intro p{font:11px "DM Mono",monospace;color:var(--muted);margin:0;line-height:1.6}
+.office-links{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1rem}
+.office-link{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;transition:border-color .2s,background .2s;font:11px "DM Mono",monospace}
+.office-link:hover{border-color:var(--violet);background:rgba(181,140,255,.06)}
+.office-link b{color:var(--ink);font-weight:500}
+.office-link a{color:var(--cyan)}
+.muted-copy{font:11px "DM Mono",monospace;color:var(--muted-2)}
+.office-extra{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem}
+.office-extra a{font:10px "DM Mono",monospace;color:var(--cyan)}
+.mas-card{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-top:1.4rem;padding:1.2rem;background:var(--panel-2);border:1px solid var(--line);border-radius:14px}
+.mas-card h4{font-size:1rem;margin:0 0 .4rem}
+.mas-card p{font:11px "DM Mono",monospace;color:var(--muted);margin:0;max-width:60ch;line-height:1.6}
+.mas-card small{display:block;margin-top:.5rem;font:9px "DM Mono",monospace;letter-spacing:.1em;color:var(--muted-2)}
+.small-btn{display:inline-flex;align-items:center;gap:.35rem;font:10px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:.55rem .9rem;border-radius:8px;border:1px solid var(--line-strong);background:var(--panel-3);transition:border-color .2s,background .2s;white-space:nowrap}
+.small-btn:hover{border-color:var(--violet);background:rgba(181,140,255,.1)}
+.downloads-disclaimer{margin-top:1rem;font:10px "DM Mono",monospace;color:var(--muted-2);line-height:1.7}
 
-/* ── Weather / systems strip ───────────────────────────────────────────── */
-.systems-strip {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-  margin-top: 2.4rem;
-}
-.system-cell {
-  background: rgba(17, 18, 32, .55);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 1.2rem 1.3rem;
-  backdrop-filter: blur(10px);
-}
-.system-cell .label {
-  font: 9px "DM Mono", monospace;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-  margin-bottom: .6rem;
-}
-.system-cell .value {
-  font: 700 22px "Space Grotesk", sans-serif;
-  letter-spacing: -.02em;
-}
-.system-cell .value.mono {
-  font: 500 16px "DM Mono", monospace;
-  letter-spacing: .02em;
-}
-.system-cell .sub {
-  margin-top: .35rem;
-  font: 10px "DM Mono", monospace;
-  color: var(--muted-2);
-}
+/* Apple tool */
+.firmware-source-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.1rem}
+.firmware-source-badges span{font:9px "DM Mono",monospace;letter-spacing:.14em;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel-3)}
+.firmware-search-card{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:1.2rem;margin-bottom:1.2rem}
+.firmware-search-title{display:flex;align-items:center;gap:.9rem;margin-bottom:1.1rem}
+.firmware-search-icon{width:44px;height:44px;border-radius:12px;background:var(--panel-3);display:grid;place-items:center;flex-shrink:0}
+.firmware-search-icon svg{width:22px;height:22px;stroke:var(--cyan);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.firmware-search-title b{display:block;font-size:1rem}
+.firmware-search-title small{font:11px "DM Mono",monospace;color:var(--muted)}
+.firmware-search-controls{display:grid;grid-template-columns:1fr 1.4fr auto;gap:.7rem;align-items:end}
+.firmware-field{display:flex;flex-direction:column;gap:.35rem;font:9px "DM Mono",monospace;letter-spacing:.16em;color:var(--muted-2)}
+.firmware-field select,.firmware-field input{background:var(--panel-3);border:1px solid var(--line);border-radius:9px;padding:.6rem .8rem;color:var(--ink);font:12px "DM Mono",monospace;outline:none;transition:border-color .2s}
+.firmware-field select:focus,.firmware-field input:focus{border-color:var(--violet)}
+.firmware-search-button{display:inline-flex;align-items:center;gap:.45rem;font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:.65rem 1.1rem;border:1px solid transparent;border-radius:9px;background:linear-gradient(120deg,var(--violet-2),var(--cyan));color:#0a0813;font-weight:700;transition:filter .2s;white-space:nowrap}
+.firmware-search-button:hover{filter:brightness(1.1)}
+.firmware-search-button svg{width:13px;height:13px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.firmware-inline-status{margin-top:1rem;font:11px "DM Mono",monospace;color:var(--muted-2);line-height:1.6}
+.firmware-device-results{margin-top:1rem;display:flex;flex-direction:column;gap:.5rem}
+.firmware-device-item{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.7rem 1rem;background:var(--panel-3);border:1px solid var(--line);border-radius:9px;font:11px "DM Mono",monospace;cursor:pointer;transition:border-color .2s,background .2s}
+.firmware-device-item:hover{border-color:var(--violet);background:rgba(181,140,255,.06)}
+.firmware-device-item b{color:var(--ink);font-weight:500}
+.firmware-device-item small{color:var(--muted-2)}
+.firmware-selected-device{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:1.2rem;margin-bottom:1.2rem}
+.selected-device-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.selected-device-heading h4{font-size:1.1rem;margin:0 0 .3rem}
+.selected-device-heading p{font:11px "DM Mono",monospace;color:var(--muted);margin:0}
+.firmware-filter-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.firmware-check{display:inline-flex;align-items:center;gap:.5rem;font:11px "DM Mono",monospace;color:var(--muted);cursor:pointer}
+.firmware-check input{width:14px;height:14px;accent-color:var(--violet)}
+.firmware-filter-hint{font:10px "DM Mono",monospace;color:var(--muted-2)}
+.firmware-list-heading{display:flex;justify-content:space-between;align-items:center;font:10px "DM Mono",monospace;letter-spacing:.16em;color:var(--ink);margin:.8rem 0 .5rem;text-transform:uppercase}
+.firmware-list-heading span{color:var(--muted-2)}
+.ota-list-heading{margin-top:1.4rem}
+.firmware-download-list{display:flex;flex-direction:column;gap:.5rem}
+.firmware-item{display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center;padding:.7rem 1rem;background:var(--panel-3);border:1px solid var(--line);border-radius:9px;font:11px "DM Mono",monospace;color:var(--muted)}
+.firmware-item b{color:var(--ink);font-weight:500;display:block}
+.firmware-item small{color:var(--muted-2);font-size:10px;margin-top:.2rem;display:block}
+.firmware-item .signed{color:var(--green);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.firmware-item .unsigned{color:var(--danger);font-size:9px;letter-spacing:.14em;text-transform:uppercase}
+.firmware-item a{color:var(--cyan);white-space:nowrap}
+.firmware-item a:hover{text-decoration:underline}
+.firmware-safety-note{margin-top:1.2rem;padding:.9rem 1.1rem;background:var(--panel-3);border:1px solid var(--line);border-radius:12px;font:11px "DM Mono",monospace;color:var(--muted);line-height:1.7}
+.firmware-safety-note b{display:block;color:var(--ink);margin-bottom:.4rem}
+.firmware-source-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:1rem;font:10px "DM Mono",monospace;color:var(--muted-2)}
+.firmware-source-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.firmware-source-actions a{color:var(--cyan)}
+.firmware-source-actions a:hover{text-decoration:underline}
 
-.weather-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: .7rem;
-  margin-top: 1rem;
-}
-.weather-cell {
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: .7rem .8rem;
-}
-.weather-cell .wk {
-  font: 8px "DM Mono", monospace;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-}
-.weather-cell .wv {
-  font: 500 14px "DM Mono", monospace;
-  margin-top: .25rem;
-}
+/* Phone tool */
+.unknown-finder-card{display:flex;gap:1.2rem;align-items:flex-start;background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:1.3rem;margin-bottom:1.2rem}
+.unknown-finder-symbol{font-size:2.4rem;color:var(--violet);flex-shrink:0;line-height:1}
+.unknown-finder-form{flex:1;min-width:0}
+.unknown-finder-form label{display:block;font:9px "DM Mono",monospace;letter-spacing:.16em;color:var(--muted-2);margin-bottom:.35rem}
+.unknown-finder-form input[type=tel]{width:100%;background:var(--panel-3);border:1px solid var(--line);border-radius:10px;padding:.75rem 1rem;color:var(--ink);font:14px "DM Mono",monospace;outline:none;transition:border-color .2s}
+.unknown-finder-form input[type=tel]:focus{border-color:var(--violet)}
+.unknown-default-row{margin-top:.9rem}
+.unknown-default-row select{width:100%;background:var(--panel-3);border:1px solid var(--line);border-radius:10px;padding:.6rem .9rem;color:var(--ink);font:11px "DM Mono",monospace;outline:none;transition:border-color .2s;margin-top:.35rem}
+.unknown-default-row select:focus{border-color:var(--violet)}
+.unknown-help{display:block;margin-top:.8rem;font:10px "DM Mono",monospace;color:var(--muted-2);line-height:1.7}
+.unknown-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.unknown-action-primary{font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:.65rem 1.2rem;border:1px solid transparent;border-radius:9px;background:linear-gradient(120deg,var(--violet-2),var(--cyan));color:#0a0813;font-weight:700;transition:filter .2s}
+.unknown-action-primary:hover{filter:brightness(1.1)}
+.unknown-action-secondary{font:10px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:.6rem 1rem;border:1px solid var(--line-strong);border-radius:9px;background:var(--panel-3);transition:border-color .2s,background .2s}
+.unknown-action-secondary:hover:not(:disabled){border-color:var(--violet);background:rgba(181,140,255,.1)}
+.unknown-action-secondary:disabled{opacity:.4;cursor:not-allowed}
+.unknown-action-link{font:10px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:.6rem 1rem;border:1px solid var(--line-strong);border-radius:9px;background:var(--panel-3);color:var(--cyan);transition:border-color .2s,background .2s}
+.unknown-action-link:hover{border-color:var(--violet);background:rgba(181,140,255,.1)}
+.unknown-action-link.is-disabled{opacity:.4;pointer-events:none}
+.unknown-status{margin-top:1rem;font:11px "DM Mono",monospace;color:var(--muted);line-height:1.7}
+.unknown-analysis{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;padding:1.2rem;margin-bottom:1.2rem;animation:panelIn .5s var(--ease-out) both}
+.unknown-analysis-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.unknown-analysis-head h4{font-size:1.1rem;margin:.2rem 0 0}
+.unknown-validity{font:10px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;padding:.35rem .8rem;border-radius:999px;background:var(--panel-3);border:1px solid var(--line-strong);color:var(--muted)}
+.unknown-validity.valid{color:var(--green);border-color:rgba(133,235,192,.3)}
+.unknown-validity.invalid{color:var(--danger);border-color:rgba(255,141,158,.3)}
+.unknown-country-banner{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;padding:1rem;background:var(--panel-3);border:1px solid var(--line);border-radius:12px;margin-bottom:1rem}
+.unknown-country-flag{font-size:2.4rem;line-height:1}
+.unknown-country-banner small{font:9px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted-2);display:block;margin-bottom:.2rem}
+.unknown-country-banner strong{font-size:.95rem;color:var(--ink);font-weight:500}
+.unknown-country-code{text-align:right}
+.unknown-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem}
+.unknown-detail{background:var(--panel-3);border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem}
+.unknown-detail small{display:block;font:9px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted-2);margin-bottom:.35rem}
+.unknown-detail b{font:12px "DM Mono",monospace;color:var(--ink);word-break:break-all;font-weight:500}
+.unknown-result-footnote{margin:1rem 0 0;font:10px "DM Mono",monospace;color:var(--muted-2);line-height:1.7}
+.unknown-result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:1.2rem}
+.unknown-info-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem}
+.unknown-info-icon{width:34px;height:34px;border-radius:9px;background:var(--panel-3);display:grid;place-items:center;margin-bottom:.7rem}
+.unknown-info-icon svg{width:16px;height:16px;stroke:var(--cyan);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.unknown-info-card b{display:block;margin-bottom:.5rem;font-size:.9rem}
+.unknown-info-card p{font:11px "DM Mono",monospace;color:var(--muted);margin:0;line-height:1.7}
+.unknown-safety-note{margin-top:1rem;padding:.9rem 1.1rem;background:var(--panel-3);border:1px solid var(--line);border-radius:12px;font:10px "DM Mono",monospace;color:var(--muted-2);line-height:1.7}
+.unknown-safety-note b{display:block;color:var(--ink);margin-bottom:.4rem;font:600 11px "DM Mono",monospace}
+.unknown-source-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:1rem;font:10px "DM Mono",monospace;color:var(--muted-2)}
+.unknown-source-actions a{color:var(--cyan)}
+.unknown-source-actions a:hover{text-decoration:underline}
 
-/* ── Speed meter ───────────────────────────────────────────────────────── */
-.speed-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: .8rem;
-  margin: 1rem 0;
-}
-.speed-cell {
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 1.1rem;
-  text-align: center;
-}
-.speed-cell .label {
-  font: 9px "DM Mono", monospace;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-}
-.speed-cell .value {
-  font: 700 2rem "Space Grotesk", sans-serif;
-  margin: .4rem 0 .1rem;
-  color: var(--cyan);
-  font-variant-numeric: tabular-nums;
-}
-.speed-cell .unit {
-  font: 9px "DM Mono", monospace;
-  color: var(--muted);
-}
-.meter-track {
-  height: 7px;
-  background: var(--panel-3);
-  border-radius: 999px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-}
-.meter-fill {
-  height: 100%; width: 0%;
-  background: linear-gradient(90deg, var(--violet), var(--cyan), var(--green));
-  border-radius: 999px;
-  transition: width .45s var(--ease-out);
-}
+/* Products / downloads / about */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.software-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow);animation:panelIn .55s var(--ease-out) both}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem}
+.availability{display:inline-flex;align-items:center;gap:.4rem;font:9px "DM Mono",monospace;letter-spacing:.14em;color:var(--green)}
+.availability i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse 2.4s ease-in-out infinite}
+.version{font:10px "DM Mono",monospace;letter-spacing:.1em;color:var(--muted-2);padding:.25rem .6rem;border:1px solid var(--line);border-radius:999px}
+.software-icon{width:56px;height:56px;border-radius:14px;background:var(--panel-3);display:grid;place-items:center;margin-bottom:1rem;overflow:hidden}
+.software-icon img{width:100%;height:100%;object-fit:cover}
+.software-card h3{font-size:1.3rem;margin:0 0 .5rem}
+.software-card p{color:var(--muted);font-size:.9rem;line-height:1.6;margin:0 0 1rem}
+.card-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.card-meta span{font:9px "DM Mono",monospace;letter-spacing:.12em;padding:.3rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.download-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1rem;border-top:1px solid var(--line)}
+.download-count{font:10px "DM Mono",monospace;color:var(--muted-2)}
+.download-count b{color:var(--ink);font-weight:500}
+.download-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;box-shadow:var(--shadow);display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center}
+.download-copy h2{font-size:clamp(1.7rem,3.5vw,2.3rem);letter-spacing:-.03em;margin:.2rem 0 .6rem}
+.download-copy h2 em{font-style:italic;color:var(--violet)}
+.download-copy p{color:var(--muted);font-size:.94rem;margin:0;line-height:1.7}
+.release-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.release-tags span{font:9px "DM Mono",monospace;letter-spacing:.12em;padding:.3rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.download-action{display:flex;flex-direction:column;gap:.8rem;align-items:flex-start}
+.download-big{font:700 2rem "Space Grotesk",sans-serif;letter-spacing:-.03em;color:var(--ink);display:flex;align-items:baseline;gap:.5rem}
+.download-big small{font:10px "DM Mono",monospace;letter-spacing:.16em;color:var(--muted-2)}
+.btn.big{padding:1rem 1.6rem;font-size:11px}
+.release-note{font:10px "DM Mono",monospace;color:var(--muted-2)}
+.about-mark{width:80px;height:80px;border-radius:20px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;margin-bottom:1.4rem;overflow:hidden}
+.about-mark img{width:100%;height:100%;object-fit:cover}
+.about-copy h2{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.03em;margin:.2rem 0 .8rem;line-height:1.05;font-weight:750}
+.about-copy h2 em{font-style:italic;color:var(--violet)}
+.about-copy p{color:var(--muted);font-size:.95rem;line-height:1.7;max-width:62ch;margin:0}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2rem}
+.principles > div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.1rem}
+.principles b{display:block;font:700 1.4rem "Space Grotesk",sans-serif;color:var(--violet);margin-bottom:.4rem}
+.principles span{font:12px "DM Mono",monospace;color:var(--muted)}
 
-/* ── Tables ────────────────────────────────────────────────────────────── */
-.dl-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: .84rem;
-}
-.dl-table th {
-  text-align: left;
-  font: 9px "DM Mono", monospace;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-  padding: .55rem .7rem;
-  border-bottom: 1px solid var(--line);
-}
-.dl-table td {
-  padding: .65rem .7rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-}
-.dl-table tr:last-child td { border-bottom: none; }
-.dl-table a { color: var(--cyan); }
-.dl-table a:hover { text-decoration: underline; }
+/* Footer */
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:2rem 1.5rem 1.4rem;margin-top:2rem}
+.footer-main{max-width:var(--page-width);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;padding-bottom:1.6rem;border-bottom:1px solid var(--line)}
+.footer-credit{font:10px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted-2);margin:0}
+.github{font:10px "DM Mono",monospace;letter-spacing:.14em;color:var(--cyan)}
+.github:hover{text-decoration:underline}
+.footer-matrix-wrap{max-width:var(--page-width);margin:1.6rem auto 0;text-align:center}
+.footer-matrix{display:inline-flex;position:relative;gap:.4rem;padding:.8rem 1.2rem;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.matrix-letter{font:700 1.8rem "Space Grotesk",sans-serif;letter-spacing:.1em;color:var(--ink);text-shadow:0 0 12px rgba(181,140,255,.5);animation:letterFlicker 4s ease-in-out infinite}
+.matrix-letter:nth-child(2){animation-delay:.4s}
+.matrix-letter:nth-child(3){animation-delay:.8s}
+.matrix-letter:nth-child(4){animation-delay:1.2s}
+.matrix-letter:nth-child(5){animation-delay:1.6s}
+@keyframes letterFlicker{0%,90%,100%{opacity:1;text-shadow:0 0 12px rgba(181,140,255,.5)}92%{opacity:.4;text-shadow:none}94%{opacity:1}96%{opacity:.5}}
+.matrix-scanner{position:absolute;top:0;left:-20%;width:20%;height:100%;background:linear-gradient(90deg,transparent,rgba(181,140,255,.25),transparent);animation:scan 4s linear infinite}
+@keyframes scan{0%{left:-20%}100%{left:100%}}
+.footer-matrix-caption{display:block;margin-top:.7rem;font:9px "DM Mono",monospace;letter-spacing:.2em;color:var(--muted-2)}
+.footer-bottom{max-width:var(--page-width);margin:1.4rem auto 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;font:9px "DM Mono",monospace;letter-spacing:.14em;color:var(--muted-2)}
+.cache-status{display:flex;align-items:center;gap:.4rem}
+.cache-status i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
+.cache-status b{color:var(--muted)}
 
-/* ── Footer ────────────────────────────────────────────────────────────── */
-footer {
-  position: relative; z-index: 1;
-  border-top: 1px solid var(--line);
-  padding: 1.8rem 1.5rem;
-  text-align: center;
-  font: 9px "DM Mono", monospace;
-  letter-spacing: .14em;
-  color: var(--muted-2);
-}
-
-/* ── Motion safe ───────────────────────────────────────────────────────── */
+/* Motion / responsive */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-  #snow-canvas { display: none; }
-  .page { animation: none; }
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  #snow-canvas,.santa-flyby{display:none}
+  .page{animation:none}
 }
-
-@media (max-width: 700px) {
-  .nav-wrap { padding: 10px 14px 0; }
-  .nav { padding: 9px 12px; gap: 10px; }
-  .nav-links { gap: 10px; }
-  .nav-links a { font-size: 9px; }
-  main { padding: 1.6rem 18px 3.5rem; }
-  .hero h1 { font-size: clamp(1.9rem, 9vw, 2.8rem); }
+@media (max-width:900px){
+  .arrival-layout,.weather-dashboard-grid,.weather-forecasts,.ip-summary,.download-panel,.section-heading-grid,.speed-stage{grid-template-columns:1fr}
+  .speed-dial{margin:0 auto}
+  .firmware-search-controls{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .nav-wrap{padding:10px 14px 0}
+  .nav{padding:9px 12px;gap:10px;flex-wrap:wrap}
+  .nav-links{gap:10px;justify-content:flex-start}
+  .nav-links a{font-size:9px}
+  .nav-system,.nav-cta{display:none}
+  main{padding:1.6rem 18px 3.5rem}
+  .arrival-copy h1{font-size:clamp(1.9rem,9vw,2.8rem)}
+  .weather-stat-grid{grid-template-columns:repeat(2,1fr)}
+  .weather-sun-row{grid-template-columns:1fr}
+  .weather-today-range{text-align:left}
 }
 </style>
 </head>
 <body>
 
 <!-- Loader -->
-<div class="site-loader" id="siteLoader">
-  <div class="loader-grid"></div>
+<div class="site-loader" id="siteLoader" role="status" aria-live="polite" aria-label="Loading LILAX Labs">
+  <div class="loader-grid" aria-hidden="true"></div>
   <div class="loader-core">
-    <div class="loader-wordmark">LILAX</div>
-    <small>回路 / LABS</small>
+    <img src="assets/lilax-mark.svg" alt="">
+    <span class="loader-wordmark">LILAX</span>
+    <small>DIGITAL DISTRICT / 01</small>
   </div>
-  <div class="loader-status">
-    <span>INITIALISING DISTRICT</span>
-    <b id="loaderProgress">0%</b>
-  </div>
+  <div class="loader-status"><span>INITIALISING DISTRICT</span><b id="loaderProgress">0%</b></div>
   <div class="loader-rail"><i id="loaderProgressBar"></i></div>
   <p>SCROLL TO ENTER <span>↓</span></p>
 </div>
@@ -627,428 +560,766 @@ footer {
 <!-- Persistent snowfall -->
 <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
+<!-- Santa flyby -->
+<div class="santa-flyby" id="santaFlyby" aria-hidden="true">
+  <svg viewBox="0 0 360 142" xmlns="http://www.w3.org/2000/svg">
+    <g class="santa-sparkles" fill="#e9d5ff">
+      <path d="M15 18v9m-4.5-4.5h9M88 8v7m-3.5-3.5h7M164 23v7m-3.5-3.5h7" stroke="#e9d5ff" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="52" cy="18" r="2"/><circle cx="193" cy="13" r="1.8"/><circle cx="333" cy="22" r="2"/>
+    </g>
+    <g class="santa-reindeer" stroke="#5d3b2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <g transform="translate(16 39)"><ellipse cx="29" cy="34" rx="22" ry="10" fill="#9a6949"/><path d="M43 31 53 18l13 1 5 9-8 7-13-1" fill="#9a6949"/><ellipse cx="67" cy="28" rx="8" ry="6" fill="#a87550"/><circle cx="70" cy="26" r="1.6" fill="#fff" stroke="none"/><path d="m58 19-1-11m1 4-7-5m8 6 7-7m-2 1 6 1M17 39 13 57m13-16 2 17m20-18 4 17m-2-23 8 4"/><path d="M74 28h5" stroke="#f0b8ac" stroke-width="3"/></g>
+      <g transform="translate(92 47) scale(.82)"><ellipse cx="29" cy="34" rx="22" ry="10" fill="#8c6045"/><path d="M43 31 53 18l13 1 5 9-8 7-13-1" fill="#8c6045"/><ellipse cx="67" cy="28" rx="8" ry="6" fill="#9c704d"/><circle cx="70" cy="26" r="1.6" fill="#fff" stroke="none"/><path d="m58 19-1-11m1 4-7-5m8 6 7-7m-2 1 6 1M17 39 13 57m13-16 2 17m20-18 4 17m-2-23 8 4"/></g>
+    </g>
+    <path d="M78 69Q151 43 232 69" fill="none" stroke="#d3a85c" stroke-width="2" stroke-dasharray="5 4"/>
+    <g class="santa-sleigh">
+      <path d="M222 82q20 20 71 16l25-9-4 13q-43 20-88 3-13-5-18-17" fill="#a91f38" stroke="#f4c16d" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M216 111q42 15 88 0 11-4 17-14" fill="none" stroke="#d6b26c" stroke-width="4" stroke-linecap="round"/>
+      <path d="M236 77q2-14 17-18l18 5 13 18" fill="#bd263f" stroke="#7b1930" stroke-width="2"/>
+      <path d="M255 61q3-13 16-16l10 7-8 10" fill="#f5d3bd" stroke="#d39a82" stroke-width="1.5"/>
+      <path d="M250 47q-9-9 1-18 12-8 23 1l7 8-12-2-4 11Z" fill="#d62845" stroke="#8d1a30" stroke-width="2"/>
+      <path d="M249 46q13-6 27 0l-4 6q-11-3-22 0Z" fill="#fff"/>
+      <circle cx="282" cy="38" r="5" fill="#fff"/><path d="M253 61q8 13 22 8l8-9q-14 3-21-4Z" fill="#fff"/>
+      <path d="M255 68q11 10 19 1l5 14h-28Z" fill="#d62845"/>
+      <path d="M279 75q13 3 16 14" fill="none" stroke="#f5d3bd" stroke-width="5" stroke-linecap="round"/>
+      <rect x="221" y="55" width="22" height="19" rx="3" fill="#4f9b78" stroke="#d8c28e" stroke-width="1.4"/><path d="M232 55v19m-11-10h22" stroke="#f5d88d" stroke-width="3"/>
+      <rect x="294" y="64" width="20" height="16" rx="2" fill="#d9a347" stroke="#885b2a" stroke-width="1.2"/><path d="M304 64v16m-10-8h20" stroke="#fff0c8" stroke-width="2.5"/>
+    </g>
+  </svg>
+</div>
+
 <!-- Nav -->
 <div class="nav-wrap">
-  <nav class="nav">
-    <a class="brand" href="#/home">
-      <span class="brand-mark"></span>
-      <span>
-        <strong>LILAX</strong>
-        <small>回路 / LABS</small>
-      </span>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#/home" class="brand" aria-label="LILAX Labs home">
+      <span class="brand-mark"><img src="assets/lilax-mark.svg" alt=""></span>
+      <span><strong>LILAX</strong><small>回路 / LABS</small></span>
     </a>
     <div class="nav-links" id="navLinks">
-      <a href="#/home">Home</a>
-      <a href="#/products">Products</a>
-      <a href="#/ip-check">IP Check</a>
-      <a href="#/speed-test">Speed Test</a>
-      <a href="#/windows">Windows</a>
-      <a href="#/apple">Apple</a>
-      <a href="#/phone">Unknown Finder</a>
-      <a href="#/about">About</a>
+      <a href="#/home">00 / Arrival</a>
+      <a href="#/products">01 / Products</a>
+      <a href="#/ip-check">02 / IP Check</a>
+      <a href="#/speed-test">03 / Speed Test</a>
+      <a href="#/windows">04 / Windows</a>
+      <a href="#/apple">05 / Apple</a>
+      <a href="#/phone">06 / Unknown Finder</a>
+      <a href="#/downloads">07 / Downloads</a>
+      <a href="#/about">08 / About</a>
     </div>
+    <div class="nav-system"><i></i><span>ALL SYSTEMS ONLINE</span></div>
+    <a href="#/ip-check" class="nav-cta">Enter district <span>↗</span></a>
   </nav>
 </div>
 
 <main id="main">
 
-  <!-- ══════════════════════════════════════════════════════════════════════
-       HOME
-       ══════════════════════════════════════════════════════════════════════ -->
+  <!-- HOME -->
   <section class="page" id="page-home">
-    <div class="hero">
-      <div class="kicker">00 — Arrival / Digital District</div>
-      <h1>A signal that never sleeps.</h1>
-      <p>Network intelligence, internet performance, Windows resources, Apple
-         firmware and number analysis — connected in one carefully built
-         digital district.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#/ip-check">Enter the toolkit ↓</a>
-        <a class="btn" href="#/products">Explore products ↗</a>
+    <div class="arrival-screen">
+      <div class="arrival-topline">
+        <span>00 — ARRIVAL <b>/</b> DIGITAL DISTRICT</span>
+        <span class="live-systems-block">
+          <span class="live-systems-line"><i></i> LIVE SYSTEMS</span>
+          <small class="system-ping" id="districtPing">WEB PING / CHECKING…</small>
+        </span>
       </div>
-    </div>
 
-    <div class="systems-strip">
-      <div class="system-cell">
-        <div class="label">Local system time</div>
-        <div class="value mono" id="districtClock">--:--:--</div>
-        <div class="sub">AFTER DARK · SIGNAL CLEAR</div>
+      <div class="arrival-layout">
+        <div class="arrival-copy">
+          <div class="eyebrow"><span class="pulse"></span> A DIGITAL WORKSPACE / LILAX LABS</div>
+          <h1>A signal that<br><em>never sleeps.</em></h1>
+          <p class="hero-text">Network intelligence, internet performance, Windows resources, Apple firmware and number analysis — connected in one carefully built digital district.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#/ip-check">Enter the toolkit <span>↓</span></a>
+            <a class="btn btn-ghost" href="#/products">Explore products <span>↗</span></a>
+          </div>
+          <div class="arrival-scroll"><span class="scroll-cue-line"></span><span>SCROLL TO EXPLORE</span><b>↓</b></div>
+        </div>
+        <div class="arrival-side">
+          <div class="district-clock-card">
+            <div class="district-card-label"><span>LOCAL SYSTEM TIME</span><i></i></div>
+            <strong class="matrix-clock" id="districtClockLarge">--:--:--</strong>
+            <span class="district-weather">AFTER DARK <b>·</b> SIGNAL CLEAR</span>
+            <div class="clock-card-line"></div>
+            <div class="clock-card-bottom"><span>DISTRICT 01</span><span>LATENCY / READY</span></div>
+          </div>
+        </div>
       </div>
-      <div class="system-cell">
-        <div class="label">Live systems</div>
-        <div class="value mono" id="districtPing">WEB PING / CHECKING…</div>
-        <div class="sub">HTTP round-trip · refreshes every 30 s</div>
-      </div>
-      <div class="system-cell">
-        <div class="label">Live weather / Canada</div>
-        <div class="value" id="weatherNow">--°</div>
-        <div class="sub" id="weatherSub">Ottawa, Ontario · fetching…</div>
-      </div>
-    </div>
 
-    <div class="panel" style="margin-top:1.4rem">
-      <h3>Ottawa — live conditions</h3>
-      <div class="weather-grid" id="weatherGrid">
-        <div class="weather-cell"><div class="wk">Feels like</div><div class="wv" id="wFeels">—</div></div>
-        <div class="weather-cell"><div class="wk">High / Low</div><div class="wv" id="wHL">—</div></div>
-        <div class="weather-cell"><div class="wk">Humidity</div><div class="wv" id="wHum">—</div></div>
-        <div class="weather-cell"><div class="wk">Wind</div><div class="wv" id="wWind">—</div></div>
-        <div class="weather-cell"><div class="wk">Gusts</div><div class="wv" id="wGust">—</div></div>
-        <div class="weather-cell"><div class="wk">Precipitation</div><div class="wv" id="wPrecip">—</div></div>
-        <div class="weather-cell"><div class="wk">Visibility</div><div class="wv" id="wVis">—</div></div>
-        <div class="weather-cell"><div class="wk">Cloud cover</div><div class="wv" id="wCloud">—</div></div>
-        <div class="weather-cell"><div class="wk">Pressure</div><div class="wv" id="wPress">—</div></div>
-        <div class="weather-cell"><div class="wk">Dew point</div><div class="wv" id="wDew">—</div></div>
-        <div class="weather-cell"><div class="wk">UV index</div><div class="wv" id="wUV">—</div></div>
-        <div class="weather-cell"><div class="wk">Sunrise</div><div class="wv" id="wRise">—</div></div>
-        <div class="weather-cell"><div class="wk">Sunset</div><div class="wv" id="wSet">—</div></div>
+      <div class="weather-card" id="ottawaWeatherCard" data-weather="cloud" aria-label="Live weather in Ottawa, Ontario">
+        <div class="weather-card-top">
+          <div class="weather-card-title">
+            <span class="weather-kicker">LIVE WEATHER / CANADA</span>
+            <strong>Ottawa <small>Ontario, Canada</small></strong>
+          </div>
+          <div class="weather-live-control">
+            <span class="weather-live-indicator"><i></i><b id="weatherStatus">FETCHING LIVE DATA</b></span>
+            <button type="button" class="weather-refresh" id="refreshOttawaWeather" title="Refresh weather" aria-label="Refresh Ottawa weather">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"></path><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"></path></svg>
+            </button>
+          </div>
+        </div>
+        <div class="weather-dashboard-grid">
+          <div class="weather-primary">
+            <div class="weather-current-row">
+              <div class="weather-current-icon" id="weatherCurrentIcon" aria-hidden="true">
+                <svg viewBox="0 0 64 64"><path d="M20 43h27a10 10 0 0 0 0-20 15 15 0 0 0-28-2 11 11 0 0 0 1 22Z"></path></svg>
+              </div>
+              <div class="weather-current-copy">
+                <div class="weather-temperature" id="weatherTemperature">--°</div>
+                <strong id="weatherCondition">Loading current conditions…</strong>
+                <span id="weatherFeelsLike">Feels like —</span>
+              </div>
+              <div class="weather-today-range">
+                <small>TODAY</small>
+                <b id="weatherHighLow">H —° / L —°</b>
+              </div>
+            </div>
+            <div class="weather-sun-row">
+              <div><span>SUNRISE</span><b id="weatherSunrise">—</b></div>
+              <div><span>SUNSET</span><b id="weatherSunset">—</b></div>
+              <div><span>WIND DIR</span><b id="weatherWindDirection">—</b></div>
+            </div>
+          </div>
+          <div class="weather-metrics">
+            <div class="weather-stat-grid">
+              <div><span>HUMIDITY</span><b id="weatherHumidity">—</b></div>
+              <div><span>WIND</span><b id="weatherWind">—</b></div>
+              <div><span>GUSTS</span><b id="weatherGusts">—</b></div>
+              <div><span>PRECIP</span><b id="weatherPrecipitation">—</b></div>
+              <div><span>RAIN</span><b id="weatherRain">—</b></div>
+              <div><span>SHOWERS</span><b id="weatherShowers">—</b></div>
+              <div><span>SNOWFALL</span><b id="weatherSnowfall">—</b></div>
+              <div><span>VISIBILITY</span><b id="weatherVisibility">—</b></div>
+              <div><span>CLOUD</span><b id="weatherCloudCover">—</b></div>
+              <div><span>PRESSURE</span><b id="weatherPressure">—</b></div>
+              <div><span>DEW POINT</span><b id="weatherDewPoint">—</b></div>
+              <div><span>UV</span><b id="weatherUvIndex">—</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="weather-forecasts">
+          <div class="weather-section-block">
+            <div class="weather-section-heading"><span>HOURLY FORECAST</span><small>NEXT 6 HOURS</small></div>
+            <div class="weather-hourly-list" id="weatherHourlyList"><span class="weather-loading-line">Preparing hourly forecast…</span></div>
+          </div>
+          <div class="weather-section-block">
+            <div class="weather-section-heading"><span>7-DAY FORECAST</span><small>LOCAL TIME / OTTAWA</small></div>
+            <div class="weather-daily-list" id="weatherDailyList"><span class="weather-loading-line">Preparing daily forecast…</span></div>
+          </div>
+        </div>
+        <div class="weather-card-footer">
+          <span id="weatherUpdated">Waiting for live weather…</span>
+          <a href="https://www.msn.com/en-ph/weather/forecast/in-Ottawa,Ontario" target="_blank" rel="noopener noreferrer">FULL FORECAST ON MSN <b>↗</b></a>
+        </div>
+        <div class="weather-attribution">Live weather feed: <a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a></div>
       </div>
-      <p style="margin-top:1rem;font:9px 'DM Mono',monospace;color:var(--muted-2)">
-        Live feed: Open-Meteo · <a href="https://www.msn.com/en-ph/weather/forecast/in-Ottawa,Ontario" target="_blank" rel="noopener" style="color:var(--cyan)">Full forecast on MSN ↗</a>
-      </p>
-    </div>
 
-    <div class="tool-grid" id="toolGrid">
-      <a class="tool-card" href="#/ip-check">
-        <span class="num">02.1</span>
-        <h3>IP &amp; Privacy</h3>
-        <p>Public IP, country, ISP, browser signals and a live country flag.</p>
-        <span class="go">Open instrument →</span>
-      </a>
-      <a class="tool-card" href="#/speed-test">
-        <span class="num">02.2</span>
-        <h3>Speed Test</h3>
-        <p>Ping, jitter, download and upload through Cloudflare's public endpoints.</p>
-        <span class="go">Open instrument →</span>
-      </a>
-      <a class="tool-card" href="#/windows">
-        <span class="num">02.3</span>
-        <h3>Windows &amp; Office</h3>
-        <p>ISO and installer links sourced from the Massgrave documentation repo.</p>
-        <span class="go">Open instrument →</span>
-      </a>
-      <a class="tool-card" href="#/apple">
-        <span class="num">02.4</span>
-        <h3>Apple Firmware</h3>
-        <p>Device/build search, signing status, version, size and Apple CDN links.</p>
-        <span class="go">Open instrument →</span>
-      </a>
-      <a class="tool-card" href="#/phone">
-        <span class="num">02.5</span>
-        <h3>Unknown Finder</h3>
-        <p>International number validation and formatting using libphonenumber-js.</p>
-        <span class="go">Open instrument →</span>
-      </a>
+      <div class="tool-grid" id="toolGrid">
+        <a class="tool-card" href="#/ip-check">
+          <span class="num">02.1</span>
+          <h3>IP &amp; Privacy</h3>
+          <p>Public IP, country, ISP, browser signals and a live country flag.</p>
+          <span class="go">Open instrument →</span>
+        </a>
+        <a class="tool-card" href="#/speed-test">
+          <span class="num">02.2</span>
+          <h3>Speed Test</h3>
+          <p>Ping, jitter, download and upload with a live gauge powered by Cloudflare.</p>
+          <span class="go">Open instrument →</span>
+        </a>
+        <a class="tool-card" href="#/windows">
+          <span class="num">02.3</span>
+          <h3>Windows &amp; Office</h3>
+          <p>ISO and installer links sourced from the Massgrave documentation repo.</p>
+          <span class="go">Open instrument →</span>
+        </a>
+        <a class="tool-card" href="#/apple">
+          <span class="num">02.4</span>
+          <h3>Apple Firmware</h3>
+          <p>Device/build search, signing status, version, size and Apple CDN links.</p>
+          <span class="go">Open instrument →</span>
+        </a>
+        <a class="tool-card" href="#/phone">
+          <span class="num">02.5</span>
+          <h3>Unknown Finder</h3>
+          <p>International number validation and formatting using libphonenumber-js.</p>
+          <span class="go">Open instrument →</span>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════════════════════════════════
-       PRODUCTS
-       ══════════════════════════════════════════════════════════════════════ -->
+  <!-- PRODUCTS -->
   <section class="page" id="page-products">
-    <div class="tool-head">
-      <span class="tag">Product Archive</span>
-      <h2>Built for the next connection.</h2>
+    <div class="story-heading">
+      <div class="section-index">01 <span>—</span> PRODUCT ARCHIVE</div>
+      <div class="section-heading-grid">
+        <h2>Built for the<br><em>next connection.</em></h2>
+        <p>Focused software and experiments from the LILAX Labs workspace. Each release is designed to do one thing well, without getting in your way.</p>
+      </div>
     </div>
-    <p class="tool-sub">Focused software and experiments from the LILAX Labs
-       workspace. Each release is designed to do one thing well, without
-       getting in your way.</p>
-
-    <div class="panel">
-      <h3>Available · v4.6.7</h3>
-      <h4 style="font-size:1.4rem;letter-spacing:-.02em;margin-bottom:.5rem">LILAX VPN</h4>
-      <p style="color:var(--muted);font-size:.9rem;max-width:56ch">
-        Native Windows network software with a focused, modern experience.
-      </p>
-      <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem">
-        <span class="stat" style="padding:.5rem .9rem"><span class="k">Platform</span><span class="v">Windows</span></span>
-        <span class="stat" style="padding:.5rem .9rem"><span class="k">Mode</span><span class="v">Secure · Native</span></span>
-        <span class="stat" style="padding:.5rem .9rem"><span class="k">Release</span><span class="v">v4.6.7 current</span></span>
-      </div>
-      <div style="margin-top:1.3rem">
-        <a class="btn btn-primary" href="https://github.com/noname404-code3/LILAX-Labs/releases" target="_blank" rel="noopener">Download ↓</a>
-      </div>
+    <div class="product-grid">
+      <article class="software-card">
+        <div class="card-top"><span class="availability"><i></i> AVAILABLE</span><span class="version">v4.6.7</span></div>
+        <div class="software-icon"><img src="assets/lilax-mark.svg" alt=""></div>
+        <h3>LILAX VPN</h3>
+        <p>Native Windows network software with a focused, modern experience.</p>
+        <div class="card-meta"><span>WINDOWS</span><span>SECURE</span><span>NATIVE</span></div>
+        <div class="download-row">
+          <span class="download-count"><b>v4.6.7</b> current release</span>
+          <a class="small-btn" href="https://github.com/noname404-code3/LiLaX_VPN/releases/download/lilax-final/LILAX_v4.6.7_Setup.exe" rel="noopener" target="_blank">Download <span>↓</span></a>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════════════════════════════════
-       IP CHECK
-       ══════════════════════════════════════════════════════════════════════ -->
+  <!-- IP CHECK -->
   <section class="page" id="page-ip-check">
     <div class="tool-head">
       <span class="tag">Network Identity</span>
       <h2>IP &amp; Privacy check</h2>
     </div>
-    <p class="tool-sub">See the public network information and browser signals
-       visible to websites. Country flag is best-effort via Wikimedia Commons,
-       with an emoji fallback. Network metadata is supplied by IPWho.is.</p>
+    <p class="tool-sub">See the public network information and browser signals visible to websites.</p>
 
     <div class="panel">
-      <h3>Public network</h3>
-      <div class="stat-grid">
-        <div class="stat"><div class="k">Public IP address</div><div class="v" id="ipAddr">Loading…</div></div>
-        <div class="stat"><div class="k">Detected country</div><div class="v" id="ipCountry">Detecting…</div></div>
-        <div class="stat"><div class="k">Internet provider</div><div class="v" id="ipISP">—</div></div>
-        <div class="stat"><div class="k">Organization</div><div class="v" id="ipOrg">—</div></div>
-        <div class="stat"><div class="k">ASN</div><div class="v" id="ipASN">—</div></div>
-        <div class="stat"><div class="k">IP version</div><div class="v" id="ipVersion">—</div></div>
-        <div class="stat"><div class="k">Public IPv4</div><div class="v" id="ipv4">—</div></div>
-        <div class="stat"><div class="k">Public IPv6</div><div class="v" id="ipv6">—</div></div>
-        <div class="stat"><div class="k">Time zone</div><div class="v" id="ipTZ">—</div></div>
-        <div class="stat"><div class="k">Host / domain</div><div class="v" id="ipHost">—</div></div>
-        <div class="stat"><div class="k">Postal / coordinates</div><div class="v" id="ipPostal">—</div></div>
+      <div class="panel-heading">
+        <div>
+          <span class="kicker">NETWORK IDENTITY</span>
+          <h3>Public IP &amp; connection</h3>
+          <p>Live data from IPWho.is. Location is approximate.</p>
+        </div>
+        <button class="outline-btn" id="refreshIp" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"></path><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"></path></svg>
+          Refresh data
+        </button>
       </div>
-    </div>
-
-    <div class="panel">
-      <h3>Browser privacy signals</h3>
-      <div class="stat-grid">
-        <div class="stat"><div class="k">WebRTC exposure</div><div class="v" id="brWebRTC">Checking…</div></div>
-        <div class="stat"><div class="k">Time zone &amp; locale</div><div class="v" id="brTZ">—</div></div>
-        <div class="stat"><div class="k">Fingerprint detail</div><div class="v" id="brFP">—</div></div>
-        <div class="stat"><div class="k">Browser / platform</div><div class="v" id="brPlatform">—</div></div>
-        <div class="stat"><div class="k">Language</div><div class="v" id="brLang">—</div></div>
-        <div class="stat"><div class="k">Screen</div><div class="v" id="brScreen">—</div></div>
-        <div class="stat"><div class="k">CPU threads</div><div class="v" id="brCPU">—</div></div>
-        <div class="stat"><div class="k">Cookies</div><div class="v" id="brCookies">—</div></div>
+      <div class="ip-summary">
+        <div class="ip-address-block">
+          <span class="mini-label">YOUR PUBLIC IP ADDRESS</span>
+          <div class="ip-address-line">
+            <strong id="publicIp">Loading…</strong>
+            <button class="copy-btn" id="copyIp" type="button" aria-label="Copy public IP" title="Copy IP">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+            </button>
+          </div>
+          <div class="ip-location" id="ipLocation">Fetching network location…</div>
+        </div>
+        <div class="ip-country" id="ipCountry">
+          <span class="ip-flag-fallback" id="ipFlagFallback">🌐</span>
+          <img id="ipFlag" class="ip-flag" src="" alt="" width="128" height="128" hidden>
+          <span class="ip-country-copy">
+            <strong id="ipCountryName">Detecting country…</strong>
+            <small>DETECTED IP COUNTRY</small>
+          </span>
+        </div>
       </div>
-      <p style="margin-top:1rem;font:9px 'DM Mono',monospace;color:var(--muted-2);line-height:1.7">
-        This is not a complete VPN, DNS-leak, proxy-port, or blacklist audit.
-        Those need dedicated server-side tests.
-      </p>
+      <div class="data-grid">
+        <div class="data-cell"><span>INTERNET PROVIDER</span><b id="ipIsp">—</b></div>
+        <div class="data-cell"><span>ORGANIZATION</span><b id="ipOrg">—</b></div>
+        <div class="data-cell"><span>ASN</span><b id="ipAsn">—</b></div>
+        <div class="data-cell"><span>IP VERSION</span><b id="ipVersion">—</b></div>
+        <div class="data-cell"><span>PUBLIC IPv4</span><b id="ipV4">—</b></div>
+        <div class="data-cell"><span>PUBLIC IPv6</span><b id="ipV6">—</b></div>
+        <div class="data-cell"><span>TIME ZONE</span><b id="ipTimezone">—</b></div>
+        <div class="data-cell"><span>HOST / DOMAIN</span><b id="ipDomain">—</b></div>
+        <div class="data-cell"><span>POSTAL / COORDINATES</span><b id="ipPostal">—</b></div>
+      </div>
+      <div class="ip-lookup">
+        <div><b>Look up another IP</b><small>Check public IPv4 or IPv6 details from the same lookup provider.</small></div>
+        <div class="ip-lookup-controls">
+          <input id="ipLookupInput" type="text" inputmode="url" autocomplete="off" placeholder="Enter an IPv4 or IPv6 address">
+          <button id="ipLookupButton" type="button">Lookup ↗</button>
+        </div>
+        <div class="lookup-result" id="ipLookupResult" hidden></div>
+      </div>
+      <div class="privacy-checks">
+        <div class="subheading">
+          <div><b>Browser privacy signals</b><small>Checks that can run safely on this page</small></div>
+          <span class="status-pill" id="browserCheckStatus">CHECKING</span>
+        </div>
+        <div class="check-row"><span><i class="check-dot"></i> WebRTC address exposure</span><b id="webrtcStatus">Checking…</b></div>
+        <div class="check-row"><span><i class="check-dot"></i> Time zone &amp; locale</span><b id="localeStatus">—</b></div>
+        <div class="check-row"><span><i class="check-dot"></i> Browser fingerprint details</span><b id="fingerprintStatus">Available</b></div>
+        <div class="fingerprint-grid">
+          <div><span>BROWSER / PLATFORM</span><b id="fpBrowser">—</b></div>
+          <div><span>LANGUAGE</span><b id="fpLanguage">—</b></div>
+          <div><span>SCREEN</span><b id="fpScreen">—</b></div>
+          <div><span>TIME ZONE</span><b id="fpTimezone">—</b></div>
+          <div><span>CPU THREADS</span><b id="fpCores">—</b></div>
+          <div><span>COOKIES</span><b id="fpCookies">—</b></div>
+        </div>
+        <div class="privacy-footnote">This is not a complete VPN, DNS-leak, proxy-port, or blacklist audit. Those checks need dedicated server-side tests.</div>
+        <div class="external-checks">
+          <a href="https://whoer.net/" rel="noopener" target="_blank">Advanced IP checks at Whoer ↗</a>
+          <a href="https://www.dnsleaktest.com/" rel="noopener" target="_blank">Run a DNS leak test ↗</a>
+          <a href="https://whoer.net/port-scanner" rel="noopener" target="_blank">Port scanner ↗</a>
+        </div>
+      </div>
+      <div class="api-note" id="ipApiNote">Network details are supplied by IPWho.is. The free endpoint has a shared daily limit and does not include VPN/proxy/Tor reputation data.</div>
     </div>
-
-    <button class="btn" id="ipRefresh">Refresh data</button>
   </section>
 
-  <!-- ══════════════════════════════════════════════════════════════════════
-       SPEED TEST
-       ══════════════════════════════════════════════════════════════════════ -->
+  <!-- SPEED TEST -->
   <section class="page" id="page-speed-test">
     <div class="tool-head">
       <span class="tag">Connection Performance</span>
       <h2>Internet speed test</h2>
     </div>
-    <p class="tool-sub">Measure latency, jitter, download and upload with a
-       timeout-protected live meter powered by Cloudflare's test endpoints.
-       Each run transfers about 12 MiB down and 5 MiB up.</p>
+    <p class="tool-sub">Measure latency, jitter, download and upload with a timeout-protected live meter powered by Cloudflare's test endpoints. Each run transfers about 12 MiB down and 5 MiB up.</p>
 
-    <div class="speed-row">
-      <div class="speed-cell"><div class="label">Ping</div><div class="value" id="stPing">—</div><div class="unit">ms · idle latency</div></div>
-      <div class="speed-cell"><div class="label">Jitter</div><div class="value" id="stJitter">—</div><div class="unit">ms · variation</div></div>
-      <div class="speed-cell"><div class="label">Download</div><div class="value" id="stDown">—</div><div class="unit">Mbps · downlink</div></div>
-      <div class="speed-cell"><div class="label">Upload</div><div class="value" id="stUp">—</div><div class="unit">Mbps · uplink</div></div>
+    <div class="panel">
+      <div class="speed-stage">
+        <div class="speed-dial" role="img" aria-label="Live internet speed meter">
+          <svg class="speed-gauge" viewBox="0 0 300 230" aria-hidden="true">
+            <defs>
+              <linearGradient id="gaugeGradient" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stop-color="#9b82e8"></stop>
+                <stop offset="52%" stop-color="#8060d8"></stop>
+                <stop offset="100%" stop-color="#c5a8ff"></stop>
+              </linearGradient>
+            </defs>
+            <circle class="gauge-track" cx="150" cy="150" r="105"></circle>
+            <circle class="gauge-arc" id="speedGaugeArc" cx="150" cy="150" r="105"></circle>
+            <line class="gauge-needle" id="speedNeedle" x1="150" x2="150" y1="150" y2="59"></line>
+            <circle class="gauge-pivot" cx="150" cy="150" r="10"></circle>
+          </svg>
+          <div class="dial-readout"><span id="speedMainValue">—</span><small id="speedMainUnit">Mbps</small></div>
+          <span class="dial-caption" id="speedPhase">PRESS START TO TEST</span>
+        </div>
+        <div>
+          <button class="speed-start" id="startSpeedTest" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"></path></svg>
+            <span>Start test</span>
+          </button>
+          <div class="speed-progress"><span id="speedProgress"></span></div>
+          <p class="speed-status" id="speedStatus">Ready. Close other downloads for a more accurate result.</p>
+        </div>
+      </div>
+      <div class="speed-results">
+        <div class="speed-result">
+          <span class="result-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+          <small>PING</small><b id="pingResult">— <em>ms</em></b><span>Idle latency</span>
+        </div>
+        <div class="speed-result">
+          <span class="result-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l3 10 4-10 3 10 4-10"></path></svg></span>
+          <small>JITTER</small><b id="jitterResult">— <em>ms</em></b><span>Latency variation</span>
+        </div>
+        <div class="speed-result">
+          <span class="result-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 20h16"></path></svg></span>
+          <small>DOWNLOAD</small><b id="downloadResult">— <em>Mbps</em></b><span>Downlink throughput</span>
+        </div>
+        <div class="speed-result">
+          <span class="result-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8m-5 5 5-5 5 5M4 4h16"></path></svg></span>
+          <small>UPLOAD</small><b id="uploadResult">— <em>Mbps</em></b><span>Uplink throughput</span>
+        </div>
+      </div>
+      <div class="speed-note">
+        <b>About this test</b>
+        <span>Speed is measured between your browser and Cloudflare's nearest test infrastructure. Ping is browser HTTP round-trip time, not ICMP. Results depend on device load, Wi-Fi, routing, and test-server conditions.</span>
+      </div>
     </div>
-
-    <div class="meter-track">
-      <div class="meter-fill" id="stMeter"></div>
-    </div>
-
-    <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem">
-      <button class="btn btn-primary" id="stStart">Start test</button>
-    </div>
-    <p id="stStatus" style="margin-top:.9rem;font:9px 'DM Mono',monospace;color:var(--muted-2)">
-      Ready. Close other downloads for a more accurate result.
-    </p>
   </section>
 
-  <!-- ══════════════════════════════════════════════════════════════════════
-       WINDOWS & OFFICE
-       ══════════════════════════════════════════════════════════════════════ -->
+  <!-- WINDOWS & OFFICE -->
   <section class="page" id="page-windows">
     <div class="tool-head">
       <span class="tag">Upstream Download Center</span>
       <h2>Windows &amp; Office</h2>
     </div>
-    <p class="tool-sub">Browse current ISO and installer links sourced from the
-       Massgrave documentation repository. Links open directly at their
-       upstream sources; LILAX does not mirror files.</p>
+    <p class="tool-sub">Browse current ISO and installer links sourced from the Massgrave documentation repository. Links open directly at their upstream sources; LILAX does not mirror files.</p>
 
     <div class="panel">
-      <h3>Windows 11</h3>
-      <table class="dl-table">
-        <thead><tr><th>Edition</th><th>Language</th><th>Arch</th><th>Link</th></tr></thead>
-        <tbody id="win11Body">
-          <tr><td colspan="4">Loading Windows 11 link table…</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="panel">
-      <h3>Windows 10 (archived)</h3>
-      <table class="dl-table">
-        <thead><tr><th>Edition</th><th>Language</th><th>Arch</th><th>Link</th></tr></thead>
-        <tbody id="win10Body">
-          <tr><td colspan="4">Loading Windows 10 link table…</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="panel">
-      <h3>Microsoft 365 / Office C2R</h3>
-      <table class="dl-table">
-        <thead><tr><th>Product</th><th>Type</th><th>Link</th></tr></thead>
-        <tbody id="officeBody">
-          <tr><td colspan="3">Loading Office installer links…</td></tr>
-        </tbody>
-      </table>
-      <p style="margin-top:1rem;font:9px 'DM Mono',monospace;color:var(--muted-2)">
-        LILAX is an independent directory, not affiliated with Microsoft or Massgrave.
-      </p>
+      <div class="panel-heading">
+        <div>
+          <span class="kicker">UPSTREAM DOWNLOAD CENTER</span>
+          <h3>Windows &amp; Office</h3>
+          <p>Browse current ISO and installer links sourced from Massgrave.</p>
+        </div>
+        <button class="outline-btn" id="refreshDownloads" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"></path><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"></path></svg>
+          Sync now
+        </button>
+      </div>
+      <div class="feed-status">
+        <span class="feed-dot" id="feedDot"></span>
+        <span id="feedStatus">Connecting to upstream documentation…</span>
+        <small id="feedUpdated">—</small>
+      </div>
+      <div class="resource-tabs" role="tablist" aria-label="Download type">
+        <button class="resource-tab active" data-resource="win11" type="button" aria-pressed="true">Windows 11</button>
+        <button class="resource-tab" data-resource="win10" type="button" aria-pressed="false">Windows 10</button>
+        <button class="resource-tab" data-resource="office" type="button" aria-pressed="false">Microsoft Office</button>
+      </div>
+      <div class="resource-panel active" id="resource-win11">
+        <div class="resource-controls">
+          <label>EDITION
+            <select id="win11Edition">
+              <option value="consumer">Consumer (Home / Pro)</option>
+              <option value="business">Business (Pro / Enterprise)</option>
+              <option value="iot">IoT Enterprise</option>
+            </select>
+          </label>
+          <label>LANGUAGE
+            <select id="win11Language"><option value="English">English</option></select>
+          </label>
+          <label>ARCHITECTURE
+            <select id="win11Arch">
+              <option value="x64">x64</option>
+              <option value="x86">x86</option>
+              <option value="arm64">ARM64</option>
+            </select>
+          </label>
+        </div>
+        <div class="download-resource-card" id="win11ResourceCard">
+          <span class="resource-kicker">LATEST SOURCE ENTRY</span>
+          <h4>Loading Windows 11 links…</h4>
+          <p>Reading the latest Windows 11 link table from upstream.</p>
+        </div>
+        <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_11_links.md" rel="noopener" target="_blank">View full Windows 11 source page ↗</a>
+        <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_ltsc_links.md" rel="noopener" target="_blank">Windows / IoT LTSC resources ↗</a>
+      </div>
+      <div class="resource-panel" id="resource-win10" hidden>
+        <div class="resource-controls">
+          <label>EDITION
+            <select id="win10Edition">
+              <option value="consumer">Consumer (Home / Pro)</option>
+              <option value="business">Business (Pro / Enterprise)</option>
+              <option value="iot">IoT Enterprise</option>
+            </select>
+          </label>
+          <label>LANGUAGE
+            <select id="win10Language"><option value="English">English</option></select>
+          </label>
+          <label>ARCHITECTURE
+            <select id="win10Arch">
+              <option value="x64">x64</option>
+              <option value="x86">x86</option>
+            </select>
+          </label>
+        </div>
+        <div class="download-resource-card" id="win10ResourceCard">
+          <span class="resource-kicker">ARCHIVED RELEASE</span>
+          <h4>Loading Windows 10 links…</h4>
+          <p>Reading the latest Windows 10 link table from upstream.</p>
+        </div>
+        <div class="resource-warning">Windows 10 reached end of support on October 14, 2025. The upstream page marks the current ISO set as an archived release.</div>
+        <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/windows_10_links.md" rel="noopener" target="_blank">View full Windows 10 source page ↗</a>
+      </div>
+      <div class="resource-panel" id="resource-office" hidden>
+        <div class="office-intro">
+          <div class="office-badge">365</div>
+          <div>
+            <b>Microsoft 365 / Office C2R</b>
+            <p>Microsoft Click-to-Run installers. Online installers fetch the latest version; offline images may be several months behind.</p>
+          </div>
+        </div>
+        <div class="office-links" id="officeLinks"><span class="muted-copy">Loading current Office installer links…</span></div>
+        <div class="office-extra">
+          <a href="https://officecdn.microsoft.com/pr/wsus/setup.exe" rel="noopener" target="_blank">Office Deployment Tool ↗</a>
+          <a href="https://config.office.com/deploymentsettings" rel="noopener" target="_blank">Office customization tool ↗</a>
+        </div>
+        <a class="source-link" href="https://github.com/massgravel/massgrave.dev/blob/main/docs/office_c2r_links.md" rel="noopener" target="_blank">View full Office source page ↗</a>
+      </div>
+      <div class="mas-card">
+        <div>
+          <span class="resource-kicker">PROJECT DOCUMENTATION</span>
+          <h4>Microsoft Activation Scripts (MAS)</h4>
+          <p>Read the official open-source project documentation, release notes, and safety guidance. This panel links to the project; it does not execute scripts.</p>
+          <small id="masVersion">Checking latest project release…</small>
+        </div>
+        <a class="small-btn" href="https://massgrave.dev/" rel="noopener" target="_blank">Open MAS docs ↗</a>
+      </div>
+      <div class="downloads-disclaimer">LILAX is an independent directory, not affiliated with Microsoft or Massgrave. Download links are retrieved from upstream documentation at page load. Always verify the source, edition, language, architecture, and file integrity before installing.</div>
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════════════════════════════════
-       APPLE FIRMWARE
-       ══════════════════════════════════════════════════════════════════════ -->
+  <!-- APPLE -->
   <section class="page" id="page-apple">
     <div class="tool-head">
       <span class="tag">Live Apple Catalog</span>
       <h2>Apple firmware</h2>
     </div>
-    <p class="tool-sub">Find your exact Apple device, choose a firmware build,
-       check signing status and download the firmware directly from Apple's
-       CDN. Metadata from IPSW.info; bytes from Apple.</p>
+    <p class="tool-sub">Find your exact Apple device, choose a firmware build, check signing status and download the firmware directly from Apple's CDN.</p>
 
     <div class="panel">
-      <h3>Find firmware</h3>
-      <div class="field">
-        <input id="appleSearch" type="text" placeholder="Device name, model or identifier (min 2 chars)">
-        <button class="btn btn-primary" id="appleGo">Search</button>
+      <div class="firmware-source-badges">
+        <span>Live metadata · IPSW.info</span>
+        <span>IPSW.me reference</span>
+        <span>IPSW Beta reference</span>
+        <span>Apple CDN files</span>
       </div>
-      <div id="appleResults" style="margin-top:1.2rem">
-        <p style="color:var(--muted);font-size:.86rem">
-          Enter at least two characters to browse the catalog.
-        </p>
+      <div class="firmware-search-card">
+        <div class="firmware-search-title">
+          <div class="firmware-search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 8.2c-1.9-1.3-5.2-1-6.7 1.4-2 3.1.4 8.9 3.3 10.2 1.1.5 2.1-.2 3.4-.2s2.3.7 3.4.2c2.9-1.3 5.3-7.1 3.3-10.2C17.2 7.2 13.9 6.9 12 8.2Z"></path><path d="M12 7.7c-.2-2.1 1-3.8 3.2-4.7M12 7.7c-1.4-1.4-2.9-1.8-4.4-1.5"></path></svg>
+          </div>
+          <div><b>Find Apple firmware</b><small>Search by device name, model or identifier</small></div>
+        </div>
+        <div class="firmware-search-controls">
+          <label class="firmware-field">
+            <span>APPLE DEVICE FAMILY</span>
+            <select id="appleFamily">
+              <option value="">All device families</option>
+              <option value="iPhone">iPhone · iOS</option>
+              <option value="iPad">iPad · iPadOS</option>
+              <option value="Mac">Mac · macOS</option>
+              <option value="Watch">Apple Watch · watchOS</option>
+              <option value="AppleTV">Apple TV · tvOS</option>
+              <option value="AudioAccessory">HomePod</option>
+              <option value="iPod">iPod touch · iOS</option>
+              <option value="RealityDevice">Apple Vision · visionOS</option>
+            </select>
+          </label>
+          <label class="firmware-field firmware-query-field">
+            <span>DEVICE NAME / MODEL</span>
+            <input id="appleDeviceQuery" type="search" autocomplete="off" placeholder="e.g. iPhone 17 Pro or iPhone18,1">
+          </label>
+          <button class="firmware-search-button" id="appleSearchButton" type="button">
+            Find device <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          </button>
+        </div>
+        <div class="firmware-inline-status" id="appleFirmwareStatus" role="status" aria-live="polite">Enter at least two characters, or choose a device family to browse its devices.</div>
+        <div class="firmware-device-results" id="appleDeviceResults" aria-live="polite"></div>
+      </div>
+      <div class="firmware-selected-device" id="appleSelectedDevice" hidden>
+        <div class="selected-device-heading">
+          <div>
+            <span class="resource-kicker">SELECTED DEVICE</span>
+            <h4 id="appleSelectedName">—</h4>
+            <p id="appleSelectedMeta">—</p>
+          </div>
+          <button class="outline-btn" id="appleClearSelection" type="button">Change device</button>
+        </div>
+        <div class="firmware-filter-row">
+          <label class="firmware-check"><input type="checkbox" id="appleSignedOnly" checked><span>Show signed firmware only</span></label>
+          <span class="firmware-filter-hint">Unsigned builds may no longer restore on the device.</span>
+        </div>
+        <div class="firmware-list-heading"><b>Full firmware (IPSW)</b><span id="appleIpswCount">—</span></div>
+        <div class="firmware-download-list" id="appleIpswList"></div>
+        <div class="firmware-list-heading ota-list-heading"><b>OTA update packages</b><span id="appleOtaCount">—</span></div>
+        <div class="firmware-download-list" id="appleOtaList"></div>
+      </div>
+      <div class="firmware-safety-note">
+        <b>Download information</b>
+        <span>Downloads are direct links to the original Apple CDN file servers. LILAX does not mirror, repackage, or store IPSW files. A signed build is generally required for a normal restore; always verify your exact model and back up your data first.</span>
+      </div>
+      <div class="firmware-source-row">
+        <span>Live metadata sources</span>
+        <span class="firmware-source-actions">
+          <a href="https://ipsw.me/" rel="noopener noreferrer" target="_blank">IPSW.me ↗</a>
+          <a href="https://ipswbeta.dev/" rel="noopener noreferrer" target="_blank">IPSW Beta ↗</a>
+          <a href="https://ipsw.info/api/docs" rel="noopener noreferrer" target="_blank">API details ↗</a>
+        </span>
       </div>
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════════════════════════════════
-       UNKNOWN FINDER (phone)
-       ══════════════════════════════════════════════════════════════════════ -->
+  <!-- UNKNOWN FINDER -->
   <section class="page" id="page-phone">
     <div class="tool-head">
       <span class="tag">Number Analysis</span>
       <h2>Unknown Finder</h2>
     </div>
-    <p class="tool-sub">International number validation and formatting using
-       libphonenumber-js. Runs entirely in the browser. It does not identify
-       subscribers or scrape Truecaller.</p>
+    <p class="tool-sub">Analyze one phone number locally using international numbering-plan metadata. Caller identity and spam reputation are not inferred or retrieved by this static tool.</p>
 
     <div class="panel">
-      <h3>Number</h3>
-      <div class="field">
-        <input id="phoneInput" type="tel" placeholder="+1 555 123 4567">
-        <button class="btn btn-primary" id="phoneGo">Analyze number</button>
+      <div class="unknown-finder-card">
+        <div class="unknown-finder-symbol" aria-hidden="true">⌕</div>
+        <div class="unknown-finder-form">
+          <label for="unknownNumber">PHONE NUMBER</label>
+          <input id="unknownNumber" type="tel" inputmode="tel" name="unknownNumber" autocomplete="tel" maxlength="32" placeholder="+94 77 123 4567" aria-describedby="unknownHelp unknownStatus">
+          <div class="unknown-default-row">
+            <label for="unknownDefaultCountry">DEFAULT COUNTRY FOR NATIONAL NUMBERS</label>
+            <select id="unknownDefaultCountry" aria-label="Default country for numbers without a country code">
+              <option value="LK" selected>Sri Lanka (+94)</option>
+              <option value="US">United States (+1)</option>
+              <option value="GB">United Kingdom (+44)</option>
+              <option value="CA">Canada (+1)</option>
+              <option value="AU">Australia (+61)</option>
+              <option value="IN">India (+91)</option>
+              <option value="PK">Pakistan (+92)</option>
+              <option value="BD">Bangladesh (+880)</option>
+            </select>
+          </div>
+          <small class="unknown-help" id="unknownHelp">Use +country code for international numbers. If you enter a national number without +, the selected default country is used. Your number is processed in this browser.</small>
+          <div class="unknown-actions">
+            <button class="unknown-action-primary" id="validateUnknown" type="button">Analyze number</button>
+            <button class="unknown-action-secondary" id="copyUnknown" type="button" disabled>Copy E.164</button>
+            <button class="unknown-action-secondary" id="remoteLookup" type="button" disabled>Online lookup unavailable</button>
+            <a class="unknown-action-link is-disabled" id="openTruecaller" href="https://www.truecaller.com/reverse-phone-number-lookup" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Open Truecaller ↗</a>
+          </div>
+          <p class="unknown-status" id="unknownStatus" role="status" aria-live="polite">Enter one phone number and select Analyze number. No caller identity is guessed or invented.</p>
+        </div>
       </div>
-    </div>
-
-    <div class="panel">
-      <h3>Numbering-plan result</h3>
-      <div class="stat-grid">
-        <div class="stat"><div class="k">International format</div><div class="v" id="phIntl">—</div></div>
-        <div class="stat"><div class="k">National format</div><div class="v" id="phNatl">—</div></div>
-        <div class="stat"><div class="k">Country</div><div class="v" id="phCountry">—</div></div>
-        <div class="stat"><div class="k">Line type</div><div class="v" id="phType">—</div></div>
-        <div class="stat"><div class="k">Valid pattern</div><div class="v" id="phValid">—</div></div>
+      <section class="unknown-analysis" id="unknownAnalysis" aria-live="polite" hidden>
+        <div class="unknown-analysis-head">
+          <div><span class="resource-kicker">NUMBERING-PLAN RESULT</span><h4 id="unknownAnalysisTitle">Number details</h4></div>
+          <span class="unknown-validity" id="unknownValidity">—</span>
+        </div>
+        <div class="unknown-country-banner">
+          <span class="unknown-country-flag" id="unknownCountryFlag" aria-hidden="true">🌍</span>
+          <div><small>COUNTRY / REGION</small><strong id="unknownCountryName">—</strong></div>
+          <div class="unknown-country-code"><small>CALLING CODE</small><strong id="unknownCallingCode">—</strong></div>
+        </div>
+        <div class="unknown-detail-grid">
+          <div class="unknown-detail"><small>INTERNATIONAL FORMAT</small><b id="unknownInternational">—</b></div>
+          <div class="unknown-detail"><small>NATIONAL FORMAT</small><b id="unknownNational">—</b></div>
+          <div class="unknown-detail"><small>LINE TYPE (NUMBER PLAN)</small><b id="unknownLineType">—</b></div>
+          <div class="unknown-detail"><small>ONLINE VALIDATION</small><b id="unknownRemoteResult">Not connected</b></div>
+        </div>
+        <p class="unknown-result-footnote" id="unknownResultFootnote">Number-plan metadata can identify a valid numbering pattern. It cannot prove that a SIM is active, identify its current owner, or establish spam status.</p>
+      </section>
+      <div class="unknown-result-grid">
+        <div class="unknown-info-card">
+          <span class="unknown-info-icon"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8-8 10-4.6-2-8-5-8-10V6l8-3Z"></path><path d="m8.5 12 2.2 2.2 4.8-4.8"></path></svg></span>
+          <b>Real numbering-plan analysis</b>
+          <p>Uses libphonenumber metadata derived from Google's phone-number rules to parse, format, and validate global numbering plans.</p>
+        </div>
+        <div class="unknown-info-card">
+          <span class="unknown-info-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M8 9h8m-3-3 3 3-3 3M16 15H8m3-3-3 3 3 3"></path></svg></span>
+          <b>Local-only number analysis</b>
+          <p>This static website checks number formatting and numbering-plan metadata in your browser. It does not send phone numbers to a remote lookup service.</p>
+        </div>
+        <div class="unknown-info-card">
+          <span class="unknown-info-icon"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"></path></svg></span>
+          <b>Identity is not inferred</b>
+          <p>LILAX does not scrape Truecaller or expose account credentials. Use the official Truecaller handoff for any caller-name information it makes available.</p>
+        </div>
       </div>
-      <p style="margin-top:1rem;font:9px 'DM Mono',monospace;color:var(--muted-2)">
-        Number-format validity does not prove a subscriber identity or active number.
-      </p>
+      <div class="unknown-safety-note">
+        <b>Accuracy and privacy</b>
+        <span>A valid number format does not prove a number is currently assigned or active. Mobile-number portability can also make prefix-based carrier guesses inaccurate. This static-only version processes number formatting locally.</span>
+      </div>
+      <div class="unknown-source-row">
+        <span>Local number metadata · libphonenumber-js</span>
+        <span class="unknown-source-actions"><a href="https://www.truecaller.com/reverse-phone-number-lookup" rel="noopener noreferrer" target="_blank">Truecaller official lookup ↗</a></span>
+      </div>
     </div>
   </section>
 
-  <!-- ══════════════════════════════════════════════════════════════════════
-       ABOUT
-       ══════════════════════════════════════════════════════════════════════ -->
+  <!-- DOWNLOADS -->
+  <section class="page" id="page-downloads">
+    <div class="section-index">03 <span>—</span> LILAX DOWNLOADS</div>
+    <div class="download-panel">
+      <div class="download-copy">
+        <span class="kicker">LATEST LILAX RELEASE</span>
+        <h2>LILAX VPN <em>4.6.7</em></h2>
+        <p>Get the current Windows installer and jump into the LILAX experience.</p>
+        <div class="release-tags"><span>WINDOWS 10 / 11</span><span>STABLE</span><span>64-BIT</span></div>
+      </div>
+      <div class="download-action">
+        <div class="download-big">v4.6.7 <small>STABLE</small></div>
+        <a class="btn btn-primary big" href="https://github.com/noname404-code3/LiLaX_VPN/releases/download/lilax-final/LILAX_v4.6.7_Setup.exe" rel="noopener" target="_blank">Download for Windows <span>↓</span></a>
+        <small class="release-note">Official LILAX GitHub release · LILAX_v4.6.7_Setup.exe</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
   <section class="page" id="page-about">
-    <div class="tool-head">
-      <span class="tag">Project Notes</span>
-      <h2>About LILAX Labs</h2>
+    <div class="section-index">04 <span>—</span> ABOUT LILAX</div>
+    <div class="about-mark"><img src="assets/lilax-mark.svg" alt="LILAX"></div>
+    <div class="about-copy">
+      <span class="kicker">WHY LILAX</span>
+      <h2>Less noise.<br><em>More capability.</em></h2>
+      <p>LILAX Labs is a small software workspace for tools that solve real problems. We focus on clarity, performance, and an experience that feels intentional on every screen.</p>
     </div>
-    <p class="tool-sub">A static GitHub Pages workspace with a dark cinematic
-       interface, winter aurora background, persistent snowfall, Ottawa weather,
-       and five browser-based instruments.</p>
-
-    <div class="panel">
-      <h3>Privacy &amp; data flow</h3>
-      <p style="color:var(--muted);font-size:.9rem;line-height:1.7;max-width:70ch">
-        LILAX has no custom backend and does not store visitor files. The
-        browser requests IP metadata from IPWho.is, speed-test data from
-        Cloudflare's public endpoints, weather from Open-Meteo, resource
-        documentation from GitHub, flag data from Wikimedia Commons, and Apple
-        firmware metadata from IPSW.info. Phone-number formatting runs locally.
-      </p>
-    </div>
-
-    <div class="panel">
-      <h3>Limitations</h3>
-      <p style="color:var(--muted);font-size:.9rem;line-height:1.7;max-width:70ch">
-        A static browser page cannot reliably perform definitive DNS resolver
-        leak, proxy-port scanning, IP blacklist, data-center reputation, or
-        network-header checks. LIVE SYSTEMS ping is an HTTP HEAD round-trip to
-        the page origin, not ICMP.
-      </p>
+    <div class="principles">
+      <div><b>01</b><span>Useful by design</span></div>
+      <div><b>02</b><span>Performance first</span></div>
+      <div><b>03</b><span>Transparent sources</span></div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  LILAX LABS · A SIGNAL THAT NEVER SLEEPS · BUILT IN THE DISTRICT
+  <div class="footer-main">
+    <a href="#/home" class="brand" aria-label="LILAX Labs">
+      <span class="brand-mark"><img src="assets/lilax-mark.svg" alt=""></span>
+      <span><strong>LILAX</strong><small>回路 / LABS</small></span>
+    </a>
+    <p class="footer-credit">DEV BY OSAxERROR.</p>
+    <a href="https://github.com/noname404-code3/LILAX-Labs" rel="noopener" target="_blank" class="github">GITHUB ↗</a>
+  </div>
+  <div class="footer-matrix-wrap">
+    <div class="footer-matrix" aria-hidden="true">
+      <span class="matrix-letter">L</span>
+      <span class="matrix-letter">I</span>
+      <span class="matrix-letter">L</span>
+      <span class="matrix-letter">A</span>
+      <span class="matrix-letter">X</span>
+      <i class="matrix-scanner"></i>
+    </div>
+    <small class="footer-matrix-caption">LILAX LABS / SYSTEM ONLINE</small>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 LILAX LABS / DISTRICT 01</span>
+    <span class="cache-status"><i></i> CACHE <b id="cacheStatus">PREPARING</b></span>
+    <span>BUILT FOR THE WEB</span>
+  </div>
 </footer>
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
-   LILAX V20 — SPA router, snowfall, loader, live systems, tools
+   LILAX V21 — router, snow, loader, tools
    ═══════════════════════════════════════════════════════════════════════════ */
 (() => {
   'use strict';
-
-  const $ = (sel, root = document) => root.querySelector(sel);
-  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-
-  /* ── Loader ───────────────────────────────────────────────────────────── */
-  const loader = $('#siteLoader');
-  const progressText = $('#loaderProgress');
-  const progressBar = $('#loaderProgressBar');
-  if (loader) {
-    progressText.textContent = '100%';
-    progressBar.style.transform = 'scaleX(1)';
-    const loaded = document.readyState === 'complete'
-      ? Promise.resolve()
-      : new Promise(r => window.addEventListener('load', r, { once: true }));
-    const safety = new Promise(r => setTimeout(r, 350));
-    Promise.race([loaded, safety]).then(() => {
-      document.body.classList.add('site-ready');
-      loader.classList.add('is-done');
-      loader.setAttribute('aria-hidden', 'true');
-      setTimeout(() => loader.remove(), 260);
-    });
-  }
-
-  /* ── Snowfall engine ──────────────────────────────────────────────────── */
-  const snowCanvas = $('#snow-canvas');
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (snowCanvas && !reduceMotion) {
-    const ctx = snowCanvas.getContext('2d');
+
+  /* Loader */
+  (function initLoader() {
+    const loader = $('#siteLoader');
+    if (!loader) return;
+    const progress = $('#loaderProgress');
+    const bar = $('#loaderProgressBar');
+    let pct = 0;
+    const timer = setInterval(() => {
+      pct = Math.min(100, pct + 8 + Math.random() * 14);
+      progress.textContent = Math.floor(pct) + '%';
+      bar.style.transform = `scaleX(${pct / 100})`;
+      if (pct >= 100) clearInterval(timer);
+    }, 90);
+    const done = () => {
+      clearInterval(timer);
+      progress.textContent = '100%';
+      bar.style.transform = 'scaleX(1)';
+      setTimeout(() => {
+        loader.classList.add('is-done');
+        loader.setAttribute('aria-hidden', 'true');
+        setTimeout(() => loader.remove(), 800);
+      }, 250);
+    };
+    if (document.readyState === 'complete') done();
+    else addEventListener('load', done, { once: true });
+    setTimeout(done, 2400);
+  })();
+
+  /* Snow */
+  (function initSnow() {
+    const canvas = $('#snow-canvas');
+    if (!canvas || reduceMotion) { if (canvas) canvas.style.display = 'none'; return; }
+    const ctx = canvas.getContext('2d');
     let W, H, DPR;
     const flakes = [];
-    const FLAKE_COUNT = 90;
-
+    const COUNT = 90;
     const resize = () => {
       DPR = Math.min(devicePixelRatio || 1, 2);
       W = innerWidth; H = innerHeight;
-      snowCanvas.width = Math.floor(W * DPR);
-      snowCanvas.height = Math.floor(H * DPR);
-      snowCanvas.style.width = W + 'px';
-      snowCanvas.style.height = H + 'px';
+      canvas.width = Math.floor(W * DPR);
+      canvas.height = Math.floor(H * DPR);
+      canvas.style.width = W + 'px';
+      canvas.style.height = H + 'px';
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      seed();
+      flakes.length = 0;
+      for (let i = 0; i < COUNT; i++) flakes.push(spawn(false));
     };
-
-    const makeFlake = (reset) => ({
+    const spawn = (reset) => ({
       x: Math.random() * W,
       y: reset ? -10 - Math.random() * H : Math.random() * H,
       r: 0.8 + Math.random() * 2.6,
@@ -1058,19 +1329,13 @@ footer {
       phase: Math.random() * Math.PI * 2,
       sway: 0.25 + Math.random() * 0.65,
     });
-
-    const seed = () => {
-      flakes.length = 0;
-      for (let i = 0; i < FLAKE_COUNT; i++) flakes.push(makeFlake(false));
-    };
-
     const frame = () => {
       ctx.clearRect(0, 0, W, H);
       for (const f of flakes) {
         f.phase += 0.01 * f.sway;
         f.x += f.vx + Math.sin(f.phase) * 0.45;
         f.y += f.vy;
-        if (f.y - f.r > H + 10) Object.assign(f, makeFlake(true));
+        if (f.y - f.r > H + 10) Object.assign(f, spawn(true));
         if (f.x < -20) f.x = W + 20;
         if (f.x > W + 20) f.x = -20;
         ctx.beginPath();
@@ -1080,15 +1345,12 @@ footer {
       }
       requestAnimationFrame(frame);
     };
-
     addEventListener('resize', resize, { passive: true });
     resize();
     requestAnimationFrame(frame);
-  } else if (snowCanvas) {
-    snowCanvas.style.display = 'none';
-  }
+  })();
 
-  /* ── Router ───────────────────────────────────────────────────────────── */
+  /* Router */
   const routes = {
     '/home': 'page-home',
     '/products': 'page-products',
@@ -1097,465 +1359,709 @@ footer {
     '/windows': 'page-windows',
     '/apple': 'page-apple',
     '/phone': 'page-phone',
+    '/downloads': 'page-downloads',
     '/about': 'page-about',
   };
-  const DEFAULT_ROUTE = '/home';
-  const navLinks = $('#navLinks');
-  let currentPage = null;
+  const DEFAULT = '/home';
+  const nav = $('#navLinks');
+  let current = null;
   let routing = false;
 
-  const targetFor = (hash) => {
-    const path = (hash || '').replace(/^#/, '') || DEFAULT_ROUTE;
-    if (routes[path]) return { path, id: routes[path] };
-    return { path: DEFAULT_ROUTE, id: routes[DEFAULT_ROUTE] };
+  const target = (hash) => {
+    const path = (hash || '').replace(/^#/, '') || DEFAULT;
+    return routes[path] ? { path, id: routes[path] } : { path: DEFAULT, id: routes[DEFAULT] };
   };
-
   const setActive = (path) => {
-    $$('a', navLinks).forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + path);
-    });
+    $$('a', nav).forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + path));
   };
-
-  const showPage = (id, path) => {
+  const show = (id, path) => {
     const next = document.getElementById(id);
-    if (!next || next === currentPage) { setActive(path); return; }
+    if (!next) return;
+    if (next === current) { setActive(path); return; }
     if (routing) return;
     routing = true;
-
     const finish = () => {
       $$('.page').forEach(p => p.classList.remove('active', 'leaving'));
       next.classList.add('active');
       next.style.animation = 'none';
       void next.offsetHeight;
       next.style.animation = '';
-      currentPage = next;
+      current = next;
       setActive(path);
       scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
       routing = false;
     };
-
-    if (currentPage) {
-      currentPage.classList.add('leaving');
-      currentPage.addEventListener('animationend', function onOut(e) {
+    if (current) {
+      current.classList.add('leaving');
+      current.addEventListener('animationend', function onOut(e) {
         if (e.animationName !== 'pageOut') return;
-        currentPage.removeEventListener('animationend', onOut);
+        current.removeEventListener('animationend', onOut);
         finish();
       });
     } else {
       finish();
     }
   };
-
-  const handleRoute = () => {
-    const { path, id } = targetFor(location.hash);
-    showPage(id, path);
+  const handle = () => {
+    const { path, id } = target(location.hash);
+    show(id, path);
   };
+  addEventListener('hashchange', handle);
+  if (!location.hash) history.replaceState(null, '', '#' + DEFAULT);
+  handle();
 
-  addEventListener('hashchange', handleRoute);
-  if (!location.hash) history.replaceState(null, '', '#' + DEFAULT_ROUTE);
-  handleRoute();
-
-  /* ── Card spotlight ───────────────────────────────────────────────────── */
-  $$('.tool-card').forEach(card => {
-    card.addEventListener('pointermove', e => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
-      card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
-    });
+  /* Card spotlight */
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest?.('.tool-card, .software-card, .directory-card');
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
   });
 
-  /* ── Ottawa clock ─────────────────────────────────────────────────────── */
-  const clockEl = $('#districtClock');
-  const tickClock = () => {
-    if (!clockEl) return;
-    const parts = new Intl.DateTimeFormat('en-CA', {
-      timeZone: 'America/Toronto',
-      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true,
-    }).formatToParts(new Date());
-    const part = t => parts.find(p => p.type === t)?.value || '00';
-    clockEl.textContent = `${part('hour')}:${part('minute')}:${part('second')} ${part('dayPeriod')}`;
-  };
-  tickClock();
-  setInterval(tickClock, 1000);
+  /* Santa flyby */
+  (function initSanta() {
+    const santa = $('#santaFlyby');
+    if (!santa || reduceMotion) return;
+    const fire = () => {
+      santa.classList.remove('go');
+      void santa.offsetWidth;
+      santa.classList.add('go');
+    };
+    setTimeout(fire, 6000);
+    setInterval(fire, 90000);
+  })();
 
-  /* ── Web ping ─────────────────────────────────────────────────────────── */
-  const pingEl = $('#districtPing');
-  const updatePing = async () => {
-    if (!pingEl) return;
-    const started = performance.now();
-    try {
-      const url = new URL(location.pathname || '/', location.origin);
-      url.searchParams.set('lilax-ping', String(Date.now()));
-      const res = await fetch(url.href, { method: 'HEAD', cache: 'no-store', credentials: 'same-origin' });
-      if (!res.ok) throw new Error(String(res.status));
-      const ms = Math.max(0, Math.round(performance.now() - started));
-      pingEl.textContent = `WEB PING / ${ms} ms`;
-      pingEl.dataset.level = ms <= 100 ? 'good' : ms <= 250 ? 'warn' : 'bad';
-    } catch {
-      pingEl.textContent = 'WEB PING / N/A';
-      pingEl.dataset.level = 'unknown';
-    }
-  };
-  updatePing();
-  setInterval(updatePing, 30000);
+  /* District clock */
+  (function initClock() {
+    const tick = () => {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Toronto',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
+      }).formatToParts(new Date());
+      const p = (t) => parts.find(x => x.type === t)?.value || '00';
+      const text = `${p('hour')}:${p('minute')}:${p('second')}`;
+      setText('districtClockLarge', text);
+      setText('districtClock', text);
+    };
+    tick();
+    setInterval(tick, 1000);
+  })();
 
-  /* ── Ottawa weather ───────────────────────────────────────────────────── */
+  /* Web ping */
+  (function initPing() {
+    const update = async () => {
+      const el = $('#districtPing');
+      if (!el) return;
+      const start = performance.now();
+      try {
+        const url = new URL(location.pathname || '/', location.origin);
+        url.searchParams.set('lilax-ping', Date.now());
+        const res = await fetch(url.href, { method: 'HEAD', cache: 'no-store' });
+        if (!res.ok) throw new Error(String(res.status));
+        const ms = Math.max(0, Math.round(performance.now() - start));
+        el.textContent = `WEB PING / ${ms} ms`;
+        el.style.color = ms <= 120 ? 'var(--green)' : ms <= 280 ? 'var(--warm)' : 'var(--danger)';
+      } catch {
+        el.textContent = 'WEB PING / N/A';
+      }
+    };
+    update();
+    setInterval(update, 30000);
+  })();
+
+  /* Weather */
   const WEATHER_URL = 'https://api.open-meteo.com/v1/forecast'
     + '?latitude=45.4204&longitude=-75.6924'
-    + '&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m'
-    + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max,wind_speed_10m_max,sunrise,sunset'
-    + '&timezone=America%2FToronto&forecast_days=1';
+    + '&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility,dew_point_2m'
+    + '&hourly=temperature_2m,weather_code,precipitation_probability'
+    + '&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max,sunrise,sunset'
+    + '&timezone=America%2FToronto&forecast_days=7&wind_speed_unit=kmh';
 
-  const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const WEATHER_LABELS = {
+    0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast',
+    45: 'Fog', 48: 'Rime fog', 51: 'Light drizzle', 53: 'Drizzle', 55: 'Dense drizzle',
+    61: 'Light rain', 63: 'Rain', 65: 'Heavy rain', 66: 'Freezing rain', 67: 'Freezing rain',
+    71: 'Light snow', 73: 'Snow', 75: 'Heavy snow', 77: 'Snow grains',
+    80: 'Rain showers', 81: 'Heavy showers', 82: 'Violent showers',
+    85: 'Snow showers', 86: 'Heavy snow showers',
+    95: 'Thunderstorm', 96: 'Storm w/ hail', 99: 'Storm w/ heavy hail',
+  };
+  const windDir = (deg) => {
+    const dirs = ['N','NE','E','SE','S','SW','W','NW'];
+    return dirs[Math.round((deg % 360) / 45) % 8];
+  };
 
   const loadWeather = async () => {
+    setText('weatherStatus', 'FETCHING LIVE DATA');
     try {
       const res = await fetch(WEATHER_URL, { cache: 'no-store' });
-      if (!res.ok) throw new Error(String(res.status));
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const d = await res.json();
       const c = d.current || {};
       const daily = d.daily || {};
-      const hour = new Date().toLocaleString('en-CA', { timeZone: 'America/Toronto', hour: '2-digit', hour12: false });
-      const isDay = c.is_day === 1;
-      setText('weatherNow', `${Math.round(c.temperature_2m ?? 0)}°`);
-      setText('weatherSub', `Ottawa, Ontario · ${isDay ? 'day' : 'night'} · ${c.relative_humidity_2m ?? '—'}% RH`);
-      setText('wFeels', `${Math.round(c.apparent_temperature ?? 0)}°`);
-      setText('wHL', `${Math.round(daily.temperature_2m_max?.[0] ?? 0)}° / ${Math.round(daily.temperature_2m_min?.[0] ?? 0)}°`);
-      setText('wHum', `${c.relative_humidity_2m ?? '—'}%`);
-      setText('wWind', `${Math.round(c.wind_speed_10m ?? 0)} km/h`);
-      setText('wGust', `${Math.round(c.wind_gusts_10m ?? 0)} km/h`);
-      setText('wPrecip', `${(c.precipitation ?? 0).toFixed(1)} mm`);
-      setText('wVis', `${(c.visibility ?? 0) >= 1000 ? ((c.visibility ?? 0) / 1000).toFixed(0) + ' km' : (c.visibility ?? 0) + ' m'}`);
-      setText('wCloud', `${c.cloud_cover ?? '—'}%`);
-      setText('wPress', `${Math.round(c.pressure_msl ?? 0)} hPa`);
-      setText('wDew', `${Math.round(c.dew_point_2m ?? 0)}°`);
-      setText('wUV', `${(daily.uv_index_max?.[0] ?? 0).toFixed(1)}`);
-      setText('wRise', (daily.sunrise?.[0] || '—').slice(11, 16));
-      setText('wSet', (daily.sunset?.[0] || '—').slice(11, 16));
-    } catch {
-      setText('weatherNow', '—°');
-      setText('weatherSub', 'Ottawa · feed unavailable');
+      const hourly = d.hourly || {};
+      setText('weatherStatus', 'LIVE');
+      setText('weatherTemperature', `${Math.round(c.temperature_2m ?? 0)}°`);
+      setText('weatherCondition', WEATHER_LABELS[c.weather_code] || '—');
+      setText('weatherFeelsLike', `Feels like ${Math.round(c.apparent_temperature ?? 0)}°`);
+      setText('weatherHighLow', `H ${Math.round(daily.temperature_2m_max?.[0] ?? 0)}° / L ${Math.round(daily.temperature_2m_min?.[0] ?? 0)}°`);
+      setText('weatherSunrise', (daily.sunrise?.[0] || '—').slice(11, 16));
+      setText('weatherSunset', (daily.sunset?.[0] || '—').slice(11, 16));
+      setText('weatherWindDirection', c.wind_direction_10m != null ? `${windDir(c.wind_direction_10m)} ${Math.round(c.wind_direction_10m)}°` : '—');
+      setText('weatherHumidity', `${c.relative_humidity_2m ?? '—'}%`);
+      setText('weatherWind', `${Math.round(c.wind_speed_10m ?? 0)} km/h`);
+      setText('weatherGusts', `${Math.round(c.wind_gusts_10m ?? 0)} km/h`);
+      setText('weatherPrecipitation', `${(c.precipitation ?? 0).toFixed(1)} mm`);
+      setText('weatherRain', `${(c.rain ?? 0).toFixed(1)} mm`);
+      setText('weatherShowers', `${(c.showers ?? 0).toFixed(1)} mm`);
+      setText('weatherSnowfall', `${(c.snowfall ?? 0).toFixed(1)} cm`);
+      setText('weatherVisibility', c.visibility != null ? `${(c.visibility / 1000).toFixed(1)} km` : '—');
+      setText('weatherCloudCover', `${c.cloud_cover ?? '—'}%`);
+      setText('weatherPressure', `${Math.round(c.pressure_msl ?? 0)} hPa`);
+      setText('weatherDewPoint', `${Math.round(c.dew_point_2m ?? 0)}°`);
+      setText('weatherUvIndex', `${(daily.uv_index_max?.[0] ?? 0).toFixed(1)}`);
+      setText('weatherUpdated', `Updated ${new Date().toLocaleTimeString('en-CA', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Toronto' })}`);
+
+      const nowHour = new Date().getHours();
+      const hList = $('#weatherHourlyList');
+      if (hList && hourly.time) {
+        let start = hourly.time.findIndex(t => new Date(t).getHours() >= nowHour);
+        if (start < 0) start = 0;
+        const rows = [];
+        for (let i = start; i < Math.min(start + 6, hourly.time.length); i++) {
+          const t = hourly.time[i];
+          const temp = Math.round(hourly.temperature_2m?.[i] ?? 0);
+          const code = hourly.weather_code?.[i];
+          const prob = hourly.precipitation_probability?.[i] ?? 0;
+          const hr = new Date(t).toLocaleTimeString('en-CA', { hour: '2-digit', hour12: false });
+          rows.push(`<div class="weather-hourly-item"><span>${hr}:00</span><b>${temp}°</b><span>${WEATHER_LABELS[code] || ''} · ${prob}%</span></div>`);
+        }
+        hList.innerHTML = rows.join('') || '<span class="weather-loading-line">No hourly data</span>';
+      }
+      const dList = $('#weatherDailyList');
+      if (dList && daily.time) {
+        const rows = daily.time.map((t, i) => {
+          const day = new Date(t).toLocaleDateString('en-CA', { weekday: 'short', timeZone: 'America/Toronto' });
+          const hi = Math.round(daily.temperature_2m_max?.[i] ?? 0);
+          const lo = Math.round(daily.temperature_2m_min?.[i] ?? 0);
+          const code = daily.weather_code?.[i];
+          return `<div class="weather-daily-item"><span>${day}</span><span>${WEATHER_LABELS[code] || ''}</span><b>${hi}° / ${lo}°</b></div>`;
+        }).join('');
+        dList.innerHTML = rows;
+      }
+
+      const icon = $('#weatherCurrentIcon');
+      if (icon) {
+        const isDay = c.is_day === 1;
+        icon.innerHTML = isDay
+          ? '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="12"></circle><path d="M32 6v6M32 52v6M6 32h6M52 32h6M13 13l4 4M47 47l4 4M13 51l4-4M47 17l4-4"></path></svg>'
+          : '<svg viewBox="0 0 64 64"><path d="M42 38a16 16 0 1 1-14-24 13 13 0 0 0 14 24Z"></path></svg>';
+      }
+    } catch (err) {
+      setText('weatherStatus', 'UNAVAILABLE');
+      setText('weatherCondition', 'Weather feed unavailable');
     }
   };
   loadWeather();
+  $('#refreshOttawaWeather')?.addEventListener('click', loadWeather);
 
-  /* ── IP & Privacy ─────────────────────────────────────────────────────── */
-  const ipAddr = $('#ipAddr');
-  const ipCountry = $('#ipCountry');
-  const ipISP = $('#ipISP');
-  const ipOrg = $('#ipOrg');
-  const ipASN = $('#ipASN');
-  const ipVersion = $('#ipVersion');
-  const ipv4 = $('#ipv4');
-  const ipv6 = $('#ipv6');
-  const ipTZ = $('#ipTZ');
-  const ipHost = $('#ipHost');
-  const ipPostal = $('#ipPostal');
+  /* IP tool */
+  const ipFields = {
+    ip: $('#publicIp'), location: $('#ipLocation'), flagFallback: $('#ipFlagFallback'),
+    flagImg: $('#ipFlag'), countryName: $('#ipCountryName'),
+    isp: $('#ipIsp'), org: $('#ipOrg'), asn: $('#ipAsn'),
+    version: $('#ipVersion'), v4: $('#ipV4'), v6: $('#ipV6'),
+    tz: $('#ipTimezone'), domain: $('#ipDomain'), postal: $('#ipPostal'),
+  };
 
-  const loadIP = async () => {
-    if (!ipAddr) return;
-    ipAddr.textContent = 'Loading…';
+  const loadIP = async (override) => {
+    if (!ipFields.ip) return;
+    ipFields.ip.textContent = 'Loading…';
     try {
-      const res = await fetch('https://ipwho.is/', { cache: 'no-store' });
-      if (!res.ok) throw new Error(String(res.status));
+      const url = override ? `https://ipwho.is/${encodeURIComponent(override)}` : 'https://ipwho.is/';
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
       const d = await res.json();
       if (d.success === false) throw new Error(d.message || 'lookup failed');
-      ipAddr.textContent = d.ip || '—';
-      ipCountry.textContent = [d.country, d.region, d.city].filter(Boolean).join(', ') || '—';
-      ipISP.textContent = d.connection?.isp || '—';
-      ipOrg.textContent = d.connection?.org || '—';
-      ipASN.textContent = d.connection?.asn ? 'AS' + d.connection.asn : '—';
-      ipVersion.textContent = d.type || '—';
-      ipv4.textContent = d.type === 'IPv4' ? d.ip : '—';
-      ipv6.textContent = d.type === 'IPv6' ? d.ip : '—';
-      ipTZ.textContent = d.timezone?.id || '—';
-      ipHost.textContent = location.hostname || '—';
-      ipPostal.textContent = [d.postal, d.latitude && d.longitude ? `${d.latitude}, ${d.longitude}` : ''].filter(Boolean).join(' · ') || '—';
-    } catch {
-      ipAddr.textContent = 'lookup unavailable';
-      ipCountry.textContent = '—';
+      ipFields.ip.textContent = d.ip || '—';
+      ipFields.location.textContent = [d.city, d.region, d.country].filter(Boolean).join(', ') || 'Unknown';
+      ipFields.countryName.textContent = d.country || 'Unknown';
+      ipFields.isp.textContent = d.connection?.isp || '—';
+      ipFields.org.textContent = d.connection?.org || '—';
+      ipFields.asn.textContent = d.connection?.asn ? 'AS' + d.connection.asn : '—';
+      ipFields.version.textContent = d.type || '—';
+      ipFields.v4.textContent = d.type === 'IPv4' ? d.ip : '—';
+      ipFields.v6.textContent = d.type === 'IPv6' ? d.ip : '—';
+      ipFields.tz.textContent = d.timezone?.id || '—';
+      ipFields.domain.textContent = location.hostname || '—';
+      ipFields.postal.textContent = [d.postal, d.latitude && d.longitude ? `${d.latitude.toFixed(3)}, ${d.longitude.toFixed(3)}` : ''].filter(Boolean).join(' · ') || '—';
+      if (d.country_code) {
+        const code = d.country_code.toLowerCase();
+        ipFields.flagImg.src = `https://flagcdn.com/w128/${code}.png`;
+        ipFields.flagImg.alt = d.country + ' flag';
+        ipFields.flagImg.onload = () => { ipFields.flagImg.hidden = false; ipFields.flagFallback.style.display = 'none'; };
+        ipFields.flagImg.onerror = () => { ipFields.flagImg.hidden = true; ipFields.flagFallback.style.display = ''; };
+        const emoji = code.toUpperCase().replace(/./g, ch => String.fromCodePoint(127397 + ch.charCodeAt()));
+        ipFields.flagFallback.textContent = emoji || '🌐';
+      }
+    } catch (err) {
+      ipFields.ip.textContent = 'lookup unavailable';
+      ipFields.location.textContent = '—';
     }
   };
 
   const browserSignals = () => {
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    set('brPlatform', (navigator.userAgentData?.platform) || navigator.platform || '—');
-    set('brLang', navigator.languages?.join(', ') || navigator.language || '—');
-    set('brScreen', `${screen.width} × ${screen.height} · ${screen.colorDepth}-bit`);
-    set('brCPU', navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' logical' : '—');
-    set('brTZ', Intl.DateTimeFormat().resolvedOptions().timeZone || '—');
-    set('brFP', 'Available');
-    set('brCookies', navigator.cookieEnabled ? 'Enabled' : 'Blocked');
-    // WebRTC best-effort (does not expose public IP reliably in all browsers)
-    set('brWebRTC', 'Checked — see note');
-  };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', browserSignals);
-  } else {
-    browserSignals();
-  }
-  loadIP();
-  $('#ipRefresh')?.addEventListener('click', loadIP);
-
-  /* ── Speed test ───────────────────────────────────────────────────────── */
-  const stPing = $('#stPing');
-  const stJitter = $('#stJitter');
-  const stDown = $('#stDown');
-  const stUp = $('#stUp');
-  const stMeter = $('#stMeter');
-  const stStart = $('#stStart');
-  const stStatus = $('#stStatus');
-
-  const CF_DOWN = 'https://speed.cloudflare.com/__down?bytes=12582912'; // ~12 MiB
-  const CF_UP = 'https://speed.cloudflare.com/__up';
-  const CF_PING = 'https://speed.cloudflare.com/__down?bytes=0';
-  const TIMEOUT = 15000;
-
-  const withTimeout = (p, ms) => Promise.race([
-    p,
-    new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms)),
-  ]);
-
-  const measurePing = async () => {
-    const samples = [];
-    for (let i = 0; i < 5; i++) {
-      const t0 = performance.now();
-      try {
-        await withTimeout(fetch(CF_PING, { cache: 'no-store', mode: 'cors' }), TIMEOUT);
-        samples.push(performance.now() - t0);
-      } catch { /* skip */ }
+    setText('fpBrowser', (navigator.userAgentData?.platform) || navigator.platform || '—');
+    setText('fpLanguage', (navigator.languages?.join(', ') || navigator.language || '—'));
+    setText('fpScreen', `${screen.width} × ${screen.height} · ${screen.colorDepth}-bit`);
+    setText('fpTimezone', Intl.DateTimeFormat().resolvedOptions().timeZone || '—');
+    setText('fpCores', navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' logical' : '—');
+    setText('fpCookies', navigator.cookieEnabled ? 'Enabled' : 'Blocked');
+    setText('localeStatus', `${Intl.DateTimeFormat().resolvedOptions().locale} · ${Intl.DateTimeFormat().resolvedOptions().timeZone}`);
+    setText('browserCheckStatus', 'READY');
+    setText('webrtcStatus', 'Checked — see footnote');
+    // WebRTC
+    try {
+      if (window.RTCPeerConnection) {
+        const pc = new RTCPeerConnection({ iceServers: [] });
+        pc.createDataChannel('');
+        pc.createOffer().then(o => pc.setLocalDescription(o));
+        let got = false;
+        pc.onicecandidate = ev => {
+          if (got || !ev.candidate) return;
+          const ip = (ev.candidate.candidate.match(/([0-9]{1,3}\.){3}[0-9]{1,3}/) || [])[0];
+          if (ip) { got = true; setText('webrtcStatus', 'Local candidate revealed'); pc.close(); }
+        };
+        setTimeout(() => { if (!got) setText('webrtcStatus', 'Not exposed'); pc.close(); }, 1500);
+      } else {
+        setText('webrtcStatus', 'Unsupported');
+      }
+    } catch {
+      setText('webrtcStatus', 'Unavailable');
     }
-    if (!samples.length) return { ping: null, jitter: null };
-    const ping = samples.reduce((a, b) => a + b, 0) / samples.length;
-    const jitter = samples.length > 1
-      ? samples.slice(1).reduce((acc, v, i) => acc + Math.abs(v - samples[i]), 0) / (samples.length - 1)
-      : 0;
-    return { ping, jitter };
   };
 
-  const measureDownload = async () => {
-    const t0 = performance.now();
-    const res = await withTimeout(fetch(CF_DOWN, { cache: 'no-store', mode: 'cors' }), TIMEOUT);
-    const blob = await withTimeout(res.blob(), TIMEOUT);
-    const sec = (performance.now() - t0) / 1000;
-    return (blob.size * 8) / sec / 1e6;
-  };
+  if (ipFields.ip) {
+    loadIP();
+    browserSignals();
+    $('#refreshIp')?.addEventListener('click', () => loadIP());
+    $('#copyIp')?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(ipFields.ip.textContent); } catch {}
+    });
+    $('#ipLookupButton')?.addEventListener('click', () => {
+      const v = $('#ipLookupInput').value.trim();
+      if (!v) return;
+      const out = $('#ipLookupResult');
+      out.hidden = false;
+      out.textContent = 'Looking up ' + v + '…';
+      fetch(`https://ipwho.is/${encodeURIComponent(v)}`, { cache: 'no-store' })
+        .then(r => r.json())
+        .then(d => {
+          if (d.success === false) { out.textContent = 'Lookup failed: ' + (d.message || 'unknown'); return; }
+          out.innerHTML = `<b>${d.ip}</b> · ${[d.city, d.region, d.country].filter(Boolean).join(', ')}<br>ISP: ${d.connection?.isp || '—'} · ASN: ${d.connection?.asn ? 'AS' + d.connection.asn : '—'}`;
+        })
+        .catch(() => out.textContent = 'Lookup failed.');
+    });
+  }
 
-  const measureUpload = async () => {
-    const payload = new Blob([new Uint8Array(5 * 1024 * 1024)]);
-    const t0 = performance.now();
-    await withTimeout(fetch(CF_UP, { method: 'POST', body: payload, mode: 'cors' }), TIMEOUT);
-    const sec = (performance.now() - t0) / 1000;
-    return (payload.size * 8) / sec / 1e6;
-  };
+  /* Speed test */
+  (function initSpeed() {
+    const start = $('#startSpeedTest');
+    if (!start) return;
+    const needle = $('#speedNeedle');
+    const arc = $('#speedGaugeArc');
+    const mainValue = $('#speedMainValue');
+    const mainUnit = $('#speedMainUnit');
+    const phase = $('#speedPhase');
+    const progress = $('#speedProgress');
+    const status = $('#speedStatus');
+    const pingEl = $('#pingResult');
+    const jitterEl = $('#jitterResult');
+    const downEl = $('#downloadResult');
+    const upEl = $('#uploadResult');
+    const TIMEOUT = 15000;
+    const CF_PING = 'https://speed.cloudflare.com/__down?bytes=0';
+    const CF_DOWN = 'https://speed.cloudflare.com/__down?bytes=12582912';
+    const CF_UP = 'https://speed.cloudflare.com/__up';
 
-  const setSpeed = (el, v) => { if (el) el.textContent = v == null ? '—' : v.toFixed(1); };
+    const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
 
-  stStart?.addEventListener('click', async () => {
-    stStart.disabled = true;
-    stStart.textContent = 'Testing…';
-    stStatus.textContent = 'Measuring latency…';
-    stMeter.style.width = '5%';
+    const setGauge = (value, max) => {
+      const pct = Math.max(0, Math.min(1, value / max));
+      if (arc) arc.style.strokeDasharray = `${pct * 494} 999`;
+      if (needle) needle.style.transform = `rotate(${-135 + pct * 270}deg)`;
+      if (mainValue) mainValue.textContent = value.toFixed(1);
+    };
 
-    const { ping, jitter } = await measurePing();
-    setSpeed(stPing, ping);
-    setSpeed(stJitter, jitter);
-    stMeter.style.width = '25%';
+    start.addEventListener('click', async () => {
+      start.disabled = true;
+      start.querySelector('span').textContent = 'Testing…';
+      phase.textContent = 'MEASURING LATENCY';
+      status.textContent = 'Measuring latency…';
+      progress.style.width = '5%';
+      setGauge(0, 1);
 
-    stStatus.textContent = 'Measuring download…';
-    let down = null;
-    try { down = await measureDownload(); } catch { /* noop */ }
-    setSpeed(stDown, down);
-    stMeter.style.width = '65%';
+      const samples = [];
+      for (let i = 0; i < 5; i++) {
+        const t0 = performance.now();
+        try {
+          await withTimeout(fetch(CF_PING, { cache: 'no-store', mode: 'cors' }), TIMEOUT);
+          samples.push(performance.now() - t0);
+        } catch {}
+      }
+      const ping = samples.length ? samples.reduce((a, b) => a + b, 0) / samples.length : null;
+      const jitter = samples.length > 1 ? samples.slice(1).reduce((acc, v, i) => acc + Math.abs(v - samples[i]), 0) / (samples.length - 1) : null;
+      if (pingEl) pingEl.innerHTML = `${ping == null ? '—' : ping.toFixed(1)} <em>ms</em>`;
+      if (jitterEl) jitterEl.innerHTML = `${jitter == null ? '—' : jitter.toFixed(1)} <em>ms</em>`;
+      progress.style.width = '25%';
 
-    stStatus.textContent = 'Measuring upload…';
-    let up = null;
-    try { up = await measureUpload(); } catch { /* noop */ }
-    setSpeed(stUp, up);
-    stMeter.style.width = '100%';
+      phase.textContent = 'MEASURING DOWNLOAD';
+      mainUnit.textContent = 'Mbps';
+      status.textContent = 'Measuring download…';
+      let down = null;
+      try {
+        const t0 = performance.now();
+        const res = await withTimeout(fetch(CF_DOWN, { cache: 'no-store', mode: 'cors' }), TIMEOUT);
+        const blob = await withTimeout(res.blob(), TIMEOUT);
+        const sec = (performance.now() - t0) / 1000;
+        down = (blob.size * 8) / sec / 1e6;
+      } catch {}
+      if (downEl) downEl.innerHTML = `${down == null ? '—' : down.toFixed(1)} <em>Mbps</em>`;
+      if (down != null) setGauge(down, 200);
+      progress.style.width = '65%';
 
-    stStatus.textContent = 'Done. Close other downloads for a more accurate result.';
-    stStart.disabled = false;
-    stStart.textContent = 'Run again';
-  });
+      phase.textContent = 'MEASURING UPLOAD';
+      status.textContent = 'Measuring upload…';
+      let up = null;
+      try {
+        const payload = new Blob([new Uint8Array(5 * 1024 * 1024)]);
+        const t0 = performance.now();
+        await withTimeout(fetch(CF_UP, { method: 'POST', body: payload, mode: 'cors' }), TIMEOUT);
+        const sec = (performance.now() - t0) / 1000;
+        up = (payload.size * 8) / sec / 1e6;
+      } catch {}
+      if (upEl) upEl.innerHTML = `${up == null ? '—' : up.toFixed(1)} <em>Mbps</em>`;
+      if (up != null) setGauge(up, 200);
+      progress.style.width = '100%';
+      phase.textContent = 'TEST COMPLETE';
+      status.textContent = 'Done. Close other downloads for a more accurate result.';
+      start.disabled = false;
+      start.querySelector('span').textContent = 'Run again';
+    });
+  })();
 
-  /* ── Windows & Office ─────────────────────────────────────────────────── */
+  /* Downloads */
   const MAS_BASE = 'https://raw.githubusercontent.com/massgravel/massgrave.dev/main/docs/';
-  const SOURCES = {
+  const MAS_SOURCES = {
     win11: 'windows_11_links.md',
     win10: 'windows_10_links.md',
     office: 'office_c2r_links.md',
   };
-
-  const parseMdTable = (md) => {
+  const parseMd = (md) => {
     const rows = [];
-    let headerSeen = false;
+    let inTable = false;
     for (const raw of md.split('\n')) {
       const line = raw.trim();
       if (!line.startsWith('|')) continue;
-      if (/^\|[\s:|-]+\|$/.test(line)) { headerSeen = true; continue; }
+      if (/^\|[\s:|-]+\|$/.test(line)) { inTable = true; continue; }
       const cells = line.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
-      if (!headerSeen || cells.length < 2) continue;
+      if (!inTable || cells.length < 2) continue;
       rows.push(cells);
     }
     return rows;
   };
-
-  const linkify = (cell) => {
-    const m = cell.match(/\[([^\]]+)\]\(([^)]+)\)/);
-    return m ? `<a href="${m[2]}" target="_blank" rel="noopener">${m[1]}</a>` : cell;
+  const linkify = (c) => {
+    const m = c.match(/\[([^\]]+)\]\(([^)]+)\)/);
+    return m ? `<a href="${m[2]}" target="_blank" rel="noopener">${m[1]}</a>` : c;
   };
-
-  const loadMasTable = async (key, bodyId, maxRows = 12) => {
-    const body = document.getElementById(bodyId);
-    if (!body) return;
+  const loadMas = async (key, target) => {
+    const el = document.getElementById(target);
+    if (!el) return;
     try {
-      const res = await fetch(MAS_BASE + SOURCES[key], { cache: 'no-store' });
+      const res = await fetch(MAS_BASE + MAS_SOURCES[key], { cache: 'no-store' });
       if (!res.ok) throw new Error(String(res.status));
-      const md = await res.text();
-      const rows = parseMdTable(md);
-      if (!rows.length) throw new Error('empty');
-      body.innerHTML = rows.slice(0, maxRows).map(r => {
-        const cells = r.slice(0, 4).map(linkify);
-        while (cells.length < 4) cells.push('—');
-        return `<tr><td>${cells[0]}</td><td>${cells[1]}</td><td>${cells[2]}</td><td>${cells[3]}</td></tr>`;
-      }).join('');
-    } catch (err) {
-      body.innerHTML = `<tr><td colspan="4" style="color:var(--muted-2)">
-        Upstream table unavailable (${err.message}). 
-        <a href="https://massgrave.dev/" target="_blank" rel="noopener">Open docs</a>.
-      </td></tr>`;
-    }
-  };
-
-  // Lazy-load MAS tables when the Windows route first activates
-  let masLoaded = false;
-  const loadMasOnce = () => {
-    if (masLoaded) return;
-    masLoaded = true;
-    loadMasTable('win11', 'win11Body');
-    loadMasTable('win10', 'win10Body');
-    loadMasTable('office', 'officeBody');
-  };
-  const origShowPage = showPage;
-  // Hook: after showing page-windows, load tables
-  const observer = new MutationObserver(() => {
-    if (document.getElementById('page-windows')?.classList.contains('active')) {
-      loadMasOnce();
-    }
-  });
-  observer.observe(document.getElementById('main'), { subtree: true, attributes: true, attributeFilter: ['class'] });
-
-  /* ── Apple firmware ───────────────────────────────────────────────────── */
-  const APPLE_API = 'https://api.ipsw.me/v4/';
-  const appleSearch = $('#appleSearch');
-  const appleGo = $('#appleGo');
-  const appleResults = $('#appleResults');
-
-  const searchApple = async (q) => {
-    if (!q || q.length < 2) return;
-    appleResults.innerHTML = '<p style="color:var(--muted)">Searching…</p>';
-    try {
-      const res = await fetch(APPLE_API + 'devices', { cache: 'no-store' });
-      if (!res.ok) throw new Error(String(res.status));
-      const devices = await res.json();
-      const lq = q.toLowerCase();
-      const matches = devices.filter(d =>
-        (d.name || '').toLowerCase().includes(lq) ||
-        (d.identifier || '').toLowerCase().includes(lq)
-      ).slice(0, 10);
-      if (!matches.length) {
-        appleResults.innerHTML = '<p style="color:var(--muted)">No devices matched.</p>';
+      const rows = parseMd(await res.text());
+      if (key === 'office') {
+        el.innerHTML = rows.slice(0, 8).map(r => {
+          const name = r[0] || 'Office installer';
+          const link = r.find(c => c.includes('](')) || '';
+          const href = (link.match(/\(([^)]+)\)/) || [])[1] || '#';
+          return `<div class="office-link"><b>${name}</b><a href="${href}" target="_blank" rel="noopener">Download ↗</a></div>`;
+        }).join('') || '<span class="muted-copy">No Office entries found.</span>';
         return;
       }
-      appleResults.innerHTML = matches.map(d => `
-        <div class="stat" style="margin-bottom:.6rem">
-          <div class="k">${d.identifier}</div>
-          <div class="v">${d.name}</div>
-          <div style="margin-top:.6rem">
-            <a class="btn" style="font-size:9px;padding:.45rem .9rem"
-               href="https://ipsw.me/${d.identifier}" target="_blank" rel="noopener">
-              Firmware builds ↗
-            </a>
-          </div>
-        </div>`).join('');
+      const card = document.getElementById(key === 'win11' ? 'win11ResourceCard' : 'win10ResourceCard');
+      if (card && rows.length) {
+        const latest = rows[0];
+        card.innerHTML = `
+          <span class="resource-kicker">LATEST SOURCE ENTRY</span>
+          <h4>${latest[0] || 'Windows ISO'}</h4>
+          <p>${latest[1] || ''} ${latest[2] ? '· ' + latest[2] : ''}</p>
+          ${latest.find(c => c.includes('](')) ? `<p style="margin-top:.6rem">${latest.map(linkify).join(' · ')}</p>` : ''}
+        `;
+      }
+      setText('feedStatus', 'Synced from upstream documentation');
+      setText('feedUpdated', new Date().toLocaleTimeString());
     } catch (err) {
-      appleResults.innerHTML = `<p style="color:var(--muted-2)">Catalog unavailable (${err.message}).</p>`;
+      setText('feedStatus', 'Upstream unavailable');
+      el.innerHTML = `<p class="muted-copy">Upstream table unavailable (${err.message}). <a href="https://massgrave.dev/" target="_blank" rel="noopener" style="color:var(--cyan)">Open docs ↗</a></p>`;
     }
   };
+  (function initDownloads() {
+    if (!$('#win11ResourceCard')) return;
+    document.querySelectorAll('.resource-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.resource-tab').forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed', 'false'); });
+        tab.classList.add('active');
+        tab.setAttribute('aria-pressed', 'true');
+        document.querySelectorAll('.resource-panel').forEach(p => { p.classList.remove('active'); p.hidden = true; });
+        const target = document.getElementById('resource-' + tab.dataset.resource);
+        if (target) { target.classList.add('active'); target.hidden = false; }
+      });
+    });
+    loadMas('win11', 'win11ResourceCard');
+    loadMas('win10', 'win10ResourceCard');
+    loadMas('office', 'officeLinks');
+    $('#refreshDownloads')?.addEventListener('click', () => {
+      loadMas('win11', 'win11ResourceCard');
+      loadMas('win10', 'win10ResourceCard');
+      loadMas('office', 'officeLinks');
+    });
+    // MAS version check
+    fetch('https://api.github.com/repos/massgravel/Microsoft-Activation-Scripts/releases/latest', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(d => setText('masVersion', `Latest upstream release: ${d.tag_name || d.name || 'unknown'}`))
+      .catch(() => setText('masVersion', 'Latest release: unavailable'));
+  })();
 
-  appleGo?.addEventListener('click', () => searchApple(appleSearch.value.trim()));
-  appleSearch?.addEventListener('keydown', e => { if (e.key === 'Enter') appleGo.click(); });
+  /* Apple firmware */
+  (function initApple() {
+    const familySel = $('#appleFamily');
+    if (!familySel) return;
+    const input = $('#appleDeviceQuery');
+    const searchBtn = $('#appleSearchButton');
+    const statusEl = $('#appleFirmwareStatus');
+    const results = $('#appleDeviceResults');
+    const selectedPanel = $('#appleSelectedDevice');
+    const selectedName = $('#appleSelectedName');
+    const selectedMeta = $('#appleSelectedMeta');
+    const clearBtn = $('#appleClearSelection');
+    const signedOnly = $('#appleSignedOnly');
+    const ipswList = $('#appleIpswList');
+    const ipswCount = $('#appleIpswCount');
+    const otaList = $('#appleOtaList');
+    const otaCount = $('#appleOtaCount');
 
-  /* ── Unknown Finder (phone) ───────────────────────────────────────────── */
-  // Lightweight local numbering-plan pass. For full libphonenumber-js,
-  // include the CDN script and call parsePhoneNumberFromString.
-  const DIAL_CODES = {
-    '1': 'North American Numbering Plan', '7': 'Russia / Kazakhstan',
-    '20': 'Egypt', '27': 'South Africa', '30': 'Greece', '31': 'Netherlands',
-    '32': 'Belgium', '33': 'France', '34': 'Spain', '36': 'Hungary',
-    '39': 'Italy', '40': 'Romania', '41': 'Switzerland', '43': 'Austria',
-    '44': 'United Kingdom', '45': 'Denmark', '46': 'Sweden', '47': 'Norway',
-    '48': 'Poland', '49': 'Germany', '51': 'Peru', '52': 'Mexico',
-    '53': 'Cuba', '54': 'Argentina', '55': 'Brazil', '56': 'Chile',
-    '57': 'Colombia', '58': 'Venezuela', '60': 'Malaysia', '61': 'Australia',
-    '62': 'Indonesia', '63': 'Philippines', '64': 'New Zealand',
-    '65': 'Singapore', '66': 'Thailand', '81': 'Japan', '82': 'South Korea',
-    '84': 'Vietnam', '86': 'China', '90': 'Turkey', '91': 'India',
-    '92': 'Pakistan', '93': 'Afghanistan', '94': 'Sri Lanka',
-    '95': 'Myanmar', '98': 'Iran', '212': 'Morocco', '213': 'Algeria',
-    '216': 'Tunisia', '218': 'Libya', '220': 'Gambia', '221': 'Senegal',
-    '234': 'Nigeria', '254': 'Kenya', '255': 'Tanzania', '256': 'Uganda',
-    '260': 'Zambia', '263': 'Zimbabwe', '351': 'Portugal', '352': 'Luxembourg',
-    '353': 'Ireland', '354': 'Iceland', '358': 'Finland', '370': 'Lithuania',
-    '371': 'Latvia', '372': 'Estonia', '380': 'Ukraine', '381': 'Serbia',
-    '385': 'Croatia', '420': 'Czechia', '421': 'Slovakia', '503': 'El Salvador',
-    '504': 'Honduras', '505': 'Nicaragua', '506': 'Costa Rica', '507': 'Panama',
-    '852': 'Hong Kong', '853': 'Macau', '886': 'Taiwan',
-  };
+    let catalog = [];
 
-  const detectDial = (digits) => {
-    for (const len of [3, 2, 1]) {
-      const prefix = digits.slice(0, len);
-      if (DIAL_CODES[prefix]) return { prefix, country: DIAL_CODES[prefix] };
-    }
-    return null;
-  };
+    const loadCatalog = async () => {
+      if (catalog.length) return catalog;
+      const res = await fetch('https://api.ipsw.me/v4/devices', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      catalog = await res.json();
+      return catalog;
+    };
 
-  const analyzePhone = () => {
-    const raw = $('#phoneInput')?.value?.trim() || '';
-    const digits = raw.replace(/[^\d]/g, '');
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    if (digits.length < 5) {
-      set('phIntl', '—'); set('phNatl', '—'); set('phCountry', '—');
-      set('phType', '—'); set('phValid', 'too short');
-      return;
-    }
-    const hit = detectDial(digits);
-    const intl = hit ? '+' + digits : '+' + digits;
-    const natl = hit ? digits.slice(hit.prefix.length) : digits;
-    const n = digits.length;
-    const type = n <= 7 ? 'fixed-line / short'
-      : n <= 10 ? 'fixed-line or mobile (ambiguous)'
-      : n <= 12 ? 'mobile (length-consistent)'
-      : 'extended / possibly invalid';
-    set('phIntl', intl);
-    set('phNatl', natl);
-    set('phCountry', hit ? hit.country : 'unknown dial code');
-    set('phType', type);
-    set('phValid', hit ? 'plausible numbering plan' : 'unknown');
-  };
+    const search = async () => {
+      statusEl.textContent = 'Searching catalog…';
+      results.innerHTML = '';
+      selectedPanel.hidden = true;
+      try {
+        const devices = await loadCatalog();
+        const q = input.value.trim().toLowerCase();
+        const fam = familySel.value;
+        let matches = devices;
+        if (q.length >= 2) {
+          matches = matches.filter(d => (d.name || '').toLowerCase().includes(q) || (d.identifier || '').toLowerCase().includes(q));
+        } else if (fam) {
+          matches = matches.filter(d => d.identifier && d.identifier.startsWith(fam === 'AppleTV' ? 'AppleTV' : fam === 'AudioAccessory' ? 'AudioAccessory' : fam));
+        } else {
+          statusEl.textContent = 'Enter at least two characters, or choose a device family.';
+          return;
+        }
+        matches = matches.slice(0, 12);
+        if (!matches.length) {
+          statusEl.textContent = 'No devices matched.';
+          return;
+        }
+        statusEl.textContent = `Found ${matches.length} device${matches.length > 1 ? 's' : ''}. Click one to load firmware.`;
+        results.innerHTML = matches.map(d =>
+          `<div class="firmware-device-item" data-id="${d.identifier}" data-name="${d.name}">
+            <span><b>${d.name}</b><br><small>${d.identifier}</small></span>
+            <span style="color:var(--cyan)">Load firmware ↗</span>
+          </div>`
+        ).join('');
+        results.querySelectorAll('.firmware-device-item').forEach(item => {
+          item.addEventListener('click', () => loadDevice(item.dataset.id, item.dataset.name));
+        });
+      } catch (err) {
+        statusEl.textContent = 'Catalog unavailable (' + err.message + ').';
+      }
+    };
 
-  $('#phoneGo')?.addEventListener('click', analyzePhone);
-  $('#phoneInput')?.addEventListener('keydown', e => { if (e.key === 'Enter') analyzePhone(); });
+    const loadDevice = async (id, name) => {
+      selectedPanel.hidden = false;
+      selectedName.textContent = name || id;
+      selectedMeta.textContent = id;
+      ipswList.innerHTML = '<div class="firmware-loading-line" style="font:11px DM Mono,monospace;color:var(--muted-2)">Loading IPSW list…</div>';
+      otaList.innerHTML = '';
+      ipswCount.textContent = '—';
+      otaCount.textContent = '—';
+      try {
+        const [ipswRes, otaRes] = await Promise.all([
+          fetch(`https://api.ipsw.me/v4/device/${id}?type=ipsw`, { cache: 'no-store' }),
+          fetch(`https://api.ipsw.me/v4/device/${id}?type=ota`, { cache: 'no-store' }),
+        ]);
+        const ipswData = ipswRes.ok ? await ipswRes.json() : { firmwares: [] };
+        const otaData = otaRes.ok ? await otaRes.json() : { firmwares: [] };
+        renderFirmware(ipswData.firmwares || [], ipswList, ipswCount, 'ipsw');
+        renderFirmware(otaData.firmwares || [], otaList, otaCount, 'ota');
+      } catch (err) {
+        ipswList.innerHTML = `<div class="muted-copy">Firmware unavailable (${err.message}).</div>`;
+      }
+    };
 
-  /* ── Nav active-state fallback on load ────────────────────────────────── */
-  window.addEventListener('load', () => {
-    const { path } = targetFor(location.hash);
-    setActive(path);
-  });
+    const renderFirmware = (list, container, countEl, kind) => {
+      const filtered = signedOnly.checked ? list.filter(f => f.signed) : list;
+      filtered.sort((a, b) => (b.version || '').localeCompare(a.version || '', undefined, { numeric: true }));
+      countEl.textContent = `${filtered.length} of ${list.length}`;
+      if (!filtered.length) {
+        container.innerHTML = '<div class="muted-copy">No matching firmware.</div>';
+        return;
+      }
+      container.innerHTML = filtered.slice(0, 20).map(f => {
+        const size = f.filesize ? (f.filesize / 1024 / 1024).toFixed(0) + ' MB' : '';
+        const signed = f.signed ? '<span class="signed">signed</span>' : '<span class="unsigned">unsigned</span>';
+        const href = f.url || f.ota_url || '#';
+        return `<div class="firmware-item">
+          <div><b>${f.version || '—'} · ${f.buildid || ''}</b><small>${size} ${signed}</small></div>
+          <a href="${href}" target="_blank" rel="noopener">Download ↗</a>
+        </div>`;
+      }).join('');
+    };
 
+    searchBtn.addEventListener('click', search);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
+    familySel.addEventListener('change', () => { if (familySel.value) search(); });
+    signedOnly.addEventListener('change', () => {
+      const id = selectedMeta.textContent;
+      if (id && id !== '—') loadDevice(id, selectedName.textContent);
+    });
+    clearBtn.addEventListener('click', () => {
+      selectedPanel.hidden = true;
+      results.innerHTML = '';
+      statusEl.textContent = 'Enter at least two characters, or choose a device family.';
+    });
+  })();
+
+  /* Unknown Finder */
+  (function initPhone() {
+    const input = $('#unknownNumber');
+    if (!input) return;
+    const countrySel = $('#unknownDefaultCountry');
+    const validateBtn = $('#validateUnknown');
+    const copyBtn = $('#copyUnknown');
+    const statusEl = $('#unknownStatus');
+    const analysis = $('#unknownAnalysis');
+    const validity = $('#unknownValidity');
+    const countryName = $('#unknownCountryName');
+    const callingCode = $('#unknownCallingCode');
+    const intlEl = $('#unknownInternational');
+    const natlEl = $('#unknownNational');
+    const lineTypeEl = $('#unknownLineType');
+    const countryFlag = $('#unknownCountryFlag');
+    const remoteEl = $('#unknownRemoteResult');
+    const openTruecaller = $('#openTruecaller');
+    let lastE164 = '';
+
+    const flagFromCode = (iso) => {
+      if (!iso || iso.length !== 2) return '🌍';
+      return iso.toUpperCase().replace(/./g, c => String.fromCodePoint(127397 + c.charCodeAt(0)));
+    };
+
+    const analyze = () => {
+      const raw = input.value.trim();
+      if (!raw) { statusEl.textContent = 'Enter a number first.'; return; }
+      if (typeof libphonenumber === 'undefined') {
+        statusEl.textContent = 'Number library still loading…';
+        return;
+      }
+      try {
+        let parsed;
+        try {
+          parsed = libphonenumber.parsePhoneNumberFromString(raw);
+          if (!parsed && countrySel.value) {
+            parsed = libphonenumber.parsePhoneNumberFromString(raw, countrySel.value);
+          }
+        } catch (e) {
+          parsed = null;
+        }
+        if (!parsed) {
+          analysis.hidden = false;
+          validity.textContent = 'Invalid';
+          validity.className = 'unknown-validity invalid';
+          countryName.textContent = 'Unknown';
+          callingCode.textContent = '—';
+          intlEl.textContent = raw;
+          natlEl.textContent = raw;
+          lineTypeEl.textContent = '—';
+          countryFlag.textContent = '🌍';
+          statusEl.textContent = 'Could not parse this number.';
+          return;
+        }
+        const valid = parsed.isValid();
+        const type = parsed.getType();
+        analysis.hidden = false;
+        validity.textContent = valid ? 'Valid' : 'Not valid';
+        validity.className = 'unknown-validity ' + (valid ? 'valid' : 'invalid');
+        countryName.textContent = parsed.country || 'Unknown';
+        callingCode.textContent = parsed.countryCallingCode ? '+' + parsed.countryCallingCode : '—';
+        countryFlag.textContent = flagFromCode(parsed.country);
+        intlEl.textContent = parsed.formatInternational();
+        natlEl.textContent = parsed.formatNational();
+        lineTypeEl.textContent = ({
+          mobile: 'Mobile',
+          fixed_line: 'Fixed line',
+          fixed_line_or_mobile: 'Fixed line / mobile',
+          toll_free: 'Toll free',
+          premium_rate: 'Premium rate',
+          voip: 'VoIP',
+          pager: 'Pager',
+          shared_cost: 'Shared cost',
+          personal_number: 'Personal number',
+          unknown: 'Unknown',
+        }[type] || (type || '—'));
+        remoteEl.textContent = 'Not connected';
+        lastE164 = parsed.number;
+        copyBtn.disabled = false;
+        openTruecaller.href = 'https://www.truecaller.com/search/' + encodeURIComponent(parsed.number);
+        openTruecaller.classList.remove('is-disabled');
+        openTruecaller.tabIndex = 0;
+        statusEl.textContent = valid ? 'Numbering plan valid.' : 'Number does not match the numbering plan.';
+      } catch (err) {
+        statusEl.textContent = 'Analysis error: ' + err.message;
+      }
+    };
+
+    validateBtn.addEventListener('click', analyze);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') analyze(); });
+    copyBtn.addEventListener('click', async () => {
+      if (!lastE164) return;
+      try { await navigator.clipboard.writeText(lastE164); copyBtn.textContent = 'Copied'; setTimeout(() => copyBtn.textContent = 'Copy E.164', 1400); } catch {}
+    });
+  })();
+
+  /* Footer cache status */
+  (function initCache() {
+    const cacheEl = $('#cacheStatus');
+    if (!cacheEl) return;
+    const update = () => {
+      const cached = performance.getEntriesByType?.('resource')?.length || 0;
+      cacheEl.textContent = cached > 0 ? 'WARM' : 'COLD';
+    };
+    setTimeout(update, 800);
+  })();
 })();
 </script>
 </body>
